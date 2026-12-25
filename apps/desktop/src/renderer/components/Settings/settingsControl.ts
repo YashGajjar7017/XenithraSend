@@ -1,6 +1,7 @@
 export type SettingsSection =
   | 'devices'
   | 'general'
+  | 'experience'
   | 'language'
   | 'connection'
   | 'account'

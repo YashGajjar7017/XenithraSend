@@ -2,6 +2,7 @@ import { Button } from '@altersend/components'
 import { DownloadIcon, PlayIcon } from '@altersend/components/icons'
 import { useTranslation } from '@altersend/locales'
 import { bridgeApi } from '../../api/bridgeApi'
+import { ProofOfWorkVisualizer } from '../../components/ProofOfWorkVisualizer'
 import { useToast } from '../../components/Toast'
 import { openSettingsPanel } from '../../components/Settings/settingsControl'
 import { isAskEveryTime } from '../../lifecycle/downloadLocationStorage'
@@ -110,9 +111,20 @@ export function ReceiveConnectedView() {
       rows={allowance.rows}
       lockedKeys={allowance.lockedKeys}
       rowsFooter={
-        allowance.limited ? (
-          <RelayLimitNote canReconnect={allowance.canReconnect} onGetPro={getPro} />
-        ) : undefined
+        <>
+          {downloads.isDownloading ? (
+            <div className='mb-2'>
+              <ProofOfWorkVisualizer
+                active
+                mode='receiving'
+                progressPercent={downloads.totals.percent}
+              />
+            </div>
+          ) : null}
+          {allowance.limited ? (
+            <RelayLimitNote canReconnect={allowance.canReconnect} onGetPro={getPro} />
+          ) : null}
+        </>
       }
       footer={
         <>

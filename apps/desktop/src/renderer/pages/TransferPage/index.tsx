@@ -41,7 +41,11 @@ export default function TransferPage({
 
         <section className='flex min-h-0 flex-1 flex-col px-10 pb-[30px] pt-2 max-[820px]:px-6'>
           <div className='mx-auto flex min-h-0 w-full max-w-[920px] flex-1 flex-col'>
-            {activeTab === 'send' ? <SendPage /> : <ReceivePage />}
+            {activeTab === 'send' ? (
+              <SendPage onSwitchTab={onTabChange} />
+            ) : (
+              <ReceivePage onSwitchTab={onTabChange} />
+            )}
           </div>
         </section>
       </main>

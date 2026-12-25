@@ -1,0 +1,137 @@
+import { useEffect, useState } from 'react'
+import { Button, LinkCard, LinkRow, ToggleSwitch } from '@altersend/components'
+import {
+  getAccentTheme,
+  isPowAnimationEnabled,
+  isSoundEnabled,
+  resetCountdownTarget,
+  setAccentTheme,
+  setPowAnimationEnabled,
+  setSoundEnabled,
+  subscribeExperience,
+  triggerReplayIntro,
+  type XenithraAccentTheme
+} from '../../../lifecycle/experienceStorage'
+import { playIntroDrone, playTransferComplete } from '../../../lifecycle/soundEngine'
+import { useToast } from '../../Toast'
+import { SectionShell } from './SectionShell'
+
+const THEMES: Array<{ id: XenithraAccentTheme; label: string; swatch: string }> = [
+  { id: 'noir', label: 'Monochrome Noir', swatch: '#ffffff' },
+  { id: 'crimson', label: 'Cyber Crimson', swatch: '#ef4444' },
+  { id: 'emerald', label: 'Matrix Emerald', swatch: '#10b981' },
+  { id: 'classic', label: 'Classic', swatch: '#3b82f6' }
+]
+
+export function ExperienceSection() {
+  const toast = useToast()
+  const [sound, setSound] = useState(isSoundEnabled)
+  const [pow, setPow] = useState(isPowAnimationEnabled)
+  const [accent, setAccent] = useState<XenithraAccentTheme>(getAccentTheme)
+
+  useEffect(() => {
+    return subscribeExperience(() => {
+      setSound(isSoundEnabled())
+      setPow(isPowAnimationEnabled())
+      setAccent(getAccentTheme())
+    })
+  }, [])
+
+  return (
+    <SectionShell title='Experience & Themes'>
+      <div className='flex flex-col gap-5'>
+        <div>
+          <p className='m-0 mb-2 text-[13px] font-semibold text-text-primary'>Visual Theme</p>
+          <div className='grid grid-cols-2 gap-2'>
+            {THEMES.map((item) => {
+              const selected = accent === item.id
+              return (
+                <button
+                  key={item.id}
+                  type='button'
+                  onClick={() => {
+                    setAccentTheme(item.id)
+                    playTransferComplete()
+                  }}
+                  className={`flex items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left text-[13px] font-medium transition-colors ${
+                    selected
+                      ? 'border-text-primary bg-surface-primary text-text-primary'
+                      : 'border-border-primary bg-background-subtle text-text-secondary hover:border-text-muted'
+                  }`}
+                >
+                  <span
+                    className='h-3.5 w-3.5 shrink-0 rounded-full border border-white/25'
+                    style={{ backgroundColor: item.swatch }}
+                  />
+                  <span className='truncate'>{item.label}</span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
+        <LinkCard>
+          <LinkRow
+            compact
+            label='Sound Effects (Web Audio Synth)'
+            subtitle='Cinematic intro drone, minimize sweep, and Proof-of-Work mining ticks'
+            trailing={
+              <ToggleSwitch
+                checked={sound}
+                onChange={(next) => {
+                  setSoundEnabled(next)
+                  if (next) playTransferComplete()
+                }}
+              />
+            }
+          />
+          <LinkRow
+            compact
+            isLast
+            label='Proof-of-Work Mining Visualizer'
+            subtitle='Show live cryptographic hash & nonce verification while sending/receiving'
+            trailing={<ToggleSwitch checked={pow} onChange={(next) => setPowAnimationEnabled(next)} />}
+          />
+        </LinkCard>
+
+        <LinkCard>
+          <LinkRow
+            compact
+            label='The Coders Will Return Intro'
+            subtitle='Replay the full-screen Black & White startup animation'
+            trailing={
+              <Button
+                size='sm'
+                variant='secondary'
+                onClick={() => {
+                  playIntroDrone()
+                  triggerReplayIntro()
+                }}
+              >
+                Replay Intro
+              </Button>
+            }
+          />
+          <LinkRow
+            compact
+            isLast
+            label='1-Year Countdown Timer'
+            subtitle='Reset the header countdown to 365 days from right now'
+            trailing={
+              <Button
+                size='sm'
+                variant='ghost'
+                onClick={() => {
+                  resetCountdownTarget()
+                  toast.show({ title: 'Countdown reset to 365 days', durationMs: 2200 })
+                }}
+              >
+                Reset Timer
+              </Button>
+            }
+          />
+        </LinkCard>
+      </div>
+    </SectionShell>
+  )
+}

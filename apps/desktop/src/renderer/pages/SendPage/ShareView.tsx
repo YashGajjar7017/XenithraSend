@@ -22,7 +22,7 @@ import {
   ShareIcon
 } from '@altersend/components/icons'
 import { useTranslation } from '@altersend/locales'
-import { Popover, QRCode, QRModal, useToast } from '../../components'
+import { Popover, ProofOfWorkVisualizer, QRCode, QRModal, useToast } from '../../components'
 import { CopyLinkButton } from './CopyLinkButton'
 import { TopicCopyButton } from './TopicCopyButton'
 
@@ -252,6 +252,16 @@ export function ShareView() {
         )}
 
         {hasConnectedDevices && filesCard && <div>{filesCard}</div>}
+
+        {hasConnectedDevices && (
+          <ProofOfWorkVisualizer
+            active
+            mode='sending'
+            progressPercent={
+              vm.devices.find((d) => d.kind === 'connected')?.progressPercent ?? 0
+            }
+          />
+        )}
 
         {vm.hasDevices && (
           <div className='flex flex-col gap-2'>

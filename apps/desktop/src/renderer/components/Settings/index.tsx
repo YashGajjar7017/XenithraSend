@@ -5,6 +5,7 @@ import {
   InfoIcon,
   LaptopIcon,
   MailIcon,
+  MoonIcon,
   SlidersHorizontalIcon,
   UserIcon,
   WaypointsIcon,
@@ -14,6 +15,7 @@ import { loadPeers, useSubscriptionStore } from '@altersend/domain'
 import { useTranslation } from '@altersend/locales'
 import { ListItem, Modal } from '@altersend/components'
 import { DevicesSection } from './sections/DevicesSection'
+import { ExperienceSection } from './sections/ExperienceSection'
 import { GeneralSection } from './sections/GeneralSection'
 import { LanguageSection } from './sections/LanguageSection'
 import { ConnectionSection } from './sections/ConnectionSection'
@@ -30,6 +32,8 @@ function renderSection(section: SettingsSection, version: string) {
       return <DevicesSection />
     case 'general':
       return <GeneralSection />
+    case 'experience':
+      return <ExperienceSection />
     case 'language':
       return <LanguageSection />
     case 'connection':
@@ -54,6 +58,7 @@ const ACCOUNT_NAV: NavEntry = {
 const NAV: NavEntry[] = [
   { id: 'devices', icon: LaptopIcon, labelKey: 'settings:pairing.pairedDevices' },
   { id: 'general', icon: SlidersHorizontalIcon, labelKey: 'settings:sections.general' },
+  { id: 'experience', icon: MoonIcon, labelKey: 'Experience & Themes' },
   { id: 'language', icon: GlobeIcon, labelKey: 'settings:languageTitle' },
   { id: 'connection', icon: WaypointsIcon, labelKey: 'settings:rows.connection' },
   { id: 'feedback', icon: MailIcon, labelKey: 'settings:rows.feedback' },

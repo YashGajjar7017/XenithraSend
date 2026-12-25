@@ -1,23 +1,11 @@
 import { useEffect, useState } from 'react'
+import {
+  getOrCreateCountdownTargetMs,
+  subscribeExperience,
+  subscribeReplayIntro
+} from '../../lifecycle/experienceStorage'
+import { playIntroDrone, playMinimizeWhoosh } from '../../lifecycle/soundEngine'
 import { zLayer } from '../../zLayer'
-
-const STORAGE_KEY = 'xenithrasend.doomsday.target'
-const ONE_YEAR_MS = 365 * 24 * 60 * 60 * 1000
-
-function getOrCreateTargetMs(): number {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY)
-    const parsed = raw ? Number(raw) : NaN
-    if (Number.isFinite(parsed) && parsed > Date.now()) {
-      return parsed
-    }
-    const target = Date.now() + ONE_YEAR_MS
-    window.localStorage.setItem(STORAGE_KEY, String(target))
-    return target
-  } catch {
-    return Date.now() + ONE_YEAR_MS
-  }
-}
 
 interface CountdownParts {
   days: number
@@ -45,11 +33,11 @@ function formatRemaining(targetMs: number, nowMs: number): CountdownParts {
 type Phase = 'intro' | 'minimizing' | 'header'
 
 /**
- * Displays the Doomsday startup theme ("App developer will return into Doomsday")
- * with a 1-year countdown timer, then smoothly minimizes and docks into the header.
+ * Full-screen Black & White intro ("The Coders Will Return in {time}")
+ * with Web Audio synthesized sound effects and smooth transition to the header.
  */
 export function DoomsdayCountdown() {
-  const [targetMs] = useState(getOrCreateTargetMs)
+  const [targetMs, setTargetMs] = useState(getOrCreateCountdownTargetMs)
   const [nowMs, setNowMs] = useState(() => Date.now())
   const [phase, setPhase] = useState<Phase>('intro')
 
@@ -59,14 +47,30 @@ export function DoomsdayCountdown() {
   }, [])
 
   useEffect(() => {
+    return subscribeExperience(() => {
+      setTargetMs(getOrCreateCountdownTargetMs())
+    })
+  }, [])
+
+  useEffect(() => {
+    return subscribeReplayIntro(() => {
+      setPhase('intro')
+    })
+  }, [])
+
+  useEffect(() => {
     if (phase !== 'intro') return
-    const t1 = window.setTimeout(() => setPhase('minimizing'), 2600)
+    playIntroDrone()
+    const t1 = window.setTimeout(() => {
+      playMinimizeWhoosh()
+      setPhase('minimizing')
+    }, 3000)
     return () => window.clearTimeout(t1)
   }, [phase])
 
   useEffect(() => {
     if (phase !== 'minimizing') return
-    const t2 = window.setTimeout(() => setPhase('header'), 700)
+    const t2 = window.setTimeout(() => setPhase('header'), 750)
     return () => window.clearTimeout(t2)
   }, [phase])
 
@@ -74,7 +78,10 @@ export function DoomsdayCountdown() {
   const compactText = `${days}d ${hours}h ${minutes}m ${seconds}s`
 
   const skipIntro = () => {
-    if (phase === 'intro') setPhase('minimizing')
+    if (phase === 'intro') {
+      playMinimizeWhoosh()
+      setPhase('minimizing')
+    }
   }
 
   return (
@@ -83,40 +90,47 @@ export function DoomsdayCountdown() {
         <div
           onClick={skipIntro}
           role='dialog'
-          aria-label='Doomsday countdown'
+          aria-label='The coders will return countdown'
           style={{
             zIndex: zLayer.interrupt,
-            background:
-              phase === 'intro'
-                ? 'radial-gradient(circle at 50% 42%, rgba(185, 28, 28, 0.28) 0%, rgba(15, 10, 14, 0.96) 62%, rgba(7, 7, 10, 0.99) 100%)'
-                : 'transparent',
             pointerEvents: phase === 'intro' ? 'auto' : 'none'
           }}
-          className={`fixed inset-0 flex items-center justify-center transition-all duration-700 ease-out ${
+          className={`fixed inset-0 flex items-center justify-center overflow-hidden bg-black transition-opacity duration-700 ease-out ${
             phase === 'minimizing' ? 'opacity-0' : 'opacity-100'
           }`}
         >
+          {/* Subtle B&W radial & grid atmosphere */}
           <div
-            className={`flex flex-col items-center rounded-2xl border border-red-500/35 bg-[#120b0e]/90 px-10 py-8 text-center shadow-[0_0_80px_rgba(220,38,38,0.28)] backdrop-blur-md transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            aria-hidden
+            className='pointer-events-none absolute inset-0 opacity-25'
+            style={{
+              backgroundImage:
+                'linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px)',
+              backgroundSize: '42px 42px'
+            }}
+          />
+          <div
+            aria-hidden
+            className='pointer-events-none absolute h-[520px] w-[520px] rounded-full bg-white/[0.06] blur-[110px]'
+          />
+
+          <div
+            className={`relative flex flex-col items-center rounded-2xl border border-white/25 bg-black/90 px-12 py-10 text-center shadow-[0_0_100px_rgba(255,255,255,0.12)] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               phase === 'minimizing'
-                ? 'translate-x-[36vw] -translate-y-[44vh] scale-[0.22] opacity-0'
+                ? 'translate-x-[38vw] -translate-y-[45vh] scale-[0.18] opacity-0'
                 : 'translate-x-0 translate-y-0 scale-100 opacity-100'
             }`}
           >
-            <span className='mb-3 inline-flex items-center gap-2 rounded-full border border-red-500/40 bg-red-500/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-red-300'>
-              <span className='h-2 w-2 animate-pulse rounded-full bg-red-500' />
-              XenithraSend • Doomsday Protocol
+            <span className='mb-4 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-white'>
+              <span className='h-2 w-2 animate-ping rounded-full bg-white' />
+              XenithraSend • Standby Protocol
             </span>
 
-            <h2 className='m-0 text-[26px] font-bold tracking-[-0.02em] text-white'>
-              App developer will return into Doomsday
+            <h2 className='m-0 text-[28px] font-extrabold uppercase tracking-[0.06em] text-white'>
+              The Coders Will Return In
             </h2>
 
-            <p className='mb-6 mt-2 text-[13px] text-red-200/75'>
-              1-year countdown active — minimizing to header
-            </p>
-
-            <div className='flex items-center gap-3 font-mono text-white'>
+            <div className='my-7 flex items-center gap-3.5 font-mono text-white'>
               {[
                 { val: String(days), label: 'DAYS' },
                 { val: hours, label: 'HRS' },
@@ -125,35 +139,42 @@ export function DoomsdayCountdown() {
               ].map((unit) => (
                 <div
                   key={unit.label}
-                  className='flex min-w-[74px] flex-col items-center rounded-xl border border-red-500/30 bg-black/50 px-3 py-2.5'
+                  className='flex min-w-[82px] flex-col items-center rounded-xl border border-white/25 bg-white/[0.04] px-3.5 py-3 shadow-inner'
                 >
-                  <span className='text-[28px] font-bold leading-none text-red-400'>
+                  <span className='text-[32px] font-bold leading-none tracking-tight text-white'>
                     {unit.val}
                   </span>
-                  <span className='mt-1.5 text-[10px] tracking-[0.16em] text-red-200/60'>
+                  <span className='mt-2 text-[10px] tracking-[0.2em] text-white/60'>
                     {unit.label}
                   </span>
                 </div>
               ))}
             </div>
+
+            <p className='m-0 text-[11.5px] uppercase tracking-[0.18em] text-white/50'>
+              Initializing P2P Engine • Click anywhere to dock
+            </p>
           </div>
         </div>
       )}
 
       <button
         type='button'
-        onClick={() => setPhase('intro')}
-        title='App developer will return into Doomsday — click to expand'
+        onClick={() => {
+          playIntroDrone()
+          setPhase('intro')
+        }}
+        title='The coders will return — click to expand'
         style={{ WebkitAppRegion: 'no-drag' } as React.CSSProperties}
-        className={`mr-4 inline-flex items-center gap-2 rounded-full border border-red-500/35 bg-red-500/10 px-3 py-1 text-[11px] font-medium text-red-300 transition-all duration-500 hover:border-red-400/60 hover:bg-red-500/20 ${
+        className={`mr-4 inline-flex items-center gap-2 rounded-full border border-border-primary bg-background-subtle px-3 py-1 text-[11px] font-medium text-text-primary transition-all duration-500 hover:border-text-secondary ${
           phase === 'header'
             ? 'translate-y-0 scale-100 opacity-100'
             : 'pointer-events-none -translate-y-2 scale-90 opacity-0'
         }`}
       >
-        <span className='h-1.5 w-1.5 animate-pulse rounded-full bg-red-500' />
-        <span className='hidden sm:inline text-red-200/80'>Doomsday Return:</span>
-        <span className='font-mono font-semibold text-red-300'>{compactText}</span>
+        <span className='h-1.5 w-1.5 animate-pulse rounded-full bg-text-primary' />
+        <span className='hidden sm:inline text-text-muted'>Coders return in</span>
+        <span className='font-mono font-semibold text-text-primary'>{compactText}</span>
       </button>
     </>
   )

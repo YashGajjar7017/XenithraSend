@@ -163,3 +163,24 @@
     }
   }
 }
+
+:root[data-xenithra-theme='noir'] {
+  --as-color-accent: #e5e5e5;
+  --as-color-accent-hover: #ffffff;
+  --as-color-accent-active: #d4d4d4;
+  --as-color-on-accent: #09090b;
+}
+
+:root[data-xenithra-theme='crimson'] {
+  --as-color-accent: #ef4444;
+  --as-color-accent-hover: #dc2626;
+  --as-color-accent-active: #b91c1c;
+  --as-color-on-accent: #ffffff;
+}
+
+:root[data-xenithra-theme='emerald'] {
+  --as-color-accent: #10b981;
+  --as-color-accent-hover: #059669;
+  --as-color-accent-active: #047857;
+  --as-color-on-accent: #ffffff;
+}

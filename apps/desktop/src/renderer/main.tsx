@@ -31,10 +31,13 @@ import { getCustomRelay, getCustomRelayFallback, isRelayEnabled } from './lifecy
 import { startAccountSync } from './lifecycle/account'
 import { getSavedLocalePreference } from './lifecycle/localePreferenceStorage'
 import { getSavedThemePreference, setSavedThemePreference } from './lifecycle/themeStorage'
+import { applyAccentThemeToDom, getAccentTheme } from './lifecycle/experienceStorage'
 import { getDesktopSystemLocales } from './lifecycle/systemLocale'
 import './strict.css'
 import './fonts.css'
 import './index.css'
+
+applyAccentThemeToDom(getAccentTheme())
 
 function DesktopCrashScreen({ error }: { error: Error }) {
   const { t } = useTranslation(['errors'])

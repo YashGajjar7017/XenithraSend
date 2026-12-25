@@ -19,7 +19,11 @@ import { PreparingView } from './PreparingView'
 import { SelectFilesView } from './SelectFilesView'
 import { ShareView } from './ShareView'
 
-export default function SendPage() {
+export default function SendPage({
+  onSwitchTab
+}: {
+  onSwitchTab?: (tab: 'send' | 'receive') => void
+}) {
   const { t } = useTranslation(['send', 'common'])
   const selectedFiles = useTransferStore((s) => s.selectedFiles)
   const draftPhase = useTransferStore((s) => s.draftPhase)
@@ -114,7 +118,10 @@ export default function SendPage() {
       title={copy.title}
     >
       <div className='flex h-full flex-col overflow-y-auto overflow-x-hidden'>
-        <NetworkModeBar />
+        <NetworkModeBar
+          onQuickWifiSend={() => onSwitchTab?.('send')}
+          onQuickWifiReceive={() => onSwitchTab?.('receive')}
+        />
         <div className='min-h-0 flex-1'>{renderView()}</div>
       </div>
     </TransferCardFrame>

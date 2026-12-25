@@ -23,7 +23,11 @@ import {
   useTransferStore
 } from '@altersend/domain'
 
-export default function ReceivePage() {
+export default function ReceivePage({
+  onSwitchTab
+}: {
+  onSwitchTab?: (tab: 'send' | 'receive') => void
+}) {
   const { t } = useTranslation(['receive', 'common'])
   const connectionType = useTransferStore((s) => s.connectionType)
   const errorCode = useTransferStore((s) => s.errorCode)
@@ -131,7 +135,10 @@ export default function ReceivePage() {
       headerRight={step === 'reconnecting' ? <Spinner size={18} /> : undefined}
       footer={renderFooter()}
     >
-      <NetworkModeBar />
+      <NetworkModeBar
+        onQuickWifiSend={() => onSwitchTab?.('send')}
+        onQuickWifiReceive={() => onSwitchTab?.('receive')}
+      />
       {renderView()}
     </TransferCardFrame>
   )

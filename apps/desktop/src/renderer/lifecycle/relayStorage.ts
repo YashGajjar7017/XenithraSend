@@ -6,6 +6,12 @@ import {
 } from '@altersend/domain'
 
 const KEY = 'altersend.relay.enabled'
+const relayEnabledListeners = new Set<() => void>()
+
+export function subscribeRelayEnabled(fn: () => void): () => void {
+  relayEnabledListeners.add(fn)
+  return () => relayEnabledListeners.delete(fn)
+}
 
 export function isRelayEnabled(): boolean {
   try {
@@ -20,6 +26,7 @@ function setRelayEnabledStorage(value: boolean): void {
   try {
     window.localStorage.setItem(KEY, value ? '1' : '0')
   } catch {}
+  for (const fn of relayEnabledListeners) fn()
 }
 
 const CUSTOM_KEY = 'altersend.relay.custom'

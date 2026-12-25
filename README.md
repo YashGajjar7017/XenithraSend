@@ -1,6 +1,6 @@
 <div align="center">
   <br />
-  <img src="assets/altersend-logo.png" alt="AlterSend" width="280" />
+  <img src="assets/altersend-logo.png" alt="XenithraSend" width="280" />
   <br />
   <br />
 
@@ -46,7 +46,18 @@ Files go directly between your devices — end-to-end encrypted, no accounts, no
 
 ## About
 
-AlterSend is a free, open-source app for sending files directly between your devices, with no cloud storage and no uploads. Files transfer P2P with no size limit and are end-to-end encrypted.
+XenithraSend is a free, open-source app for sending files directly between your devices, with no cloud storage and no uploads. Files transfer P2P with no size limit and are end-to-end encrypted.
+
+## XenithraSend Updates (Sequential)
+
+1. **Monorepo & Environment Setup** — Configured `.env` templates, Node 22+ toolchain, workspace packages, and library builds (`npm run build:libs`).
+2. **XenithraSend Rebrand** — Renamed all user-facing branding across Desktop, Mobile, Web, and all 13 locale catalogs to **XenithraSend**.
+3. **Custom Relay IP / Port / Pubkey** — Added separate **IP/Host**, optional **Port**, and optional **Public Key** inputs under **Settings → Relay → Self-hosted relay**.
+4. **LocalSend (Wi-Fi) vs. Internet Sharing** — Added a mode switcher in Send & Receive plus quick **Wi-Fi Send** and **Wi-Fi Receive** buttons for instant unlimited LAN transfers without relay.
+5. **XenithraSend Pro UI** — Updated the subscription & onboarding paywall UI for XenithraSend.
+6. **"The Coders Will Return" B&W Intro + Web Audio SFX** — Added a full-screen Black & White startup animation with synthesized Web Audio sound effects and a 1-year countdown that smoothly minimizes into the header.
+7. **Proof-of-Work Transfer Visualizer** — Added a live cryptographic hash & nonce mining visualizer during active file sending and receiving.
+8. **Experience & Themes Settings** — Added **Settings → Experience & Themes** with selectable themes (*Monochrome Noir*, *Cyber Crimson*, *Matrix Emerald*, *Classic*), sound toggle, Proof-of-Work toggle, intro replay, and countdown reset.
 
 Why use WeTransfer, Dropbox, or Google Drive when you can send files straight to the recipient, instantly and privately, with no upload step?
 
