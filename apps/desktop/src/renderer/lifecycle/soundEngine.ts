@@ -16,6 +16,48 @@ function getAudioContext(): AudioContext | null {
 }
 
 /**
+ * Plays a heroic cinematic brass/orchestral fanfare for the B&W XenithraSend logo reveal.
+ */
+export function playHeroicFanfare(): void {
+  if (!isSoundEnabled() || (typeof document !== 'undefined' && document.hidden)) return
+  const audio = getAudioContext()
+  if (!audio) return
+
+  const now = audio.currentTime
+  const filter = audio.createBiquadFilter()
+  filter.type = 'lowpass'
+  filter.frequency.setValueAtTime(240, now)
+  filter.frequency.exponentialRampToValueAtTime(1600, now + 0.9)
+  filter.frequency.exponentialRampToValueAtTime(620, now + 2.2)
+
+  const master = audio.createGain()
+  master.gain.setValueAtTime(0.001, now)
+  master.gain.exponentialRampToValueAtTime(0.13, now + 0.25)
+  master.gain.exponentialRampToValueAtTime(0.09, now + 1.4)
+  master.gain.exponentialRampToValueAtTime(0.001, now + 2.4)
+  filter.connect(master)
+  master.connect(audio.destination)
+
+  // Heroic fifth + octave progression (C2 -> G2 -> C3 -> Eb3 -> G3)
+  const notes = [
+    { freq: 65.41, start: 0, dur: 2.3, type: 'sawtooth' as OscillatorType },
+    { freq: 98.0, start: 0.12, dur: 2.1, type: 'sawtooth' as OscillatorType },
+    { freq: 130.81, start: 0.35, dur: 1.9, type: 'triangle' as OscillatorType },
+    { freq: 155.56, start: 0.75, dur: 1.5, type: 'triangle' as OscillatorType },
+    { freq: 196.0, start: 1.05, dur: 1.3, type: 'sine' as OscillatorType }
+  ]
+
+  for (const note of notes) {
+    const osc = audio.createOscillator()
+    osc.type = note.type
+    osc.frequency.setValueAtTime(note.freq, now + note.start)
+    osc.connect(filter)
+    osc.start(now + note.start)
+    osc.stop(now + note.start + note.dur)
+  }
+}
+
+/**
  * Plays a deep cinematic sub-bass drone + high harmonic shimmer for the B&W intro.
  */
 export function playIntroDrone(): void {

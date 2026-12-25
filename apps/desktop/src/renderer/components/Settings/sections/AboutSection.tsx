@@ -12,7 +12,7 @@ import {
 import type { IconComponent } from '@altersend/components/icons'
 import { useTranslation } from '@altersend/locales'
 import { aboutLinkGroups, type AboutLinkKey } from '@altersend/domain'
-import logo from '../../../../../../../assets/logo.png'
+import { XenithraLogo } from '../../XenithraLogo'
 import { bridgeApi } from '../../../api/bridgeApi'
 import { SectionShell } from './SectionShell'
 
@@ -44,7 +44,7 @@ export function AboutSection({ version }: { version: string }) {
           <MenuItem
             isLast
             iconSize={36}
-            icon={<img src={logo} alt='' aria-hidden className='h-9 w-9 rounded-md object-cover' />}
+            icon={<XenithraLogo size={32} />}
             label='XenithraSend'
             value={`v${version}`}
           />

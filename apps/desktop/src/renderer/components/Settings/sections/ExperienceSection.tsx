@@ -13,6 +13,11 @@ import {
   type XenithraAccentTheme
 } from '../../../lifecycle/experienceStorage'
 import { playIntroDrone, playTransferComplete } from '../../../lifecycle/soundEngine'
+import {
+  checkGitHubUpdate,
+  isThreeDayAutoUpdateEnabled,
+  setThreeDayAutoUpdateEnabled
+} from '../../../lifecycle/githubUpdater'
 import { useToast } from '../../Toast'
 import { SectionShell } from './SectionShell'
 
@@ -28,6 +33,8 @@ export function ExperienceSection() {
   const [sound, setSound] = useState(isSoundEnabled)
   const [pow, setPow] = useState(isPowAnimationEnabled)
   const [accent, setAccent] = useState<XenithraAccentTheme>(getAccentTheme)
+  const [autoUpdate, setAutoUpdate] = useState(isThreeDayAutoUpdateEnabled)
+  const [checkingUpdate, setCheckingUpdate] = useState(false)
 
   useEffect(() => {
     return subscribeExperience(() => {
@@ -127,6 +134,64 @@ export function ExperienceSection() {
                 }}
               >
                 Reset Timer
+              </Button>
+            }
+          />
+        </LinkCard>
+
+        <LinkCard>
+          <LinkRow
+            compact
+            label='Auto-Check GitHub Every 3 Days'
+            subtitle='Checks upstream commits for incremental code updates'
+            trailing={
+              <ToggleSwitch
+                checked={autoUpdate}
+                onChange={(next) => {
+                  setThreeDayAutoUpdateEnabled(next)
+                  setAutoUpdate(next)
+                }}
+              />
+            }
+          />
+          <LinkRow
+            compact
+            isLast
+            label='Check GitHub Updates Now'
+            subtitle='Fetch latest commit delta without redownloading the whole app'
+            trailing={
+              <Button
+                size='sm'
+                variant='secondary'
+                loading={checkingUpdate}
+                onClick={() => {
+                  setCheckingUpdate(true)
+                  void checkGitHubUpdate(true)
+                    .then((res) => {
+                      if (!res) {
+                        toast.show({
+                          title: 'Could not reach GitHub',
+                          variant: 'error',
+                          durationMs: 2500
+                        })
+                      } else if (res.hasUpdate) {
+                        toast.show({
+                          title: `New update (${res.latestSha?.slice(0, 7)})`,
+                          hint: res.message ?? 'Run git pull --ff-only to apply delta',
+                          durationMs: 4000
+                        })
+                      } else {
+                        toast.show({
+                          title: 'Up to date',
+                          hint: res.latestSha ? `Commit ${res.latestSha.slice(0, 7)}` : undefined,
+                          durationMs: 2500
+                        })
+                      }
+                    })
+                    .finally(() => setCheckingUpdate(false))
+                }}
+              >
+                Check Now
               </Button>
             }
           />

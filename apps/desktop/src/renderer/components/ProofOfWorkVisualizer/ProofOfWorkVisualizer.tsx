@@ -55,16 +55,17 @@ export function ProofOfWorkVisualizer({
     completedRef.current = false
 
     const tick = window.setInterval(() => {
+      if (document.hidden) return
       setNonce((prev) => {
         const next = prev + Math.floor(17 + Math.random() * 79)
         setHashes((old) => [pseudoHash(next), ...old.slice(0, 2)])
         return next
       })
-    }, 110)
+    }, 140)
 
     const audioTick = window.setInterval(() => {
-      playMineTick()
-    }, 550)
+      if (!document.hidden) playMineTick()
+    }, 650)
 
     return () => {
       window.clearInterval(tick)

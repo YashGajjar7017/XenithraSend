@@ -1,5 +1,5 @@
 import { useTranslation } from '@altersend/locales'
-import logo from '../../../../../../assets/logo.png'
+import { XenithraLogo } from '../../components/XenithraLogo'
 
 export default function BridgeUnavailablePage() {
   const { t } = useTranslation(['errors', 'common'])
@@ -26,12 +26,7 @@ export default function BridgeUnavailablePage() {
       >
         <div className='mx-auto flex h-8 w-full select-none items-center justify-between gap-3 px-3 text-[11px] text-text-muted'>
           <div className='flex min-w-0 items-center gap-2'>
-            <img
-              src={logo}
-              alt='XenithraSend'
-              className='h-3.5 w-3.5 shrink-0 object-contain opacity-85'
-            />
-            <span className='truncate font-medium text-text-secondary'>XenithraSend</span>
+            <XenithraLogo size={16} showWordmark />
           </div>
           <div className='flex min-w-0 items-center justify-center gap-2 text-text-secondary'>
             <div className='h-1.5 w-1.5 shrink-0 rounded-full bg-danger' />

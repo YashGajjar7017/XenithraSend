@@ -1,16 +1,27 @@
+import { useEffect, useState } from 'react'
 import {
   DownloadIcon,
   PanelLeftCloseIcon,
   PanelLeftOpenIcon,
   SendIcon,
-  SlidersHorizontalIcon
+  SlidersHorizontalIcon,
+  UploadIcon,
+  WaypointsIcon
 } from '@altersend/components/icons'
 import { useTransferStore } from '@altersend/domain'
 import { useTranslation } from '@altersend/locales'
-import logoMarkOnLight from '../../../../../../assets/altersend-logo-dark.png'
-import logoMarkOnDark from '../../../../../../assets/altersend-logo.png'
-import { Button, ListItem, ThemeType, useTheme } from '@altersend/components'
+import { Button, ListItem } from '@altersend/components'
+import { bridgeApi } from '../../api/bridgeApi'
+import {
+  getCustomRelay,
+  getCustomRelayFallback,
+  isRelayEnabled,
+  relayStoragePort,
+  subscribeRelayEnabled
+} from '../../lifecycle/relayStorage'
 import { openSettingsPanel } from '../Settings'
+import { useToast } from '../Toast'
+import { XenithraLogo } from '../XenithraLogo'
 
 export type TransferTab = 'send' | 'receive'
 
@@ -26,12 +37,59 @@ export function Sidebar({
   onToggleCollapsed: () => void
 }) {
   const { t } = useTranslation(['common'])
-  const { themeType } = useTheme()
+  const toast = useToast()
   const role = useTransferStore((s) => s.role)
-  const logoMark = themeType === ThemeType.Light ? logoMarkOnLight : logoMarkOnDark
+  const [relayEnabled, setRelayEnabled] = useState(isRelayEnabled)
+
+  useEffect(() => {
+    return subscribeRelayEnabled(() => setRelayEnabled(isRelayEnabled()))
+  }, [])
+
   const toggleLabel = collapsed
     ? t('common:labels.expandSidebar')
     : t('common:labels.collapseSidebar')
+
+  const setNetworkRelay = (enabled: boolean) => {
+    relayStoragePort.setEnabled(enabled)
+    setRelayEnabled(enabled)
+    bridgeApi.worker
+      .setRelayConfig({
+        enabled,
+        customRelay: getCustomRelay(),
+        customRelayFallback: getCustomRelayFallback()
+      })
+      .catch((error) => console.error('Sidebar: setRelayConfig failed', error))
+  }
+
+  const handleBluetoothShare = async () => {
+    const nav = navigator as Navigator & {
+      bluetooth?: { requestDevice: (opts: { acceptAllDevices: boolean }) => Promise<{ name?: string }> }
+    }
+    if (!nav.bluetooth) {
+      toast.show({
+        title: 'Bluetooth Hardware Unavailable',
+        hint: 'Use LocalSend Request / Receive over Wi-Fi for 50x faster large file transfers.',
+        durationMs: 3500
+      })
+      return
+    }
+    try {
+      const device = await nav.bluetooth.requestDevice({ acceptAllDevices: true })
+      toast.show({
+        title: `Bluetooth paired: ${device.name || 'Nearby Device'}`,
+        hint: 'Switching to LocalSend Wi-Fi for high-speed large file transfer.',
+        durationMs: 3500
+      })
+      setNetworkRelay(false)
+      onSelect('send')
+    } catch {
+      toast.show({
+        title: 'Bluetooth scan cancelled',
+        hint: 'Tip: Use LocalSend Request / Receive for fast Wi-Fi large files.',
+        durationMs: 2800
+      })
+    }
+  }
 
   return (
     <aside
@@ -46,9 +104,7 @@ export function Sidebar({
           collapsed ? 'justify-center px-3' : 'justify-between gap-2.5 px-4'
         }`}
       >
-        {!collapsed && (
-          <img src={logoMark} alt='XenithraSend' className='h-6 w-auto shrink-0 object-contain' />
-        )}
+        {!collapsed && <XenithraLogo size={24} showWordmark />}
         {collapsed ? (
           <ListItem
             icon={<PanelLeftOpenIcon size={17} />}
@@ -82,18 +138,61 @@ export function Sidebar({
           label={t('common:labels.send')}
           tooltip={t('common:labels.send')}
           collapsed={collapsed}
-          active={activeTab === 'send'}
-          showDot={role === 'sender'}
-          onClick={() => onSelect('send')}
+          active={activeTab === 'send' && relayEnabled}
+          showDot={role === 'sender' && relayEnabled}
+          onClick={() => {
+            setNetworkRelay(true)
+            onSelect('send')
+          }}
         />
         <ListItem
           icon={<DownloadIcon size={18} />}
           label={t('common:labels.receive')}
           tooltip={t('common:labels.receive')}
           collapsed={collapsed}
-          active={activeTab === 'receive'}
-          showDot={role === 'receiver'}
-          onClick={() => onSelect('receive')}
+          active={activeTab === 'receive' && relayEnabled}
+          showDot={role === 'receiver' && relayEnabled}
+          onClick={() => {
+            setNetworkRelay(true)
+            onSelect('receive')
+          }}
+        />
+
+        <div className='my-2 h-px w-full bg-border-primary' />
+
+        <ListItem
+          icon={<UploadIcon size={18} />}
+          label='LocalSend Request'
+          tooltip='LocalSend Request (Wi-Fi LAN)'
+          collapsed={collapsed}
+          active={activeTab === 'send' && !relayEnabled}
+          showDot={role === 'sender' && !relayEnabled}
+          onClick={() => {
+            setNetworkRelay(false)
+            onSelect('send')
+          }}
+        />
+        <ListItem
+          icon={<WaypointsIcon size={18} />}
+          label='LocalSend Receive'
+          tooltip='LocalSend Receive (Wi-Fi LAN)'
+          collapsed={collapsed}
+          active={activeTab === 'receive' && !relayEnabled}
+          showDot={role === 'receiver' && !relayEnabled}
+          onClick={() => {
+            setNetworkRelay(false)
+            onSelect('receive')
+          }}
+        />
+
+        <div className='my-2 h-px w-full bg-border-primary' />
+
+        <ListItem
+          icon={<WaypointsIcon size={18} />}
+          label='Bluetooth Quick Share'
+          tooltip='Pair Bluetooth / Quick Large File Share'
+          collapsed={collapsed}
+          onClick={() => void handleBluetoothShare()}
         />
       </nav>
 

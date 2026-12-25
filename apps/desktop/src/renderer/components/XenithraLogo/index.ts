@@ -1,0 +1,1 @@
+export { XenithraLogo } from './XenithraLogo'

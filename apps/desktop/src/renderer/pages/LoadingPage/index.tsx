@@ -1,5 +1,5 @@
 import { useTranslation } from '@altersend/locales'
-import logo from '../../../../../../assets/logo.png'
+import { XenithraLogo } from '../../components/XenithraLogo'
 import loadingSvg from '../../../../../../assets/loading.svg'
 
 interface LoadingPageProps {
@@ -16,12 +16,7 @@ export default function LoadingPage({ progress = 0 }: LoadingPageProps) {
       <div className='h-10 w-full shrink-0' style={{ WebkitAppRegion: 'drag' }} />
 
       <div className='mt-3 flex shrink-0 items-center px-6'>
-        <div className='flex items-center gap-2.5'>
-          <img src={logo} alt='XenithraSend' className='h-7 w-7 object-contain' />
-          <span className='text-[20px] font-bold tracking-[-0.02em] text-text-primary'>
-            XenithraSend
-          </span>
-        </div>
+        <XenithraLogo size={28} showWordmark />
       </div>
 
       <div className='flex min-h-0 flex-1 flex-col items-center justify-center px-8 py-6'>

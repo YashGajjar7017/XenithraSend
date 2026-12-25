@@ -1,7 +1,7 @@
 import { Button, Spinner } from '@altersend/components'
 import { InfoIcon } from '@altersend/components/icons'
 import { useTranslation } from '@altersend/locales'
-import { NetworkModeBar, TransferActionGroup, TransferCardFrame } from '../../components'
+import { TransferActionGroup, TransferCardFrame } from '../../components'
 import { openSettingsPanel } from '../../components/Settings'
 import { ConnectFailureActions } from './ConnectFailureActions'
 import { ConnectFailureView } from './ConnectFailureView'
@@ -23,11 +23,7 @@ import {
   useTransferStore
 } from '@altersend/domain'
 
-export default function ReceivePage({
-  onSwitchTab
-}: {
-  onSwitchTab?: (tab: 'send' | 'receive') => void
-}) {
+export default function ReceivePage() {
   const { t } = useTranslation(['receive', 'common'])
   const connectionType = useTransferStore((s) => s.connectionType)
   const errorCode = useTransferStore((s) => s.errorCode)
@@ -135,10 +131,6 @@ export default function ReceivePage({
       headerRight={step === 'reconnecting' ? <Spinner size={18} /> : undefined}
       footer={renderFooter()}
     >
-      <NetworkModeBar
-        onQuickWifiSend={() => onSwitchTab?.('send')}
-        onQuickWifiReceive={() => onSwitchTab?.('receive')}
-      />
       {renderView()}
     </TransferCardFrame>
   )

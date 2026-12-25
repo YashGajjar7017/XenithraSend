@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   acceptInvite,
   clearSession,
@@ -20,6 +20,7 @@ import {
   WhatsNewModal
 } from './components'
 import { isOnboardingCompleted, markOnboardingCompleted } from './lifecycle/onboardingStorage'
+import { checkGitHubUpdate } from './lifecycle/githubUpdater'
 import { useExternalFiles } from './lifecycle/useExternalFiles'
 import { useUpdateReady } from './lifecycle/useUpdateReady'
 import { whatsNewStorage } from './lifecycle/whatsNewStorage'
@@ -48,6 +49,10 @@ export default function App() {
     isReturningUser: isOnboardingCompleted
   })
   const externalFiles = useExternalFiles(() => setActiveTab('send'))
+
+  useEffect(() => {
+    void checkGitHubUpdate(false)
+  }, [])
 
   const switchTab = (next: TransferTab, onSwitched?: () => void): void => {
     if (next === activeTab) {
