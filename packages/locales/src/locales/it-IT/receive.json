@@ -1,0 +1,203 @@
+{
+  "page": {
+    "tabTitle": "Ricevi",
+    "join": {
+      "title": "Ricevi file",
+      "description": "Inserisci un codice di connessione di 64 caratteri dal mittente per eseguire lo streaming dei suoi file.",
+      "mobileDescription": "Scansiona o importa il QR del mittente, oppure incolla il codice di 64 caratteri per avviare il trasferimento."
+    },
+    "connecting": {
+      "title": "Connessione"
+    },
+    "incomingTransfer": {
+      "title": "File disponibili",
+      "description": "{{count}} {{fileLabel}} · {{size}}",
+      "description_one": "{{count}} file disponibile · {{size}}",
+      "description_other": "{{count}} file · {{size}}"
+    },
+    "completed": {
+      "title_one": "File ricevuto",
+      "title_other": "File ricevuti",
+      "downloadsComplete": "Download completati"
+    },
+    "reconnecting": {
+      "title": "Riconnessione",
+      "description": "Riconnessione alla sessione. I file saranno nuovamente disponibili non appena il collegamento verrà ripristinato."
+    },
+    "interrupted": {
+      "title": "Trasferimento incompleto"
+    },
+    "senderEnded": {
+      "title": "La sessione è terminata"
+    },
+    "handshake": {
+      "title": "Connessione in corso",
+      "description": "Completamento dell'handshake sicuro con il mittente.",
+      "label": "Protezione"
+    },
+    "searching": {
+      "title": "Ricerca del mittente",
+      "description": "Assicurati che XenithraSend sia aperto sul suo dispositivo. Può richiedere fino a un minuto.",
+      "label": "Ricerca"
+    },
+    "reaching": {
+      "title": "Mittente trovato",
+      "description": "Creazione di una connessione sicura con il suo dispositivo…",
+      "label": "Trovato"
+    },
+    "relaying": {
+      "title": "Connessione tramite relay",
+      "description": "Le tue reti bloccano la connessione diretta, quindi XenithraSend usa il suo relay. I file restano crittografati end-to-end.",
+      "label": "Tramite relay"
+    },
+    "relayOff": {
+      "title": "Connessione diretta bloccata",
+      "description": "Le tue reti bloccano la connessione diretta e il relay è disattivato. Attivalo in Impostazioni → Relay.",
+      "label": "Relay disattivato"
+    },
+    "relayBusy": {
+      "title": "Connessione ancora in corso…",
+      "description": "Il relay è occupato in questo momento, quindi stiamo provando una connessione diretta. Può richiedere fino a un minuto.",
+      "proOffer": "<pro>Passa a Pro</pro> per avere la priorità sul relay.",
+      "label": "Relay occupato"
+    },
+    "sessionEnded": {
+      "title": "La sessione è terminata",
+      "description": "Ritorna per iniziare un nuovo trasferimento."
+    }
+  },
+  "panel": {
+    "filesReadyTitle": "File pronti",
+    "filesReadyDescription": "Il mittente ha file condivisi. Rivedili e avvia ciascun download quando è pronto.",
+    "receivedFiles": "File ricevuti"
+  },
+  "form": {
+    "codeLabel": "Codice di connessione",
+    "codePlaceholder": "Incolla il codice…",
+    "orPasteCode": "oppure incolla il codice di connessione"
+  },
+  "actions": {
+    "scanQr": "Scansiona il codice QR",
+    "allowCamera": "Consenti fotocamera",
+    "downloadAll": "Scarica tutto",
+    "view": "Visualizza",
+    "play": "Riproduci",
+    "open": "Apri",
+    "scanQrHint": "Usa la webcam per leggere il QR del mittente",
+    "downloadingPercent": "Download {{percent}}%",
+    "downloadAllWithSize": "Scarica tutto ({{size}})",
+    "showInFinder": "Mostra nel Finder",
+    "backToHome": "Torna alla home",
+    "viewPhotos": "Visualizza foto",
+    "scanOrImportQr": "Scansiona o importa QR",
+    "scanOrImportQrHintDesktop": "Usa la webcam o importa un’immagine QR salvata",
+    "scanOrImportQrHintMobile": "Usa la fotocamera o importa un’immagine salvata",
+    "importImage": "Importa immagine",
+    "importFromImage": "Importa da immagine",
+    "resume": "Riprendi",
+    "stop": "Ferma",
+    "resumeAll": "Riprendi tutto",
+    "openRelaySettings": "Impostazioni relay",
+    "useAnotherCode": "Usa un altro codice"
+  },
+  "errors": {
+    "invalidCode": "Inserisci un codice esadecimale valido di 64 caratteri.",
+    "invalidKey": "Immettere una chiave esadecimale valida di 64 caratteri.",
+    "joinFailed": "Impossibile partecipare alla sessione.",
+    "unreachable": "Impossibile raggiungere il mittente. Controlla il codice e riprova.",
+    "unsupportedQrTitle": "Codice QR non supportato",
+    "unsupportedQrHint": "Scansiona un codice di connessione XenithraSend.",
+    "mobileJoinFailedTitle": "Impossibile partecipare alla sessione",
+    "mobileJoinFailedHint": "Prova a eseguire nuovamente la scansione o incolla il codice manualmente.",
+    "cameraUnavailable": "Fotocamera non disponibile.",
+    "cameraCouldNotStart": "Non è stato possibile avviare la fotocamera. Incolla invece il codice di connessione.",
+    "downloadFailed": "Fallito",
+    "didntArrive": "Non è arrivato",
+    "transferIssue": "Problema di trasferimento",
+    "imageNoQrTitle": "Nessun codice QR trovato",
+    "imageNoQrHint": "Scegli un’immagine che mostri un codice QR XenithraSend.",
+    "imageUnsupportedQrHint": "Questa immagine non è un codice di connessione XenithraSend.",
+    "imageReadFailedTitle": "Impossibile leggere questa immagine"
+  },
+  "camera": {
+    "preparingTitle": "Preparazione della fotocamera",
+    "preparingDescription": "Controllo dell'accesso alla fotocamera in modo da poter scansionare il codice QR del mittente.",
+    "accessNeededTitle": "È necessario l'accesso alla fotocamera",
+    "accessNeededDescription": "Consenti l'accesso alla fotocamera per scansionare il codice QR di connessione di un mittente.",
+    "scanTitle": "Scansiona il codice QR",
+    "scanDescription": "Centrare il codice QR del mittente all'interno del frame. XenithraSend si connetterà automaticamente.",
+    "desktopHint": "Punta il codice QR del mittente verso la webcam: XenithraSend si connette automaticamente.",
+    "blockedTitle": "Accesso alla telecamera bloccato",
+    "blockedHint": "Consenti l'accesso alla fotocamera per XenithraSend nelle impostazioni di sistema, quindi riprova. Puoi anche incollare il codice.",
+    "noneTitle": "Nessuna fotocamera trovata",
+    "noneHint": "Collega una webcam per eseguire la scansione oppure incolla il codice di connessione.",
+    "unavailableTitle": "Fotocamera non disponibile",
+    "starting": "Avvio della fotocamera…",
+    "enableTitle": "Abilita l'accesso alla fotocamera",
+    "enableDescription": "Serve solo per scansionare il QR del mittente. Puoi anche tornare indietro e incollare il codice manualmente.",
+    "usePastedCode": "Usa invece il codice incollato",
+    "joiningDescription": "Accesso alla sessione del mittente.",
+    "scanImportTitle": "Scansiona o importa QR",
+    "scanImportDescription": "Centra il QR del mittente nel riquadro oppure importa un’immagine salvata. XenithraSend si connette automaticamente.",
+    "desktopImportHint": "Centra il QR del mittente nel riquadro oppure importa un’immagine salvata. XenithraSend si connette automaticamente.",
+    "enableImportDescription": "La fotocamera serve solo per scansionare un QR. Puoi anche importare un’immagine salvata o incollare il codice manualmente."
+  },
+  "status": {
+    "ready": "Pronto",
+    "saved": "Salvato",
+    "failed": "Fallito",
+    "paused": "In pausa",
+    "resuming": "Ripresa…",
+    "waiting": "In attesa…",
+    "downloadingPercent": "Download di {{percent}}%",
+    "percent": "{{percent}}%",
+    "waitingForFiles": "In attesa dei file dal mittente…"
+  },
+  "summary": {
+    "receivedCount_one": "Ricevuto {{completed}} di {{count}} file",
+    "receivedCount_other": "Ricevuto {{completed}} di {{count}} file",
+    "savedToPhotos_one": "Salvato in Foto",
+    "savedToPhotos_other": "{{count}} salvati in Foto",
+    "savedInFiles_one": "Salvato in File",
+    "savedInFiles_other": "{{count}} salvati in File",
+    "tapToView": "Tocca per visualizzare",
+    "saved": "salvato",
+    "savedToLocation": "salvato in {{location}}",
+    "receivedProgress": "{{completed}} di {{count}} ricevuti",
+    "filesSaved_one": "{{count}} file salvato",
+    "filesSaved_other": "{{count}} file salvati"
+  },
+  "connectFailure": {
+    "peerUnreachable": {
+      "label": "Non trovato",
+      "title": "Mittente non trovato",
+      "description": "Controlla il codice e assicurati che XenithraSend sia aperto sul suo dispositivo."
+    },
+    "directBlocked": {
+      "label": "Bloccata",
+      "title": "Connessione bloccata",
+      "description": "Mittente trovato, ma le tue reti hanno bloccato la connessione. Di solito aiuta disattivare la VPN o cambiare rete, per esempio passando ai dati mobili."
+    },
+    "relayOff": {
+      "label": "Relay disattivato",
+      "title": "Connessione diretta bloccata",
+      "description": "Mittente trovato, ma le tue reti bloccano le connessioni dirette e il relay è disattivato. Attiva il relay e riprova."
+    },
+    "relayBusy": {
+      "label": "Relay occupato",
+      "title": "Impossibile connettersi",
+      "description": "La connessione diretta non è riuscita e il relay è occupato. Prova un'altra rete su uno dei dispositivi."
+    }
+  },
+  "relayLimit": {
+    "free": "Il relay è gratuito fino a {{limit}}",
+    "locked": "Oltre il limite gratuito del relay",
+    "unlocked": "Sbloccato con Pro. Ora puoi scaricare tutto.",
+    "downloadSome": "Scarica {{files}} ({{size}})",
+    "directTitle": "Ottieni una connessione diretta",
+    "directSameWifi": "Collega entrambi i dispositivi alla stessa Wi-Fi",
+    "directVpn": "Oppure disattiva la VPN su entrambi",
+    "directFree": "I trasferimenti diretti sono gratuiti e senza limiti.",
+    "directOwnRelay": "Puoi anche usare un tuo relay, oppure disattivare il relay, nelle impostazioni del relay."
+  }
+}

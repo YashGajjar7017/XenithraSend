@@ -1,0 +1,25 @@
+{
+  "crash": {
+    "title": "出了點問題",
+    "desktopDescription": "XenithraSend 遇到意外錯誤，需要重新啟動。傳輸服務可能不穩定，因此重新啟動是最安全的選擇。",
+    "mobileDescription": "XenithraSend 遇到意外錯誤。請重試，或者如果問題仍然存在，請關閉並重新開啟應用程式。",
+    "restartXenithraSend": "重新啟動 XenithraSend",
+    "tryAgain": "再試一次"
+  },
+  "bridgeUnavailable": {
+    "title": "桌面連線無法使用",
+    "description": "此視窗未連接到桌面應用程式。請從桌面應用程式重新啟動 XenithraSend。",
+    "status": "桌面連線無法使用"
+  },
+  "transfer": {
+    "invalidTopic": "連線代碼無效。",
+    "joinFailed": "無法加入工作階段。",
+    "peerUnreachable": "找不到傳送者。請確認代碼，並確認對方裝置上已開啟 XenithraSend。",
+    "relayBusy": "無法連線。直連未成功，且中繼忙碌中。請在任一裝置上換一個網路。",
+    "relayBusyFree": "無法連線。直連未成功，且中繼忙碌中。請在任一裝置上換一個網路，或升級到 Pro。",
+    "directBlocked": "已找到傳送者，但你的網路封鎖了連線。關閉 VPN 或切換網路（例如改用行動數據）通常會有幫助。",
+    "relayOff": "已找到傳送者，但你的網路封鎖了直連，而且中繼已關閉。請開啟中繼後再試一次。",
+    "transferFailed": "傳輸失敗。請再試一次。",
+    "downloadFailed": "下載失敗。請再試一次。"
+  }
+}

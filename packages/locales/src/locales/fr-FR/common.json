@@ -1,0 +1,175 @@
+{
+  "app": {
+    "name": "XenithraSend",
+    "welcome": "Bienvenue dans XenithraSend",
+    "loadingTagline": "Les fichiers passent directement entre vos appareils.\nAucun serveur, aucune copie, aucun intermédiaire."
+  },
+  "actions": {
+    "back": "Retour",
+    "continue": "Continuer",
+    "getStarted": "Commencer",
+    "cancel": "Annuler",
+    "clear": "Effacer",
+    "close": "Fermer",
+    "copy": "Copier",
+    "copied": "Copié",
+    "connect": "Connecter",
+    "connecting": "Connexion…",
+    "done": "Terminé",
+    "save": "Enregistrer",
+    "endSession": "Terminer la session",
+    "restart": "Redémarrer",
+    "tryAgain": "Réessayer",
+    "dismiss": "Fermer",
+    "openSettings": "Ouvrir les paramètres",
+    "update": "Mettre à jour",
+    "downloadAll": "Téléchargez tout",
+    "paste": "Coller",
+    "openLink": "Ouvrir le lien",
+    "copyText": "Copier le texte",
+    "copyAllTexts": "Copier tous les textes",
+    "add": "Ajouter",
+    "showMore": "Afficher plus",
+    "showLess": "Afficher moins",
+    "learnMore": "En savoir plus"
+  },
+  "labels": {
+    "settings": "Paramètres",
+    "collapseSidebar": "Réduire la barre latérale",
+    "expandSidebar": "Développer la barre latérale",
+    "language": "Langue",
+    "systemDefault": "Système",
+    "camera": "Caméra",
+    "statusBar": "Barre d’état",
+    "transferMode": "Mode de transfert",
+    "version": "Version de l’app",
+    "platform": "Plateforme",
+    "desktop": "Ordinateur",
+    "mobile": "Appareil mobile",
+    "send": "Envoyer",
+    "receive": "Recevoir",
+    "connectionCode": "Code de connexion"
+  },
+  "files": {
+    "folder": "Dossier",
+    "count_one": "{{count}} fichier",
+    "count_other": "{{count}} fichiers",
+    "photos": "Photothèque",
+    "files": "Fichiers",
+    "downloads": "Fichiers › Téléchargements",
+    "photosAndXenithraSend": "Photos + dossier XenithraSend",
+    "alterSendFolder": "Dossier XenithraSend",
+    "text": "Texte",
+    "items_one": "{{count}} élément",
+    "items_other": "{{count}} éléments",
+    "texts_one": "{{count}} texte",
+    "texts_other": "{{count}} textes",
+    "filesGeneric": "des fichiers"
+  },
+  "update": {
+    "ready": "Mise à jour prête",
+    "available": "Mise à jour disponible",
+    "restart": "Redémarrer",
+    "update": "Mettre à jour",
+    "restartFailed": "Échec du redémarrage : veuillez quitter et rouvrir",
+    "description": "Une nouvelle version est disponible avec les derniers correctifs et améliorations.",
+    "updateNow": "Mettre à jour maintenant",
+    "notNow": "Plus tard"
+  },
+  "whatsNew": {
+    "heading": "Nouveautés d’XenithraSend {{version}}",
+    "subtitle_one": "Une chose à savoir.",
+    "subtitle_other": "{{count}} choses à savoir.",
+    "rate": {
+      "title": "Aidez XenithraSend à grandir",
+      "body": "XenithraSend grandit grâce au bouche-à-oreille. Une note ne prend que quelques secondes et aide d’autres personnes à le trouver.",
+      "action": "Noter XenithraSend",
+      "feedback": "Pas satisfait ? Envoyez un commentaire"
+    },
+    "releases": {
+      "v2_1_0": {
+        "support": {
+          "title": "Aidez à faire vivre XenithraSend",
+          "description": "Faire tourner les relais coûte de l'argent. Pro les finance et garde XenithraSend gratuit pour tous les autres."
+        },
+        "relayLimit": {
+          "title": "Relais gratuit jusqu'à 1 Go",
+          "description": "Les transferts gratuits par relais vont désormais jusqu'à 1 Mo/s. Les transferts directs restent gratuits et illimités."
+        },
+        "autoAccept": {
+          "title": "Accepter automatiquement des appareils associés",
+          "description": "Les transferts de vos appareils associés démarrent sans demander. À activer dans les Paramètres."
+        },
+        "reliability": {
+          "title": "Des transferts plus fiables",
+          "description": "Après une coupure réseau, le transfert reprend là où il s'était arrêté, et les connexions échouées peuvent être relancées."
+        }
+      },
+      "v2_0_0": {
+        "pro": {
+          "title": "Abonnement Pro",
+          "description": "Transferts relayés illimités, sans compte."
+        },
+        "relay": {
+          "title": "Relais personnalisé",
+          "description": "Passez par un relais que vous hébergez."
+        },
+        "background": {
+          "title": "Transferts en arrière-plan",
+          "description": "Continue même après avoir quitté l’app."
+        },
+        "share": {
+          "title": "Partage depuis toute app",
+          "description": "Envoyez depuis le menu de partage du système."
+        },
+        "lightMode": {
+          "title": "Thème clair",
+          "description": "Suit le système, ou fixez-le dans les réglages."
+        }
+      }
+    }
+  },
+  "status": {
+    "connected": "Connecté",
+    "wantsToSend": "veut vous envoyer {{label}}{{size}}",
+    "connectedViaRelay": "Connecté via relais",
+    "connectedViaOwnRelay": "Connecté via votre relais"
+  },
+  "confirm": {
+    "leaveShareSession": "Quitter mettra fin à votre session de partage active. Continuer ?",
+    "leaveReceiveSession": "Quitter mettra fin à votre session de réception active. Continuer ?"
+  },
+  "units": {
+    "chars_one": "{{count}} caractère",
+    "chars_other": "{{count}} caractères"
+  },
+  "transfer": {
+    "timeLeft": "il reste {{duration}}",
+    "durationSeconds": "{{seconds}} s",
+    "durationMinutes": "{{minutes}} min",
+    "durationMinutesSeconds": "{{minutes}} min {{seconds}} s",
+    "durationHours": "{{hours}} h",
+    "durationHoursMinutes": "{{hours}} h {{minutes}} min"
+  },
+  "backgroundTransfer": {
+    "channelName": "Transferts de fichiers",
+    "sending": "Envoi des fichiers",
+    "receiving": "Réception des fichiers",
+    "preparing": "Préparation des fichiers",
+    "progress": "{{percent}}% · {{transferred}} / {{total}}",
+    "waiting": "En attente du destinataire",
+    "devicesConnected_one": "{{count}} appareil connecté",
+    "devicesConnected_other": "{{count}} appareils connectés",
+    "devicesReceived_one": "{{count}} appareil a reçu · en attente",
+    "devicesReceived_other": "{{count}} appareils ont reçu · en attente",
+    "sentTo": "Fichiers envoyés à {{device}}",
+    "someDevice": "un appareil",
+    "received": "Fichiers reçus"
+  },
+  "pushInvite": {
+    "channel": "Fichiers entrants",
+    "body": "Souhaite vous envoyer {{items}} ({{size}}). Touchez pour recevoir.",
+    "bodyNoSize": "Souhaite vous envoyer {{items}}. Touchez pour recevoir.",
+    "bodyUnknown": "Souhaite vous envoyer quelque chose. Touchez pour recevoir."
+  }
+}

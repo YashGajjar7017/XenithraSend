@@ -1,0 +1,175 @@
+{
+  "app": {
+    "name": "XenithraSend",
+    "welcome": "欢迎使用 XenithraSend",
+    "loadingTagline": "文件会在你的设备之间直接传输。\n没有服务器、没有副本、没有中间人。"
+  },
+  "actions": {
+    "back": "返回",
+    "continue": "继续",
+    "getStarted": "开始使用",
+    "cancel": "取消",
+    "clear": "清除",
+    "close": "关闭",
+    "copy": "复制",
+    "copied": "已复制",
+    "connect": "连接",
+    "connecting": "正在连接…",
+    "done": "完成",
+    "save": "保存",
+    "endSession": "结束会话",
+    "restart": "重启",
+    "tryAgain": "重试",
+    "dismiss": "关闭",
+    "openSettings": "打开设置",
+    "update": "更新",
+    "downloadAll": "下载全部",
+    "paste": "粘贴",
+    "openLink": "打开链接",
+    "copyText": "复制文本",
+    "copyAllTexts": "复制所有文本",
+    "add": "添加",
+    "showMore": "显示更多",
+    "showLess": "收起",
+    "learnMore": "了解更多"
+  },
+  "labels": {
+    "settings": "设置",
+    "collapseSidebar": "收起侧边栏",
+    "expandSidebar": "展开侧边栏",
+    "language": "语言",
+    "systemDefault": "系统默认",
+    "camera": "摄像头",
+    "statusBar": "状态栏",
+    "transferMode": "传输方式",
+    "version": "版本",
+    "platform": "平台",
+    "desktop": "桌面端",
+    "mobile": "移动端",
+    "send": "发送",
+    "receive": "接收",
+    "connectionCode": "连接代码"
+  },
+  "files": {
+    "folder": "文件夹",
+    "count_one": "{{count}} 个文件",
+    "count_other": "{{count}} 个文件",
+    "photos": "照片",
+    "files": "文件",
+    "downloads": "文件 › 下载",
+    "photosAndXenithraSend": "照片 + XenithraSend 文件夹",
+    "alterSendFolder": "XenithraSend 文件夹",
+    "text": "文本",
+    "items_one": "{{count}} 项",
+    "items_other": "{{count}} 项",
+    "texts_one": "{{count}} 条文本",
+    "texts_other": "{{count}} 条文本",
+    "filesGeneric": "文件"
+  },
+  "update": {
+    "ready": "更新准备就绪",
+    "available": "可用更新",
+    "restart": "重启",
+    "update": "更新",
+    "restartFailed": "重新启动失败 - 请退出并重新启动",
+    "description": "新版本现已推出，包含最新的修复和改进。",
+    "updateNow": "立即更新",
+    "notNow": "以后再说"
+  },
+  "whatsNew": {
+    "heading": "XenithraSend {{version}} 新增功能",
+    "subtitle_one": "有 1 件事值得了解。",
+    "subtitle_other": "有 {{count}} 件事值得了解。",
+    "rate": {
+      "title": "帮助 XenithraSend 成长",
+      "body": "XenithraSend 靠口碑传播。评分只需几秒钟，就能帮助更多人找到它。",
+      "action": "为 XenithraSend 评分",
+      "feedback": "不满意？发送反馈"
+    },
+    "releases": {
+      "v2_1_0": {
+        "support": {
+          "title": "帮 XenithraSend 活下去",
+          "description": "运行中继需要花钱。Pro 承担这笔费用，让其他人可以继续免费使用 XenithraSend。"
+        },
+        "relayLimit": {
+          "title": "免费中继最高 1 GB",
+          "description": "免费中继传输现在最高 1 MB/s。直连传输依然免费且不限量。"
+        },
+        "autoAccept": {
+          "title": "自动接受已配对设备",
+          "description": "来自已配对设备的传输无需确认即可开始。可在设置中开启。"
+        },
+        "reliability": {
+          "title": "传输更稳定",
+          "description": "网络中断后会从断点继续传输，连接失败也可以重试。"
+        }
+      },
+      "v2_0_0": {
+        "pro": {
+          "title": "Pro 套餐",
+          "description": "中继传输不限量，无需账号。"
+        },
+        "relay": {
+          "title": "自定义中继",
+          "description": "经由你自己运行的中继。"
+        },
+        "background": {
+          "title": "后台传输",
+          "description": "离开应用后仍继续发送。"
+        },
+        "share": {
+          "title": "从任意应用分享",
+          "description": "直接从系统分享菜单发送。"
+        },
+        "lightMode": {
+          "title": "浅色主题",
+          "description": "跟随系统，也可在设置中固定。"
+        }
+      }
+    }
+  },
+  "status": {
+    "connected": "已连接",
+    "wantsToSend": "想要发送 {{label}}{{size}} 给你",
+    "connectedViaRelay": "已通过中继连接",
+    "connectedViaOwnRelay": "已通过你的中继连接"
+  },
+  "confirm": {
+    "leaveShareSession": "离开将结束您的活跃共享会话。继续？",
+    "leaveReceiveSession": "离开将结束您的活动接收会话。继续？"
+  },
+  "units": {
+    "chars_one": "{{count}} 个字符",
+    "chars_other": "{{count}} 个字符"
+  },
+  "transfer": {
+    "timeLeft": "剩余 {{duration}}",
+    "durationSeconds": "{{seconds}}秒",
+    "durationMinutes": "{{minutes}}分钟",
+    "durationMinutesSeconds": "{{minutes}}分{{seconds}}秒",
+    "durationHours": "{{hours}}小时",
+    "durationHoursMinutes": "{{hours}}小时{{minutes}}分"
+  },
+  "backgroundTransfer": {
+    "channelName": "文件传输",
+    "sending": "正在发送文件",
+    "receiving": "正在接收文件",
+    "preparing": "正在准备文件",
+    "progress": "{{percent}}% · {{transferred}} / {{total}}",
+    "waiting": "正在等待接收方",
+    "devicesConnected_one": "已连接 {{count}} 台设备",
+    "devicesConnected_other": "已连接 {{count}} 台设备",
+    "devicesReceived_one": "{{count}} 台设备已接收 · 等待中",
+    "devicesReceived_other": "{{count}} 台设备已接收 · 等待中",
+    "sentTo": "文件已发送至 {{device}}",
+    "someDevice": "某台设备",
+    "received": "文件已接收"
+  },
+  "pushInvite": {
+    "channel": "传入的文件",
+    "body": "想向你发送 {{items}}（{{size}}）。轻点以接收。",
+    "bodyNoSize": "想向你发送 {{items}}。轻点以接收。",
+    "bodyUnknown": "想向你发送一些内容。轻点以接收。"
+  }
+}

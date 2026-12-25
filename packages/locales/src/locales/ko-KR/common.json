@@ -1,0 +1,175 @@
+{
+  "app": {
+    "name": "XenithraSend",
+    "welcome": "XenithraSend에 오신 것을 환영합니다",
+    "loadingTagline": "파일은 기기 간에 직접 이동합니다.\n서버도 복사본도 중간자도 없습니다."
+  },
+  "actions": {
+    "back": "뒤로",
+    "continue": "계속",
+    "getStarted": "시작하기",
+    "cancel": "취소",
+    "clear": "지우기",
+    "close": "닫기",
+    "copy": "복사",
+    "copied": "복사됨",
+    "connect": "연결",
+    "connecting": "연결 중…",
+    "done": "완료",
+    "save": "저장",
+    "endSession": "세션 종료",
+    "restart": "다시 시작",
+    "tryAgain": "다시 시도",
+    "dismiss": "닫기",
+    "openSettings": "설정 열기",
+    "update": "업데이트",
+    "downloadAll": "모두 다운로드",
+    "paste": "붙여넣기",
+    "openLink": "링크 열기",
+    "copyText": "텍스트 복사",
+    "copyAllTexts": "모든 텍스트 복사",
+    "add": "추가",
+    "showMore": "더 보기",
+    "showLess": "접기",
+    "learnMore": "자세히 보기"
+  },
+  "labels": {
+    "settings": "설정",
+    "collapseSidebar": "사이드바 접기",
+    "expandSidebar": "사이드바 펼치기",
+    "language": "언어",
+    "systemDefault": "시스템 기본값",
+    "camera": "카메라",
+    "statusBar": "상태 표시줄",
+    "transferMode": "전송 모드",
+    "version": "버전",
+    "platform": "플랫폼",
+    "desktop": "데스크톱",
+    "mobile": "모바일",
+    "send": "보내기",
+    "receive": "받기",
+    "connectionCode": "연결 코드"
+  },
+  "files": {
+    "folder": "폴더",
+    "count_one": "{{count}}개 파일",
+    "count_other": "{{count}}개 파일",
+    "photos": "사진",
+    "files": "파일",
+    "downloads": "파일 › 다운로드",
+    "photosAndXenithraSend": "사진 + XenithraSend 폴더",
+    "alterSendFolder": "XenithraSend 폴더",
+    "text": "텍스트",
+    "items_one": "{{count}}개",
+    "items_other": "{{count}}개",
+    "texts_one": "텍스트 {{count}}개",
+    "texts_other": "텍스트 {{count}}개",
+    "filesGeneric": "파일"
+  },
+  "update": {
+    "ready": "업데이트 준비됨",
+    "available": "업데이트 가능",
+    "restart": "다시 시작",
+    "update": "업데이트",
+    "restartFailed": "다시 시작하지 못했습니다. 종료하고 다시 시작해 주세요.",
+    "description": "최신 수정 사항과 개선 사항이 포함된 새 버전이 있습니다.",
+    "updateNow": "지금 업데이트",
+    "notNow": "나중에"
+  },
+  "whatsNew": {
+    "heading": "XenithraSend {{version}}의 새로운 기능",
+    "subtitle_one": "알아 두면 좋은 한 가지.",
+    "subtitle_other": "알아 두면 좋은 {{count}}가지.",
+    "rate": {
+      "title": "XenithraSend의 성장을 도와주세요",
+      "body": "XenithraSend는 입소문으로 성장합니다. 평가는 몇 초면 끝나고, 다른 사람들이 XenithraSend를 찾는 데 도움이 됩니다.",
+      "action": "XenithraSend 평가하기",
+      "feedback": "불만이 있으신가요? 피드백 보내기"
+    },
+    "releases": {
+      "v2_1_0": {
+        "support": {
+          "title": "XenithraSend를 지켜 주세요",
+          "description": "릴레이 운영에는 비용이 듭니다. Pro가 그 비용을 내고, 다른 모두는 XenithraSend를 무료로 쓸 수 있습니다."
+        },
+        "relayLimit": {
+          "title": "릴레이 1GB까지 무료",
+          "description": "무료 릴레이 전송은 이제 최대 1MB/s로 진행됩니다. 직접 전송은 계속 무료이며 무제한입니다."
+        },
+        "autoAccept": {
+          "title": "페어링된 기기에서 자동 수락",
+          "description": "페어링된 기기의 전송이 묻지 않고 시작됩니다. 설정에서 켤 수 있습니다."
+        },
+        "reliability": {
+          "title": "더 안정적인 전송",
+          "description": "네트워크가 끊겨도 멈춘 지점부터 이어서 전송하고, 실패한 연결은 다시 시도할 수 있습니다."
+        }
+      },
+      "v2_0_0": {
+        "pro": {
+          "title": "Pro 요금제",
+          "description": "릴레이 전송 무제한, 계정 없이."
+        },
+        "relay": {
+          "title": "사용자 릴레이",
+          "description": "직접 운영하는 릴레이를 거칩니다."
+        },
+        "background": {
+          "title": "백그라운드 전송",
+          "description": "앱을 나가도 계속 전송합니다."
+        },
+        "share": {
+          "title": "다른 앱에서 공유",
+          "description": "시스템 공유 메뉴에서 바로 보냅니다."
+        },
+        "lightMode": {
+          "title": "라이트 테마",
+          "description": "시스템을 따르거나 설정에서 고정합니다."
+        }
+      }
+    }
+  },
+  "status": {
+    "connected": "연결됨",
+    "wantsToSend": "님이 {{label}}{{size}}을 보내려고 합니다",
+    "connectedViaRelay": "릴레이를 통해 연결됨",
+    "connectedViaOwnRelay": "내 릴레이를 통해 연결됨"
+  },
+  "confirm": {
+    "leaveShareSession": "나가면 활성 공유 세션이 종료됩니다. 계속하다?",
+    "leaveReceiveSession": "나가면 활성 수신 세션이 종료됩니다. 계속하다?"
+  },
+  "units": {
+    "chars_one": "{{count}}자",
+    "chars_other": "{{count}}자"
+  },
+  "transfer": {
+    "timeLeft": "{{duration}} 남음",
+    "durationSeconds": "{{seconds}}초",
+    "durationMinutes": "{{minutes}}분",
+    "durationMinutesSeconds": "{{minutes}}분 {{seconds}}초",
+    "durationHours": "{{hours}}시간",
+    "durationHoursMinutes": "{{hours}}시간 {{minutes}}분"
+  },
+  "backgroundTransfer": {
+    "channelName": "파일 전송",
+    "sending": "파일 보내는 중",
+    "receiving": "파일 받는 중",
+    "preparing": "파일 준비 중",
+    "progress": "{{percent}}% · {{transferred}} / {{total}}",
+    "waiting": "받는 사람 기다리는 중",
+    "devicesConnected_one": "{{count}}대 기기 연결됨",
+    "devicesConnected_other": "{{count}}대 기기 연결됨",
+    "devicesReceived_one": "{{count}}대 수신 완료 · 대기 중",
+    "devicesReceived_other": "{{count}}대 수신 완료 · 대기 중",
+    "sentTo": "{{device}}(으)로 파일을 보냈습니다",
+    "someDevice": "기기",
+    "received": "파일을 받았습니다"
+  },
+  "pushInvite": {
+    "channel": "받는 파일",
+    "body": "{{items}}({{size}})을 보내려고 합니다. 탭하여 받으세요.",
+    "bodyNoSize": "{{items}}을 보내려고 합니다. 탭하여 받으세요.",
+    "bodyUnknown": "무언가를 보내려고 합니다. 탭하여 받으세요."
+  }
+}

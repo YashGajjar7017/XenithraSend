@@ -1,0 +1,12 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "XenithraSend",
+    "NSCameraUsageDescription": "XenithraSend utilizza la fotocamera per scansionare i codici di connessione QR.",
+    "NSLocalNetworkUsageDescription": "XenithraSend utilizza la tua rete locale per trovare dispositivi nelle vicinanze e trasferire file direttamente.",
+    "NSPhotoLibraryUsageDescription": "XenithraSend legge la tua libreria fotografica così puoi scegliere foto e video da inviare a un altro dispositivo.",
+    "NSPhotoLibraryAddUsageDescription": "XenithraSend salva le immagini e i video ricevuti nella tua libreria di foto."
+  },
+  "android": {
+    "app_name": "XenithraSend"
+  }
+}

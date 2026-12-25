@@ -1,0 +1,203 @@
+{
+  "page": {
+    "tabTitle": "Receber",
+    "join": {
+      "title": "Receber arquivos",
+      "description": "Insira um código de conexão de 64 caracteres do remetente para receber seus arquivos.",
+      "mobileDescription": "Escaneie ou importe o QR do remetente, ou cole o código de 64 caracteres para iniciar a transferência."
+    },
+    "connecting": {
+      "title": "Conectando"
+    },
+    "incomingTransfer": {
+      "title": "Arquivos disponíveis",
+      "description": "{{count}} {{fileLabel}} · {{size}}",
+      "description_one": "{{count}} arquivo · {{size}}",
+      "description_other": "{{count}} arquivos · {{size}}"
+    },
+    "completed": {
+      "title_one": "Arquivo recebido",
+      "title_other": "Arquivos recebidos",
+      "downloadsComplete": "Downloads concluídos"
+    },
+    "reconnecting": {
+      "title": "Reconectando",
+      "description": "Reconectando-se à sessão. Os arquivos estarão disponíveis novamente assim que o link for restaurado."
+    },
+    "interrupted": {
+      "title": "Transferência incompleta"
+    },
+    "senderEnded": {
+      "title": "Sessão encerrada"
+    },
+    "handshake": {
+      "title": "Conexão em andamento",
+      "description": "Concluindo a conexão segura com o remetente.",
+      "label": "Protegendo"
+    },
+    "searching": {
+      "title": "Procurando o remetente",
+      "description": "Verifique se o XenithraSend está aberto no dispositivo da outra pessoa. Isso pode levar até um minuto.",
+      "label": "Procurando"
+    },
+    "reaching": {
+      "title": "Remetente encontrado",
+      "description": "Estabelecendo uma conexão segura com o dispositivo…",
+      "label": "Encontrado"
+    },
+    "relaying": {
+      "title": "Conectando pelo retransmissor",
+      "description": "Suas redes bloqueiam a conexão direta, então o XenithraSend está usando o retransmissor. Os arquivos continuam criptografados de ponta a ponta.",
+      "label": "Pelo retransmissor"
+    },
+    "relayOff": {
+      "title": "Conexão direta bloqueada",
+      "description": "Suas redes bloqueiam a conexão direta e o retransmissor está desligado. Ative-o em Configurações → Retransmissor.",
+      "label": "Retransmissor desligado"
+    },
+    "relayBusy": {
+      "title": "Ainda conectando…",
+      "description": "O retransmissor está ocupado agora, então estamos tentando uma conexão direta. Isso pode levar até um minuto.",
+      "proOffer": "<pro>Mude para o Pro</pro> para ter prioridade no retransmissor.",
+      "label": "Retransmissor ocupado"
+    },
+    "sessionEnded": {
+      "title": "Sessão encerrada",
+      "description": "Retorne para iniciar uma nova transferência."
+    }
+  },
+  "panel": {
+    "filesReadyTitle": "Arquivos prontos",
+    "filesReadyDescription": "O remetente compartilhou arquivos. Revise-os e inicie cada download quando estiver pronto.",
+    "receivedFiles": "Arquivos recebidos"
+  },
+  "form": {
+    "codeLabel": "Código de conexão",
+    "codePlaceholder": "Cole o código…",
+    "orPasteCode": "ou cole o código de conexão"
+  },
+  "actions": {
+    "scanQr": "Escanear código QR",
+    "allowCamera": "Permitir câmera",
+    "downloadAll": "Baixar tudo",
+    "view": "Ver",
+    "play": "Reproduzir",
+    "open": "Abrir",
+    "scanQrHint": "Use a webcam para ler o QR do remetente",
+    "downloadingPercent": "Baixando {{percent}}%",
+    "downloadAllWithSize": "Baixar tudo ({{size}})",
+    "showInFinder": "Mostrar no Finder",
+    "backToHome": "Voltar ao início",
+    "viewPhotos": "Ver fotos",
+    "scanOrImportQr": "Escanear ou importar QR",
+    "scanOrImportQrHintDesktop": "Use a webcam ou importe uma imagem QR salva",
+    "scanOrImportQrHintMobile": "Use a câmera ou importe uma imagem salva",
+    "importImage": "Importar imagem",
+    "importFromImage": "Importar de imagem",
+    "resume": "Retomar",
+    "stop": "Parar",
+    "resumeAll": "Retomar tudo",
+    "openRelaySettings": "Configurações do retransmissor",
+    "useAnotherCode": "Usar outro código"
+  },
+  "errors": {
+    "invalidCode": "Insira um código hexadecimal válido de 64 caracteres.",
+    "invalidKey": "Insira uma chave hexadecimal válida de 64 caracteres.",
+    "joinFailed": "Não foi possível ingressar na sessão.",
+    "unreachable": "Não foi possível entrar em contato com o remetente. Verifique o código e tente novamente.",
+    "unsupportedQrTitle": "Código QR incompatível",
+    "unsupportedQrHint": "Escaneie um código de conexão do XenithraSend.",
+    "mobileJoinFailedTitle": "Não foi possível entrar na sessão",
+    "mobileJoinFailedHint": "Tente escanear novamente ou cole o código manualmente.",
+    "cameraUnavailable": "Câmera indisponível.",
+    "cameraCouldNotStart": "A câmera não pôde ser iniciada. Cole o código de conexão.",
+    "downloadFailed": "Falha",
+    "didntArrive": "Não chegou",
+    "transferIssue": "Problema de transferência",
+    "imageNoQrTitle": "Nenhum QR code encontrado",
+    "imageNoQrHint": "Escolha uma imagem que mostre um QR code do XenithraSend.",
+    "imageUnsupportedQrHint": "Essa imagem não é um código de conexão do XenithraSend.",
+    "imageReadFailedTitle": "Não foi possível ler essa imagem"
+  },
+  "camera": {
+    "preparingTitle": "Preparando câmera",
+    "preparingDescription": "Verificando o acesso à câmera para que você possa escanear o código QR do remetente.",
+    "accessNeededTitle": "Acesso à câmera necessário",
+    "accessNeededDescription": "Permita o acesso à câmera para escanear o código QR de conexão de um remetente.",
+    "scanTitle": "Escanear código QR",
+    "scanDescription": "Centralize o código QR do remetente dentro do quadro. O XenithraSend se conectará automaticamente.",
+    "desktopHint": "Aponte o código QR do remetente para a webcam – o XenithraSend se conecta automaticamente.",
+    "blockedTitle": "Acesso à câmera bloqueado",
+    "blockedHint": "Permita o acesso à câmera para o XenithraSend nas configurações do sistema e tente novamente. Você também pode colar o código.",
+    "noneTitle": "Nenhuma câmera encontrada",
+    "noneHint": "Conecte uma webcam para escanear ou cole o código de conexão.",
+    "unavailableTitle": "Câmera indisponível",
+    "starting": "Iniciando a câmera…",
+    "enableTitle": "Ativar acesso à câmera",
+    "enableDescription": "Isso só é necessário para escanear o QR do remetente. Você também pode voltar e colar o código manualmente.",
+    "usePastedCode": "Usar o código colado",
+    "joiningDescription": "Entrando na sessão do remetente.",
+    "scanImportTitle": "Escanear ou importar QR",
+    "scanImportDescription": "Centralize o QR do remetente no quadro ou importe uma imagem salva. O XenithraSend conecta automaticamente.",
+    "desktopImportHint": "Centralize o QR do remetente no quadro ou importe uma imagem salva. O XenithraSend conecta automaticamente.",
+    "enableImportDescription": "A câmera só é necessária para escanear um QR. Você também pode importar uma imagem salva ou colar o código manualmente."
+  },
+  "status": {
+    "ready": "Pronto",
+    "saved": "Salvo",
+    "failed": "Falha",
+    "paused": "Pausado",
+    "resuming": "Retomando…",
+    "waiting": "Aguardando…",
+    "downloadingPercent": "Baixando {{percent}}%",
+    "percent": "{{percent}}%",
+    "waitingForFiles": "Aguardando arquivos do remetente…"
+  },
+  "summary": {
+    "receivedCount_one": "{{completed}} de {{count}} arquivo recebido",
+    "receivedCount_other": "{{completed}} de {{count}} arquivos recebidos",
+    "savedToPhotos_one": "Salvo em Fotos",
+    "savedToPhotos_other": "{{count}} salvos em Fotos",
+    "savedInFiles_one": "Salvo em Arquivos",
+    "savedInFiles_other": "{{count}} salvos em Arquivos",
+    "tapToView": "Toque para visualizar",
+    "saved": "salvo",
+    "savedToLocation": "salvo em {{location}}",
+    "receivedProgress": "{{completed}} de {{count}} recebidos",
+    "filesSaved_one": "{{count}} arquivo salvo",
+    "filesSaved_other": "{{count}} arquivos salvos"
+  },
+  "connectFailure": {
+    "peerUnreachable": {
+      "label": "Não encontrado",
+      "title": "Remetente não encontrado",
+      "description": "Verifique o código e se o XenithraSend está aberto no dispositivo da outra pessoa."
+    },
+    "directBlocked": {
+      "label": "Bloqueada",
+      "title": "Conexão bloqueada",
+      "description": "O remetente foi encontrado, mas suas redes bloquearam a conexão. Desligar a VPN ou trocar de rede, por exemplo para dados móveis, costuma resolver."
+    },
+    "relayOff": {
+      "label": "Retransmissor desligado",
+      "title": "Conexão direta bloqueada",
+      "description": "O remetente foi encontrado, mas suas redes bloqueiam conexões diretas e o retransmissor está desligado. Ative o retransmissor e tente novamente."
+    },
+    "relayBusy": {
+      "label": "Retransmissor ocupado",
+      "title": "Não foi possível conectar",
+      "description": "A conexão direta não funcionou e o retransmissor está ocupado. Tente outra rede em um dos dispositivos."
+    }
+  },
+  "relayLimit": {
+    "free": "O retransmissor é grátis até {{limit}}",
+    "locked": "Acima do limite gratuito do retransmissor",
+    "unlocked": "Desbloqueado com o Pro. Tudo pode ser baixado.",
+    "downloadSome": "Baixar {{files}} ({{size}})",
+    "directTitle": "Conseguir uma conexão direta",
+    "directSameWifi": "Conecte os dois dispositivos ao mesmo Wi-Fi",
+    "directVpn": "Ou desative a VPN nos dois",
+    "directFree": "Transferências diretas são gratuitas e sem limite.",
+    "directOwnRelay": "Você também pode usar seu próprio retransmissor ou desativá-lo nas configurações do retransmissor."
+  }
+}

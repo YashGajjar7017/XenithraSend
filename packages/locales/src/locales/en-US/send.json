@@ -1,0 +1,126 @@
+{
+  "page": {
+    "selecting": {
+      "title": "Send files",
+      "description": "Choose one or more files and generate a one-time code for a direct encrypted transfer."
+    },
+    "preparing": {
+      "title": "Setting up connection",
+      "description": "Preparing the selected files before the share code is revealed."
+    },
+    "waitingForReceiver": {
+      "title": "Share the code",
+      "description": "Send the code or QR to your recipient to start the transfer."
+    },
+    "receiverConnected": {
+      "title": "Share the code",
+      "description": "Send the code or QR to your recipient to start the transfer."
+    }
+  },
+  "actions": {
+    "sendFiles_one": "Send {{count}} file",
+    "sendFiles_other": "Send {{count}} files",
+    "addFiles": "Add files",
+    "addMoreFiles": "Add more files",
+    "dragAndDrop": "Drop files to add them",
+    "clear": "Clear",
+    "endSession": "End session",
+    "pickFilesTitle": "Add files",
+    "pickPhotos": "Photos",
+    "pickFiles": "Files",
+    "typeSnippet": "Type or paste a snippet…",
+    "sendTexts_one": "Send {{count}} text",
+    "sendTexts_other": "Send {{count}} texts",
+    "sendItems_one": "Send {{count}} item",
+    "sendItems_other": "Send {{count}} items"
+  },
+  "status": {
+    "waitingForPeer": "Waiting for peer",
+    "peerConnected": "Peer connected",
+    "uploaded": "Uploaded",
+    "uploading": "Uploading…",
+    "waiting": "Waiting",
+    "failed": "Failed",
+    "paused": "Paused",
+    "downloaded": "Downloaded",
+    "disconnected": "Disconnected",
+    "online": "Online",
+    "downloading": "Downloading",
+    "downloadingPercent": "Downloading {{percent}}%",
+    "percent": "{{percent}}%",
+    "waitingForJoin": "Waiting for someone to join",
+    "pairedToast": "Paired with {{name}}",
+    "inviteFailedToast": "Couldn't reach {{name}}",
+    "inviteFailedHint": "Make sure it's online and try again",
+    "deviceConnected": "{{name}} connected",
+    "peerOutdated": "Can't connect — this device needs a newer version of XenithraSend.",
+    "updateRequired": "Update to connect"
+  },
+  "connection": {
+    "placeholder": "Generating secure key…",
+    "copyLabel": "Copy connection code",
+    "showQrLabel": "Show QR code",
+    "qrCodeLabel": "QR code for connection key",
+    "qrModalDescription": "Open XenithraSend on another device and scan this code",
+    "copiedToast": "Copied to clipboard",
+    "scanToConnect": "Scan to connect",
+    "orScan": "or scan",
+    "generating": "Generating…",
+    "waitingForConnection": "Waiting for a connection…",
+    "copyCode": "Copy code",
+    "qrCode": "QR code",
+    "copyLink": "Copy link",
+    "shareLink": "Share link",
+    "shareMessage": "{{items}} shared with you via XenithraSend — open to download:\n\n{{link}}",
+    "linkHint": "Up to {{limit}} per transfer",
+    "connectedViaBrowser": "Connected via browser",
+    "linkLimitTitle": "Web links are free up to {{limit}}",
+    "linkLimitBody": "This transfer is {{size}}. Get Pro to share it as a link, or send the code to someone with the app."
+  },
+  "errors": {
+    "folderUnsupported": "Folders aren't supported yet. Please select files only.",
+    "failedPickFiles": "Failed to pick files",
+    "failedPickPhotos": "Failed to pick photos"
+  },
+  "hints": {
+    "keepOpen": "Closing the app cancels the transfer.",
+    "stayInApp": "Stay in the app until someone joins.",
+    "stayUntilDone": "Stay in the app until the transfer finishes."
+  },
+  "preparing": {
+    "uploadedCount_one": "{{completed}} of {{count}} file uploaded",
+    "uploadedCount_other": "{{completed}} of {{count}} files uploaded"
+  },
+  "peer": {
+    "completedDone_one": "{{count}} done",
+    "completedDone_other": "{{count}} done",
+    "devices": "Devices",
+    "connectedCount_one": "{{count}} connected",
+    "connectedCount_other": "{{count}} connected",
+    "pair": "Pair",
+    "requested": "Requested…",
+    "invite": "Invite",
+    "inviting": "Inviting…",
+    "sent": "Sent",
+    "deviceOffline": "Device offline — try again",
+    "direct": "Connected directly",
+    "relay": "Connected via relay",
+    "relayLimited": "Connected via relay, up to {{limit}}",
+    "pro": "Pro"
+  },
+  "dropzone": {
+    "addTitle": "What do you want to add?",
+    "filesHint": "Pick one or more files",
+    "folderHint": "Send an entire folder",
+    "browseDescription": "or <link>browse</link> your computer",
+    "tapTo": "Tap to",
+    "addMoreLink": "add more",
+    "browseLink": "browse"
+  },
+  "files": {
+    "addedFiles": "Added files",
+    "removeLabel": "Remove {{name}}",
+    "addedText": "Added text",
+    "tooMany": "Too many files to send. Zip them into an archive first."
+  }
+}

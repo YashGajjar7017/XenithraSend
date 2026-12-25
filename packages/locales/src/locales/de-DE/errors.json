@@ -1,0 +1,25 @@
+{
+  "crash": {
+    "title": "Etwas ist schief gelaufen",
+    "desktopDescription": "XenithraSend ist auf einen unerwarteten Fehler gestoßen und muss neu gestartet werden. Der Übertragungsdienst ist möglicherweise instabil, daher ist ein Neustart die sicherste Option.",
+    "mobileDescription": "XenithraSend hat einen unerwarteten Fehler festgestellt. Versuchen Sie es erneut oder schließen Sie die App und öffnen Sie sie erneut, wenn das Problem weiterhin besteht.",
+    "restartXenithraSend": "Starten Sie XenithraSend neu",
+    "tryAgain": "Versuchen Sie es erneut"
+  },
+  "bridgeUnavailable": {
+    "title": "Desktop-Verbindung nicht verfügbar",
+    "description": "Dieses Fenster ist nicht mit der Desktop-App verbunden. Starten Sie XenithraSend über die Desktop-App neu.",
+    "status": "Desktop-Verbindung nicht verfügbar"
+  },
+  "transfer": {
+    "invalidTopic": "Der Verbindungscode ist ungültig.",
+    "joinFailed": "Der Sitzung konnte nicht beigetreten werden.",
+    "peerUnreachable": "Absender nicht gefunden. Prüfen Sie den Code und stellen Sie sicher, dass XenithraSend auf dem anderen Gerät geöffnet ist.",
+    "relayBusy": "Verbindung fehlgeschlagen. Eine direkte Verbindung hat nicht funktioniert und das Relay ist ausgelastet. Versuchen Sie es auf einem der Geräte mit einem anderen Netzwerk.",
+    "relayBusyFree": "Verbindung fehlgeschlagen. Eine direkte Verbindung hat nicht funktioniert und das Relay ist ausgelastet. Versuchen Sie es auf einem der Geräte mit einem anderen Netzwerk oder upgraden Sie auf Pro.",
+    "directBlocked": "Absender gefunden, aber Ihre Netzwerke haben die Verbindung blockiert. Meist hilft es, ein VPN auszuschalten oder das Netzwerk zu wechseln, zum Beispiel zu mobilen Daten.",
+    "relayOff": "Absender gefunden, aber Ihre Netzwerke blockieren direkte Verbindungen und das Relay ist aus. Schalten Sie das Relay ein und versuchen Sie es erneut.",
+    "transferFailed": "Die Übertragung ist fehlgeschlagen. Versuchen Sie es erneut.",
+    "downloadFailed": "Der Download ist fehlgeschlagen. Versuchen Sie es erneut."
+  }
+}

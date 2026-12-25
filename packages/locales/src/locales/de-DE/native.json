@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "camera": "XenithraSend verwendet Ihre Kamera, um QR-Verbindungscodes zu scannen.",
+    "localNetwork": "XenithraSend nutzt Ihr lokales Netzwerk, um Geräte in der Nähe zu finden und Dateien direkt zu übertragen.",
+    "photoRead": "XenithraSend liest Ihre Fotobibliothek, sodass Sie Fotos und Videos auswählen und an ein anderes Gerät senden können.",
+    "photoSave": "XenithraSend speichert empfangene Bilder und Videos in Ihrer Fotobibliothek."
+  }
+}

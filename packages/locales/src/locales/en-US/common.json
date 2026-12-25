@@ -1,0 +1,175 @@
+{
+  "app": {
+    "name": "XenithraSend",
+    "welcome": "Welcome to XenithraSend",
+    "loadingTagline": "Files travel directly between your devices.\nNo servers, no copies, no middlemen."
+  },
+  "actions": {
+    "back": "Back",
+    "continue": "Continue",
+    "getStarted": "Get started",
+    "cancel": "Cancel",
+    "clear": "Clear",
+    "close": "Close",
+    "copy": "Copy",
+    "copied": "Copied",
+    "connect": "Connect",
+    "connecting": "Connecting…",
+    "done": "Done",
+    "save": "Save",
+    "endSession": "End session",
+    "restart": "Restart",
+    "tryAgain": "Try again",
+    "dismiss": "Dismiss",
+    "openSettings": "Open settings",
+    "update": "Update",
+    "downloadAll": "Download all",
+    "paste": "Paste",
+    "openLink": "Open Link",
+    "copyText": "Copy Text",
+    "copyAllTexts": "Copy all texts",
+    "add": "Add",
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "learnMore": "Learn more"
+  },
+  "labels": {
+    "settings": "Settings",
+    "collapseSidebar": "Collapse sidebar",
+    "expandSidebar": "Expand sidebar",
+    "language": "Language",
+    "systemDefault": "System default",
+    "camera": "Camera",
+    "statusBar": "Status bar",
+    "transferMode": "Transfer mode",
+    "version": "Version",
+    "platform": "Platform",
+    "desktop": "Desktop",
+    "mobile": "Mobile",
+    "send": "Send",
+    "receive": "Receive",
+    "connectionCode": "Connection code"
+  },
+  "files": {
+    "folder": "Folder",
+    "count_one": "{{count}} file",
+    "count_other": "{{count}} files",
+    "photos": "Photos",
+    "files": "Files",
+    "downloads": "Files › Downloads",
+    "photosAndXenithraSend": "Photos + XenithraSend folder",
+    "alterSendFolder": "XenithraSend folder",
+    "text": "Text",
+    "items_one": "{{count}} item",
+    "items_other": "{{count}} items",
+    "texts_one": "{{count}} text",
+    "texts_other": "{{count}} texts",
+    "filesGeneric": "files"
+  },
+  "update": {
+    "ready": "Update ready",
+    "available": "Update available",
+    "restart": "Restart",
+    "update": "Update",
+    "restartFailed": "Restart failed — please quit and reopen",
+    "description": "A new version is available with the latest fixes and improvements.",
+    "updateNow": "Update now",
+    "notNow": "Not now"
+  },
+  "whatsNew": {
+    "heading": "What's new in XenithraSend {{version}}",
+    "subtitle_one": "One thing worth knowing.",
+    "subtitle_other": "{{count}} things worth knowing.",
+    "rate": {
+      "title": "Help XenithraSend grow",
+      "body": "XenithraSend grows by word of mouth. A rating takes a few seconds and helps other people find it.",
+      "action": "Rate XenithraSend",
+      "feedback": "Not happy? Send feedback"
+    },
+    "releases": {
+      "v2_1_0": {
+        "support": {
+          "title": "Help keep XenithraSend alive",
+          "description": "Relays cost money to run. Pro covers them and keeps XenithraSend free for everyone else."
+        },
+        "relayLimit": {
+          "title": "Free relay up to 1 GB",
+          "description": "Free relayed transfers now run at up to 1 MB/s. Direct transfers stay free and unlimited."
+        },
+        "autoAccept": {
+          "title": "Auto-accept from paired devices",
+          "description": "Transfers from your paired devices start without asking. Turn it on in Settings."
+        },
+        "reliability": {
+          "title": "Steadier transfers",
+          "description": "Transfers pick up where they left off after a network drop, and failed connections can be retried."
+        }
+      },
+      "v2_0_0": {
+        "pro": {
+          "title": "Pro plan",
+          "description": "Unlimited relayed transfers, no account."
+        },
+        "relay": {
+          "title": "Custom relay",
+          "description": "Route through a relay you host yourself."
+        },
+        "background": {
+          "title": "Background transfers",
+          "description": "Keeps sending after you leave the app."
+        },
+        "share": {
+          "title": "Share from any app",
+          "description": "Send straight from the system share menu."
+        },
+        "lightMode": {
+          "title": "Light theme",
+          "description": "Follows your system, or pin it in Settings."
+        }
+      }
+    }
+  },
+  "status": {
+    "connected": "Connected",
+    "wantsToSend": "wants to send you {{label}}{{size}}",
+    "connectedViaRelay": "Connected via relay",
+    "connectedViaOwnRelay": "Connected via your relay"
+  },
+  "confirm": {
+    "leaveShareSession": "Leaving will end your active share session. Continue?",
+    "leaveReceiveSession": "Leaving will end your active receive session. Continue?"
+  },
+  "units": {
+    "chars_one": "{{count}} char",
+    "chars_other": "{{count}} chars"
+  },
+  "transfer": {
+    "timeLeft": "{{duration}} left",
+    "durationSeconds": "{{seconds}}s",
+    "durationMinutes": "{{minutes}}m",
+    "durationMinutesSeconds": "{{minutes}}m {{seconds}}s",
+    "durationHours": "{{hours}}h",
+    "durationHoursMinutes": "{{hours}}h {{minutes}}m"
+  },
+  "backgroundTransfer": {
+    "channelName": "File transfers",
+    "sending": "Sending files",
+    "receiving": "Receiving files",
+    "preparing": "Preparing files",
+    "progress": "{{percent}}% · {{transferred}} / {{total}}",
+    "waiting": "Waiting for receiver",
+    "devicesConnected_one": "{{count}} device connected",
+    "devicesConnected_other": "{{count}} devices connected",
+    "devicesReceived_one": "{{count}} device received · waiting",
+    "devicesReceived_other": "{{count}} devices received · waiting",
+    "sentTo": "Files sent to {{device}}",
+    "someDevice": "a device",
+    "received": "Files received"
+  },
+  "pushInvite": {
+    "channel": "Incoming files",
+    "body": "Wants to send you {{items}} ({{size}}). Tap to receive.",
+    "bodyNoSize": "Wants to send you {{items}}. Tap to receive.",
+    "bodyUnknown": "Wants to send you something. Tap to receive."
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "page": {
+    "selecting": {
+      "title": "Dateien senden",
+      "description": "Wählen Sie eine oder mehrere Dateien aus und generieren Sie einen Einmalcode für eine direkte verschlüsselte Übertragung."
+    },
+    "preparing": {
+      "title": "Verbindung wird hergestellt",
+      "description": "Vorbereiten der ausgewählten Dateien, bevor der Freigabecode angezeigt wird."
+    },
+    "waitingForReceiver": {
+      "title": "Teilen Sie den Code",
+      "description": "Senden Sie den Code oder QR an Ihren Empfänger, um die Übertragung zu starten."
+    },
+    "receiverConnected": {
+      "title": "Teilen Sie den Code",
+      "description": "Senden Sie den Code oder QR an Ihren Empfänger, um die Übertragung zu starten."
+    }
+  },
+  "actions": {
+    "sendFiles_one": "{{count}} Datei senden",
+    "sendFiles_other": "{{count}} Dateien senden",
+    "addFiles": "Dateien hinzufügen",
+    "addMoreFiles": "Fügen Sie weitere Dateien hinzu",
+    "dragAndDrop": "Dateien zum Hinzufügen ablegen",
+    "clear": "Klar",
+    "endSession": "Sitzung beenden",
+    "pickFilesTitle": "Dateien hinzufügen",
+    "pickPhotos": "Fotos",
+    "pickFiles": "Dateien",
+    "typeSnippet": "Textausschnitt eingeben oder einfügen…",
+    "sendTexts_one": "{{count}} Text senden",
+    "sendTexts_other": "{{count}} Texte senden",
+    "sendItems_one": "{{count}} Element senden",
+    "sendItems_other": "{{count}} Elemente senden"
+  },
+  "status": {
+    "waitingForPeer": "Warten auf Empfänger",
+    "peerConnected": "Empfänger verbunden",
+    "uploaded": "Hochgeladen",
+    "uploading": "Hochladen…",
+    "waiting": "Warten",
+    "failed": "Fehlgeschlagen",
+    "paused": "Angehalten",
+    "downloaded": "Heruntergeladen",
+    "disconnected": "Nicht verbunden",
+    "online": "Verbunden",
+    "downloading": "Herunterladen",
+    "downloadingPercent": "{{percent}} % wird heruntergeladen",
+    "percent": "{{percent}}%",
+    "waitingForJoin": "Warten, dass jemand beitritt",
+    "pairedToast": "Mit {{name}} gekoppelt",
+    "inviteFailedToast": "{{name}} nicht erreichbar",
+    "inviteFailedHint": "Stellen Sie sicher, dass es online ist, und versuchen Sie es erneut",
+    "deviceConnected": "{{name}} verbunden",
+    "peerOutdated": "Verbindung nicht möglich – dieses Gerät benötigt eine neuere XenithraSend-Version.",
+    "updateRequired": "Zum Verbinden aktualisieren"
+  },
+  "connection": {
+    "placeholder": "Sicherer Schlüssel wird generiert…",
+    "copyLabel": "Verbindungscode kopieren",
+    "showQrLabel": "QR-Code anzeigen",
+    "qrCodeLabel": "QR-Code für Verbindungsschlüssel",
+    "qrModalDescription": "Öffnen Sie XenithraSend auf einem anderen Gerät und scannen Sie diesen Code",
+    "copiedToast": "In die Zwischenablage kopiert",
+    "scanToConnect": "Zum Verbinden scannen",
+    "orScan": "oder scannen",
+    "generating": "Wird erstellt…",
+    "waitingForConnection": "Warte auf Verbindung…",
+    "copyCode": "Code kopieren",
+    "qrCode": "QR-Code",
+    "copyLink": "Link kopieren",
+    "shareLink": "Link teilen",
+    "shareMessage": "{{items}} für dich über XenithraSend freigegeben — zum Herunterladen öffnen:\n\n{{link}}",
+    "linkHint": "Bis zu {{limit}} pro Übertragung",
+    "connectedViaBrowser": "Über Browser verbunden",
+    "linkLimitTitle": "Web-Links sind bis {{limit}} kostenlos",
+    "linkLimitBody": "Diese Übertragung ist {{size}} groß. Holen Sie sich Pro, um sie als Link zu teilen, oder senden Sie den Code an jemanden mit der App."
+  },
+  "errors": {
+    "folderUnsupported": "Ordner werden noch nicht unterstützt. Bitte wählen Sie nur Dateien aus.",
+    "failedPickFiles": "Dateien konnten nicht ausgewählt werden",
+    "failedPickPhotos": "Fotos konnten nicht ausgewählt werden"
+  },
+  "hints": {
+    "keepOpen": "Durch das Schließen der App wird die Übertragung abgebrochen.",
+    "stayInApp": "In der App bleiben, bis jemand beitritt.",
+    "stayUntilDone": "In der App bleiben, bis die Übertragung endet."
+  },
+  "preparing": {
+    "uploadedCount_one": "{{completed}} von {{count}} Datei hochgeladen",
+    "uploadedCount_other": "{{completed}} von {{count}} Dateien hochgeladen"
+  },
+  "peer": {
+    "completedDone_one": "{{count}} abgeschlossen",
+    "completedDone_other": "{{count}} abgeschlossen",
+    "devices": "Geräte",
+    "connectedCount_one": "{{count}} verbunden",
+    "connectedCount_other": "{{count}} verbunden",
+    "pair": "Koppeln",
+    "requested": "Angefragt…",
+    "invite": "Einladen",
+    "inviting": "Wird eingeladen…",
+    "sent": "Gesendet",
+    "deviceOffline": "Gerät offline – erneut versuchen",
+    "direct": "Direkt verbunden",
+    "relay": "Verbunden über Relay",
+    "relayLimited": "Verbunden über Relay, bis {{limit}}",
+    "pro": "Pro"
+  },
+  "dropzone": {
+    "addTitle": "Was möchten Sie hinzufügen?",
+    "filesHint": "Eine oder mehrere Dateien auswählen",
+    "folderHint": "Einen ganzen Ordner senden",
+    "browseDescription": "oder <link>durchsuchen</link> Sie Ihren Computer",
+    "tapTo": "Tippen zum",
+    "addMoreLink": "Hinzufügen",
+    "browseLink": "Durchsuchen"
+  },
+  "files": {
+    "addedFiles": "Hinzugefügte Dateien",
+    "removeLabel": "Entfernen Sie {{name}}",
+    "addedText": "Hinzugefügter Text",
+    "tooMany": "Zu viele Dateien zum Senden. Packe sie zuerst in ein Archiv."
+  }
+}

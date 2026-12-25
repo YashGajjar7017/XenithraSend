@@ -1,0 +1,175 @@
+{
+  "app": {
+    "name": "XenithraSend",
+    "welcome": "Benvenuto in XenithraSend",
+    "loadingTagline": "I file viaggiano direttamente tra i tuoi dispositivi.\nNessun server, nessuna copia, nessun intermediario."
+  },
+  "actions": {
+    "back": "Indietro",
+    "continue": "Continua",
+    "getStarted": "Inizia",
+    "cancel": "Annulla",
+    "clear": "Cancella",
+    "close": "Chiudi",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "connect": "Connetti",
+    "connecting": "Connessione…",
+    "done": "Fine",
+    "save": "Salva",
+    "endSession": "Termina sessione",
+    "restart": "Riavvia",
+    "tryAgain": "Riprova",
+    "dismiss": "Ignora",
+    "openSettings": "Apri le impostazioni",
+    "update": "Aggiorna",
+    "downloadAll": "Scarica tutto",
+    "paste": "Incolla",
+    "openLink": "Apri link",
+    "copyText": "Copia testo",
+    "copyAllTexts": "Copia tutti i testi",
+    "add": "Aggiungi",
+    "showMore": "Mostra altro",
+    "showLess": "Mostra meno",
+    "learnMore": "Scopri di più"
+  },
+  "labels": {
+    "settings": "Impostazioni",
+    "collapseSidebar": "Comprimi barra laterale",
+    "expandSidebar": "Espandi barra laterale",
+    "language": "Lingua",
+    "systemDefault": "Predefinito di sistema",
+    "camera": "Fotocamera",
+    "statusBar": "Barra di stato",
+    "transferMode": "Modalità di trasferimento",
+    "version": "Versione",
+    "platform": "Piattaforma",
+    "desktop": "App desktop",
+    "mobile": "Dispositivo mobile",
+    "send": "Invia",
+    "receive": "Ricevi",
+    "connectionCode": "Codice di connessione"
+  },
+  "files": {
+    "folder": "Cartella",
+    "count_one": "{{count}} file",
+    "count_other": "{{count}} file",
+    "photos": "Foto",
+    "files": "File",
+    "downloads": "File › Download",
+    "photosAndXenithraSend": "Foto + cartella XenithraSend",
+    "alterSendFolder": "Cartella XenithraSend",
+    "text": "Testo",
+    "items_one": "{{count}} elemento",
+    "items_other": "{{count}} elementi",
+    "texts_one": "{{count}} testo",
+    "texts_other": "{{count}} testi",
+    "filesGeneric": "file"
+  },
+  "update": {
+    "ready": "Aggiornamento pronto",
+    "available": "Aggiornamento disponibile",
+    "restart": "Riavvia",
+    "update": "Aggiorna",
+    "restartFailed": "Riavvio non riuscito: esci e riapri",
+    "description": "È disponibile una nuova versione con le ultime correzioni e i miglioramenti più recenti.",
+    "updateNow": "Aggiorna ora",
+    "notNow": "Non ora"
+  },
+  "whatsNew": {
+    "heading": "Novità di XenithraSend {{version}}",
+    "subtitle_one": "Una cosa da sapere.",
+    "subtitle_other": "{{count}} cose da sapere.",
+    "rate": {
+      "title": "Aiuta XenithraSend a crescere",
+      "body": "XenithraSend cresce con il passaparola. Una valutazione richiede pochi secondi e aiuta altre persone a trovarla.",
+      "action": "Valuta XenithraSend",
+      "feedback": "Non sei soddisfatto? Invia un feedback"
+    },
+    "releases": {
+      "v2_1_0": {
+        "support": {
+          "title": "Aiuta XenithraSend a restare in vita",
+          "description": "Mantenere i relay costa. Pro copre le spese e mantiene XenithraSend gratis per tutti gli altri."
+        },
+        "relayLimit": {
+          "title": "Relay gratis fino a 1 GB",
+          "description": "I trasferimenti gratuiti via relay ora vanno fino a 1 MB/s. I trasferimenti diretti restano gratis e illimitati."
+        },
+        "autoAccept": {
+          "title": "Accetta automaticamente dai dispositivi accoppiati",
+          "description": "I trasferimenti dai dispositivi accoppiati partono senza chiedere. Attivalo nelle Impostazioni."
+        },
+        "reliability": {
+          "title": "Trasferimenti più stabili",
+          "description": "Dopo un'interruzione di rete il trasferimento riprende da dove si era fermato, e le connessioni non riuscite si possono riprovare."
+        }
+      },
+      "v2_0_0": {
+        "pro": {
+          "title": "Piano Pro",
+          "description": "Trasferimenti via relay illimitati, senza account."
+        },
+        "relay": {
+          "title": "Relay personalizzato",
+          "description": "Passa da un relay ospitato da te."
+        },
+        "background": {
+          "title": "Trasferimenti in background",
+          "description": "Continua anche se esci dall'app."
+        },
+        "share": {
+          "title": "Condivisione da altre app",
+          "description": "Invia dal menu di condivisione del sistema."
+        },
+        "lightMode": {
+          "title": "Tema chiaro",
+          "description": "Segue il sistema, o lo fissi nelle impostazioni."
+        }
+      }
+    }
+  },
+  "status": {
+    "connected": "Connesso",
+    "wantsToSend": "vuole inviarti {{label}}{{size}}",
+    "connectedViaRelay": "Connesso via relay",
+    "connectedViaOwnRelay": "Connesso via il tuo relay"
+  },
+  "confirm": {
+    "leaveShareSession": "L'abbandono terminerà la sessione di condivisione attiva. Continuare?",
+    "leaveReceiveSession": "L'abbandono terminerà la sessione di ricezione attiva. Continuare?"
+  },
+  "units": {
+    "chars_one": "{{count}} carattere",
+    "chars_other": "{{count}} caratteri"
+  },
+  "transfer": {
+    "timeLeft": "{{duration}} rimanenti",
+    "durationSeconds": "{{seconds}} s",
+    "durationMinutes": "{{minutes}} min",
+    "durationMinutesSeconds": "{{minutes}} min {{seconds}} s",
+    "durationHours": "{{hours}} h",
+    "durationHoursMinutes": "{{hours}} h {{minutes}} min"
+  },
+  "backgroundTransfer": {
+    "channelName": "Trasferimenti di file",
+    "sending": "Invio dei file in corso",
+    "receiving": "Ricezione dei file in corso",
+    "preparing": "Preparazione dei file",
+    "progress": "{{percent}}% · {{transferred}} / {{total}}",
+    "waiting": "In attesa del destinatario",
+    "devicesConnected_one": "{{count}} dispositivo connesso",
+    "devicesConnected_other": "{{count}} dispositivi connessi",
+    "devicesReceived_one": "{{count}} dispositivo ha ricevuto · in attesa",
+    "devicesReceived_other": "{{count}} dispositivi hanno ricevuto · in attesa",
+    "sentTo": "File inviati a {{device}}",
+    "someDevice": "un dispositivo",
+    "received": "File ricevuti"
+  },
+  "pushInvite": {
+    "channel": "File in arrivo",
+    "body": "Vuole inviarti {{items}} ({{size}}). Tocca per ricevere.",
+    "bodyNoSize": "Vuole inviarti {{items}}. Tocca per ricevere.",
+    "bodyUnknown": "Vuole inviarti qualcosa. Tocca per ricevere."
+  }
+}

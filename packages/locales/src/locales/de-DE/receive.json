@@ -1,0 +1,203 @@
+{
+  "page": {
+    "tabTitle": "Empfangen",
+    "join": {
+      "title": "Dateien empfangen",
+      "description": "Geben Sie einen 64-stelligen Verbindungscode vom Absender ein, um dessen Dateien zu streamen.",
+      "mobileDescription": "Scanne oder importiere den QR-Code des Senders oder füge den 64-Zeichen-Code ein, um die Übertragung zu starten."
+    },
+    "connecting": {
+      "title": "Verbinden"
+    },
+    "incomingTransfer": {
+      "title": "Dateien verfügbar",
+      "description": "{{count}} {{fileLabel}} · {{size}}",
+      "description_one": "{{count}} Datei · {{size}}",
+      "description_other": "{{count}} Dateien · {{size}}"
+    },
+    "completed": {
+      "title_one": "Datei erhalten",
+      "title_other": "Dateien erhalten",
+      "downloadsComplete": "Downloads abgeschlossen"
+    },
+    "reconnecting": {
+      "title": "Wieder verbinden",
+      "description": "Erneute Verbindung zur Sitzung. Sobald die Verknüpfung wiederhergestellt ist, stehen die Dateien wieder zur Verfügung."
+    },
+    "interrupted": {
+      "title": "Übertragung unvollständig"
+    },
+    "senderEnded": {
+      "title": "Sitzung beendet"
+    },
+    "handshake": {
+      "title": "Verbindung läuft",
+      "description": "Abschluss des sicheren Handshakes mit dem Absender.",
+      "label": "Wird gesichert"
+    },
+    "searching": {
+      "title": "Absender wird gesucht",
+      "description": "Stellen Sie sicher, dass XenithraSend auf dem anderen Gerät geöffnet ist. Das kann bis zu einer Minute dauern.",
+      "label": "Suche läuft"
+    },
+    "reaching": {
+      "title": "Absender gefunden",
+      "description": "Sichere Verbindung zum anderen Gerät wird aufgebaut …",
+      "label": "Gefunden"
+    },
+    "relaying": {
+      "title": "Verbindung über das Relay",
+      "description": "Ihre Netzwerke blockieren eine direkte Verbindung, daher nutzt XenithraSend sein Relay. Dateien bleiben Ende-zu-Ende-verschlüsselt.",
+      "label": "Über Relay"
+    },
+    "relayOff": {
+      "title": "Direkte Verbindung blockiert",
+      "description": "Ihre Netzwerke blockieren eine direkte Verbindung und das Relay ist aus. Schalten Sie es unter Einstellungen → Relay ein.",
+      "label": "Relay aus"
+    },
+    "relayBusy": {
+      "title": "Verbindung wird weiter aufgebaut…",
+      "description": "Das Relay ist gerade ausgelastet, daher versuchen wir eine direkte Verbindung. Das kann bis zu einer Minute dauern.",
+      "proOffer": "<pro>Upgraden Sie auf Pro</pro>, um Vorrang auf dem Relay zu haben.",
+      "label": "Relay ausgelastet"
+    },
+    "sessionEnded": {
+      "title": "Sitzung beendet",
+      "description": "Kehren Sie zurück, um eine neue Übertragung zu starten."
+    }
+  },
+  "panel": {
+    "filesReadyTitle": "Dateien bereit",
+    "filesReadyDescription": "Der Absender hat freigegebene Dateien. Überprüfen Sie sie und starten Sie jeden Download, wenn Sie bereit sind.",
+    "receivedFiles": "Empfangene Dateien"
+  },
+  "form": {
+    "codeLabel": "Verbindungscode",
+    "codePlaceholder": "Code einfügen…",
+    "orPasteCode": "oder Verbindungscode einfügen"
+  },
+  "actions": {
+    "scanQr": "Scannen Sie den QR-Code",
+    "allowCamera": "Kamera zulassen",
+    "downloadAll": "Alles herunterladen",
+    "view": "Ansicht",
+    "play": "Wiedergeben",
+    "open": "Öffnen",
+    "scanQrHint": "Lies den QR-Code des Senders mit der Webcam",
+    "downloadingPercent": "Wird heruntergeladen {{percent}} %",
+    "downloadAllWithSize": "Alle herunterladen ({{size}})",
+    "showInFinder": "Im Finder anzeigen",
+    "backToHome": "Zur Startseite",
+    "viewPhotos": "Fotos ansehen",
+    "scanOrImportQr": "QR scannen oder importieren",
+    "scanOrImportQrHintDesktop": "Webcam verwenden oder ein gespeichertes QR-Bild importieren",
+    "scanOrImportQrHintMobile": "Kamera verwenden oder ein gespeichertes Bild importieren",
+    "importImage": "Bild importieren",
+    "importFromImage": "Aus Bild importieren",
+    "resume": "Fortsetzen",
+    "stop": "Anhalten",
+    "resumeAll": "Alle fortsetzen",
+    "openRelaySettings": "Relay-Einstellungen",
+    "useAnotherCode": "Anderen Code verwenden"
+  },
+  "errors": {
+    "invalidCode": "Geben Sie einen gültigen 64-stelligen Hex-Code ein.",
+    "invalidKey": "Geben Sie einen gültigen 64-stelligen Hex-Schlüssel ein.",
+    "joinFailed": "Der Sitzung konnte nicht beigetreten werden.",
+    "unreachable": "Der Absender konnte nicht erreicht werden. Überprüfen Sie den Code und versuchen Sie es erneut.",
+    "unsupportedQrTitle": "Nicht unterstützter QR-Code",
+    "unsupportedQrHint": "Scannen Sie einen XenithraSend-Verbindungscode.",
+    "mobileJoinFailedTitle": "Der Sitzung konnte nicht beigetreten werden",
+    "mobileJoinFailedHint": "Versuchen Sie erneut zu scannen oder fügen Sie den Code manuell ein.",
+    "cameraUnavailable": "Kamera nicht verfügbar.",
+    "cameraCouldNotStart": "Die Kamera konnte nicht gestartet werden. Fügen Sie stattdessen den Verbindungscode ein.",
+    "downloadFailed": "Fehlgeschlagen",
+    "didntArrive": "Nicht angekommen",
+    "transferIssue": "Übertragungsproblem",
+    "imageNoQrTitle": "Kein QR-Code gefunden",
+    "imageNoQrHint": "Wähle ein Bild aus, das einen XenithraSend-QR-Code zeigt.",
+    "imageUnsupportedQrHint": "Dieses Bild ist kein XenithraSend-Verbindungscode.",
+    "imageReadFailedTitle": "Dieses Bild konnte nicht gelesen werden"
+  },
+  "camera": {
+    "preparingTitle": "Kamera vorbereiten",
+    "preparingDescription": "Überprüfen Sie den Kamerazugriff, damit Sie den QR-Code des Absenders scannen können.",
+    "accessNeededTitle": "Kamerazugriff erforderlich",
+    "accessNeededDescription": "Erlauben Sie der Kamera den Zugriff, um den QR-Verbindungscode eines Absenders zu scannen.",
+    "scanTitle": "Scannen Sie den QR-Code",
+    "scanDescription": "Zentrieren Sie den QR-Code des Absenders innerhalb des Rahmens. XenithraSend stellt automatisch eine Verbindung her.",
+    "desktopHint": "Richten Sie den QR-Code des Absenders auf die Webcam – XenithraSend stellt automatisch eine Verbindung her.",
+    "blockedTitle": "Kamerazugriff blockiert",
+    "blockedHint": "Erlauben Sie in Ihren Systemeinstellungen den Kamerazugriff für XenithraSend und versuchen Sie es dann erneut. Sie können stattdessen auch den Code einfügen.",
+    "noneTitle": "Keine Kamera gefunden",
+    "noneHint": "Schließen Sie zum Scannen eine Webcam an oder fügen Sie stattdessen den Verbindungscode ein.",
+    "unavailableTitle": "Kamera nicht verfügbar",
+    "starting": "Kamera wird gestartet…",
+    "enableTitle": "Kamerazugriff aktivieren",
+    "enableDescription": "Dies wird nur zum Scannen des QR-Codes des Senders benötigt. Du kannst auch zurückgehen und den Code manuell einfügen.",
+    "usePastedCode": "Stattdessen eingefügten Code verwenden",
+    "joiningDescription": "Tritt der Sitzung des Senders bei.",
+    "scanImportTitle": "QR scannen oder importieren",
+    "scanImportDescription": "Richte den QR-Code des Senders im Rahmen aus oder importiere ein gespeichertes Bild. XenithraSend verbindet automatisch.",
+    "desktopImportHint": "Richte den QR-Code des Senders im Rahmen aus oder importiere ein gespeichertes Bild. XenithraSend verbindet automatisch.",
+    "enableImportDescription": "Die Kamera wird nur zum Scannen eines QR-Codes benötigt. Du kannst auch ein gespeichertes Bild importieren oder den Code manuell einfügen."
+  },
+  "status": {
+    "ready": "Bereit",
+    "saved": "Gespeichert",
+    "failed": "Fehlgeschlagen",
+    "paused": "Angehalten",
+    "resuming": "Wird fortgesetzt…",
+    "waiting": "Wartet…",
+    "downloadingPercent": "{{percent}} % wird heruntergeladen",
+    "percent": "{{percent}} %",
+    "waitingForFiles": "Warte auf Dateien vom Sender…"
+  },
+  "summary": {
+    "receivedCount_one": "{{completed}} von {{count}} Datei erhalten",
+    "receivedCount_other": "{{completed}} von {{count}} Dateien erhalten",
+    "savedToPhotos_one": "Unter Fotos gespeichert",
+    "savedToPhotos_other": "{{count}} in Fotos gespeichert",
+    "savedInFiles_one": "In Dateien gespeichert",
+    "savedInFiles_other": "{{count}} in Dateien gespeichert",
+    "tapToView": "Zum Ansehen antippen",
+    "saved": "gespeichert",
+    "savedToLocation": "gespeichert in {{location}}",
+    "receivedProgress": "{{completed}} von {{count}} empfangen",
+    "filesSaved_one": "{{count}} Datei gespeichert",
+    "filesSaved_other": "{{count}} Dateien gespeichert"
+  },
+  "connectFailure": {
+    "peerUnreachable": {
+      "label": "Nicht gefunden",
+      "title": "Absender nicht gefunden",
+      "description": "Prüfen Sie den Code und stellen Sie sicher, dass XenithraSend auf dem anderen Gerät geöffnet ist."
+    },
+    "directBlocked": {
+      "label": "Blockiert",
+      "title": "Verbindung blockiert",
+      "description": "Absender gefunden, aber Ihre Netzwerke haben die Verbindung blockiert. Meist hilft es, ein VPN auszuschalten oder das Netzwerk zu wechseln, zum Beispiel zu mobilen Daten."
+    },
+    "relayOff": {
+      "label": "Relay aus",
+      "title": "Direkte Verbindung blockiert",
+      "description": "Absender gefunden, aber Ihre Netzwerke blockieren direkte Verbindungen und das Relay ist aus. Schalten Sie das Relay ein und versuchen Sie es erneut."
+    },
+    "relayBusy": {
+      "label": "Relay ausgelastet",
+      "title": "Verbindung fehlgeschlagen",
+      "description": "Eine direkte Verbindung hat nicht funktioniert und das Relay ist ausgelastet. Versuchen Sie es auf einem der Geräte mit einem anderen Netzwerk."
+    }
+  },
+  "relayLimit": {
+    "free": "Relay ist bis {{limit}} kostenlos",
+    "locked": "Über dem kostenlosen Relay-Limit",
+    "unlocked": "Mit Pro freigeschaltet. Alles kann heruntergeladen werden.",
+    "downloadSome": "{{files}} herunterladen ({{size}})",
+    "directTitle": "Direkte Verbindung herstellen",
+    "directSameWifi": "Verbinden Sie beide Geräte mit demselben WLAN",
+    "directVpn": "Oder schalten Sie auf beiden das VPN aus",
+    "directFree": "Direkte Übertragungen sind kostenlos und unbegrenzt.",
+    "directOwnRelay": "Sie können auch Ihr eigenes Relay betreiben oder das Relay in den Relay-Einstellungen ausschalten."
+  }
+}

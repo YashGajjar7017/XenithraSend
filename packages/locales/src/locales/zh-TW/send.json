@@ -1,0 +1,126 @@
+{
+  "page": {
+    "selecting": {
+      "title": "发送文件",
+      "description": "選擇一個或多個檔案並產生一次性代碼以進行直接加密傳輸。"
+    },
+    "preparing": {
+      "title": "正在建立連線",
+      "description": "在共享代碼公開之前準備好選定的文件。"
+    },
+    "waitingForReceiver": {
+      "title": "分享程式碼",
+      "description": "將代碼或 QR 傳送給您的收件者以開始轉移。"
+    },
+    "receiverConnected": {
+      "title": "分享程式碼",
+      "description": "將代碼或 QR 傳送給您的收件者以開始轉移。"
+    }
+  },
+  "actions": {
+    "sendFiles_one": "傳送 {{count}} 個檔案",
+    "sendFiles_other": "傳送 {{count}} 個檔案",
+    "addFiles": "新增文件",
+    "addMoreFiles": "新增更多文件",
+    "dragAndDrop": "拖放檔案以新增",
+    "clear": "清除",
+    "endSession": "結束會話",
+    "pickFilesTitle": "新增文件",
+    "pickPhotos": "照片",
+    "pickFiles": "文件",
+    "typeSnippet": "輸入或貼上片段…",
+    "sendTexts_one": "傳送 {{count}} 則文字",
+    "sendTexts_other": "傳送 {{count}} 則文字",
+    "sendItems_one": "傳送 {{count}} 項",
+    "sendItems_other": "傳送 {{count}} 項"
+  },
+  "status": {
+    "waitingForPeer": "等待接收方",
+    "peerConnected": "接收方已連線",
+    "uploaded": "已上傳",
+    "uploading": "正在上傳...",
+    "waiting": "等待",
+    "failed": "失敗",
+    "paused": "已暫停",
+    "downloaded": "已下載",
+    "disconnected": "已斷開連接",
+    "online": "網路",
+    "downloading": "正在下載",
+    "downloadingPercent": "正在下載 {{percent}}%",
+    "percent": "{{percent}}%",
+    "waitingForJoin": "等待他人加入",
+    "pairedToast": "已與 {{name}} 配對",
+    "inviteFailedToast": "無法連線到 {{name}}",
+    "inviteFailedHint": "請確認其在線後重試",
+    "deviceConnected": "{{name}} 已連線",
+    "peerOutdated": "無法連線 — 此裝置需要較新版本的 XenithraSend。",
+    "updateRequired": "更新以連接"
+  },
+  "connection": {
+    "placeholder": "正在生成安全密钥...",
+    "copyLabel": "复制连接代码",
+    "showQrLabel": "显示QR代码",
+    "qrCodeLabel": "連接金鑰的 QR 代碼",
+    "qrModalDescription": "在另一個裝置上開啟 XenithraSend 並掃描此程式碼",
+    "copiedToast": "已複製到剪貼簿",
+    "scanToConnect": "掃描以連線",
+    "orScan": "或掃描",
+    "generating": "產生中…",
+    "waitingForConnection": "正在等待連線…",
+    "copyCode": "複製代碼",
+    "qrCode": "QR 碼",
+    "copyLink": "複製連結",
+    "shareLink": "分享連結",
+    "shareMessage": "透過 XenithraSend 分享了 {{items}}——開啟連結即可下載：\n\n{{link}}",
+    "linkHint": "每次傳輸最多 {{limit}}",
+    "connectedViaBrowser": "透過瀏覽器連線",
+    "linkLimitTitle": "網頁連結免費額度為 {{limit}}",
+    "linkLimitBody": "此傳輸大小為 {{size}}。取得 Pro 即可透過連結分享，或將代碼傳給已安裝 App 的人。"
+  },
+  "errors": {
+    "folderUnsupported": "尚不支持文件夹。请仅选择文件。",
+    "failedPickFiles": "选取文件失败",
+    "failedPickPhotos": "无法选择照片"
+  },
+  "hints": {
+    "keepOpen": "關閉應用程式會取消傳輸。",
+    "stayInApp": "請停留在應用程式中，直到有人加入。",
+    "stayUntilDone": "請停留在應用程式中，直到傳輸完成。"
+  },
+  "preparing": {
+    "uploadedCount_one": "已上傳 {{count}} 個檔案中的 {{completed}} 個",
+    "uploadedCount_other": "已上傳 {{count}} 個檔案中的 {{completed}} 個"
+  },
+  "peer": {
+    "completedDone_one": "{{count}} 個已完成",
+    "completedDone_other": "{{count}} 個已完成",
+    "devices": "裝置",
+    "connectedCount_one": "{{count}} 台裝置已連線",
+    "connectedCount_other": "{{count}} 台裝置已連線",
+    "pair": "配對",
+    "requested": "已請求…",
+    "invite": "邀請",
+    "inviting": "正在邀請…",
+    "sent": "已傳送",
+    "deviceOffline": "裝置離線 — 請重試",
+    "direct": "已直接連線",
+    "relay": "已透過中繼連線",
+    "relayLimited": "已透過中繼連線（最多 {{limit}}）",
+    "pro": "Pro"
+  },
+  "dropzone": {
+    "addTitle": "要新增什麼？",
+    "filesHint": "選擇一個或多個檔案",
+    "folderHint": "傳送整個資料夾",
+    "browseDescription": "或<link>瀏覽</link>你的電腦",
+    "tapTo": "點一下",
+    "addMoreLink": "繼續新增",
+    "browseLink": "瀏覽"
+  },
+  "files": {
+    "addedFiles": "已新增的檔案",
+    "removeLabel": "删除{{name}}",
+    "addedText": "已新增文字",
+    "tooMany": "檔案太多，無法傳送。請先壓縮成一個壓縮檔。"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "appId": "com.altersend.desktop",
+  "electronVersion": "40.2.1",
+  "icon": "build/icon.icns",
+  "asar": false,
+  "directories": {
+    "output": "out"
+  },
+  "files": [
+    "dist/**/*",
+    "package.json",
+    "build/icon.png",
+    "!dist/**/*.map",
+    "!**/node_modules/react-native/**",
+    "!**/node_modules/react-native-*/**",
+    "!**/node_modules/@react-native/**",
+    "!**/node_modules/@expo/**",
+    "!**/node_modules/expo-*/**",
+    "!**/node_modules/metro*/**",
+    "!**/node_modules/jest*/**",
+    "!**/node_modules/@jest/**",
+    "!**/node_modules/@babel/**",
+    "!**/node_modules/babel-*/**"
+  ],
+  "mac": {
+    "category": "public.app-category.utilities",
+    "icon": "build/icon.icns",
+    "target": "dmg",
+    "hardenedRuntime": true,
+    "gatekeeperAssess": false,
+    "entitlements": "build/entitlements.mac.plist",
+    "entitlementsInherit": "build/entitlements.mac.plist",
+    "extendInfo": {
+      "NSCameraUsageDescription": "XenithraSend uses your camera to scan a sender's connection QR code.",
+      "UIDesignRequiresCompatibility": true,
+      "CFBundleDocumentTypes": [
+        {
+          "CFBundleTypeName": "All files",
+          "CFBundleTypeRole": "Viewer",
+          "LSHandlerRank": "Alternate",
+          "LSItemContentTypes": ["public.item"]
+        }
+      ]
+    }
+  },
+  "afterSign": "scripts/afterSign.cjs",
+  "afterPack": "scripts/afterPack.cjs",
+  "dmg": {}
+}

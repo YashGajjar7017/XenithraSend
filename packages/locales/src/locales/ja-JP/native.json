@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "camera": "XenithraSend は接続QRコードをスキャンするためにカメラを使用します。",
+    "localNetwork": "XenithraSend は近くの端末を検出し、ファイルを直接転送するためにローカルネットワークを使用します。",
+    "photoRead": "XenithraSend は別の端末へ送信する写真や動画を選ぶためフォトライブラリを読み取ります。",
+    "photoSave": "XenithraSend は受信した画像や動画をフォトライブラリに保存します。"
+  }
+}

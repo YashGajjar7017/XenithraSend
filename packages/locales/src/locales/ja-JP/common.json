@@ -1,0 +1,175 @@
+{
+  "app": {
+    "name": "XenithraSend",
+    "welcome": "XenithraSend へようこそ",
+    "loadingTagline": "ファイルは端末間で直接転送されます。\nサーバーもコピーも仲介もありません。"
+  },
+  "actions": {
+    "back": "戻る",
+    "continue": "続ける",
+    "getStarted": "始める",
+    "cancel": "キャンセル",
+    "clear": "クリア",
+    "close": "閉じる",
+    "copy": "コピー",
+    "copied": "コピー済み",
+    "connect": "接続",
+    "connecting": "接続中…",
+    "done": "完了",
+    "save": "保存",
+    "endSession": "セッション終了",
+    "restart": "再起動",
+    "tryAgain": "再試行",
+    "dismiss": "閉じる",
+    "openSettings": "設定を開く",
+    "update": "更新",
+    "downloadAll": "すべてダウンロード",
+    "paste": "貼り付け",
+    "openLink": "リンクを開く",
+    "copyText": "テキストをコピー",
+    "copyAllTexts": "すべてのテキストをコピー",
+    "add": "追加",
+    "showMore": "もっと見る",
+    "showLess": "折りたたむ",
+    "learnMore": "詳細を見る"
+  },
+  "labels": {
+    "settings": "設定",
+    "collapseSidebar": "サイドバーを折りたたむ",
+    "expandSidebar": "サイドバーを展開する",
+    "language": "言語",
+    "systemDefault": "システム設定",
+    "camera": "カメラ",
+    "statusBar": "ステータスバー",
+    "transferMode": "転送モード",
+    "version": "バージョン",
+    "platform": "プラットフォーム",
+    "desktop": "デスクトップ",
+    "mobile": "モバイル端末",
+    "send": "送信",
+    "receive": "受信",
+    "connectionCode": "接続コード"
+  },
+  "files": {
+    "folder": "フォルダ",
+    "count_one": "{{count}} 個のファイル",
+    "count_other": "{{count}} 個のファイル",
+    "photos": "写真",
+    "files": "ファイル",
+    "downloads": "ファイル › ダウンロード",
+    "photosAndXenithraSend": "写真 + XenithraSend フォルダ",
+    "alterSendFolder": "XenithraSend フォルダ",
+    "text": "テキスト",
+    "items_one": "{{count}} 個",
+    "items_other": "{{count}} 個",
+    "texts_one": "テキスト {{count}} 件",
+    "texts_other": "テキスト {{count}} 件",
+    "filesGeneric": "ファイル"
+  },
+  "update": {
+    "ready": "更新の準備ができました",
+    "available": "更新があります",
+    "restart": "再起動",
+    "update": "更新",
+    "restartFailed": "再起動に失敗しました — 終了して開き直してください",
+    "description": "最新の修正と改善を含む新しいバージョンが利用可能です。",
+    "updateNow": "今すぐ更新",
+    "notNow": "後で"
+  },
+  "whatsNew": {
+    "heading": "XenithraSend {{version}} の新機能",
+    "subtitle_one": "知っておきたいことが 1 つ。",
+    "subtitle_other": "知っておきたいことが {{count}} つ。",
+    "rate": {
+      "title": "XenithraSend を応援してください",
+      "body": "XenithraSend は口コミで広がっています。評価は数秒で済み、ほかの人がこのアプリを見つける助けになります。",
+      "action": "XenithraSend を評価",
+      "feedback": "ご不満がありますか？フィードバックを送信"
+    },
+    "releases": {
+      "v2_1_0": {
+        "support": {
+          "title": "XenithraSend の存続にご協力を",
+          "description": "リレーの運用には費用がかかります。Pro がその費用をまかない、ほかの人は XenithraSend を無料で使い続けられます。"
+        },
+        "relayLimit": {
+          "title": "リレーは 1 GB まで無料",
+          "description": "無料のリレー転送は最大 1 MB/s になりました。直接転送はこれからも無料・無制限です。"
+        },
+        "autoAccept": {
+          "title": "ペアリング済みデバイスから自動的に受け入れる",
+          "description": "ペアリング済みデバイスからの転送が確認なしで始まります。設定でオンにできます。"
+        },
+        "reliability": {
+          "title": "より安定した転送",
+          "description": "ネットワークが切れても途中から再開し、失敗した接続は再試行できます。"
+        }
+      },
+      "v2_0_0": {
+        "pro": {
+          "title": "Pro プラン",
+          "description": "リレー転送が無制限、アカウント不要。"
+        },
+        "relay": {
+          "title": "カスタムリレー",
+          "description": "自分で運用するリレーを経由できます。"
+        },
+        "background": {
+          "title": "バックグラウンド転送",
+          "description": "アプリを離れても送信を続けます。"
+        },
+        "share": {
+          "title": "どのアプリからでも共有",
+          "description": "システムの共有メニューからそのまま送信。"
+        },
+        "lightMode": {
+          "title": "ライトテーマ",
+          "description": "システムに追従し、設定で固定も可能。"
+        }
+      }
+    }
+  },
+  "status": {
+    "connected": "接続済み",
+    "wantsToSend": "が{{label}}{{size}}を送信しようとしています",
+    "connectedViaRelay": "リレー経由で接続",
+    "connectedViaOwnRelay": "自分のリレー経由で接続"
+  },
+  "confirm": {
+    "leaveShareSession": "退出すると、アクティブな共有セッションが終了します。続く？",
+    "leaveReceiveSession": "終了すると、アクティブな受信セッションが終了します。続く？"
+  },
+  "units": {
+    "chars_one": "{{count}} 文字",
+    "chars_other": "{{count}} 文字"
+  },
+  "transfer": {
+    "timeLeft": "残り {{duration}}",
+    "durationSeconds": "{{seconds}}秒",
+    "durationMinutes": "{{minutes}}分",
+    "durationMinutesSeconds": "{{minutes}}分{{seconds}}秒",
+    "durationHours": "{{hours}}時間",
+    "durationHoursMinutes": "{{hours}}時間{{minutes}}分"
+  },
+  "backgroundTransfer": {
+    "channelName": "ファイル転送",
+    "sending": "ファイルを送信中",
+    "receiving": "ファイルを受信中",
+    "preparing": "ファイルを準備中",
+    "progress": "{{percent}}% · {{transferred}} / {{total}}",
+    "waiting": "受信者を待っています",
+    "devicesConnected_one": "{{count}}台のデバイスが接続中",
+    "devicesConnected_other": "{{count}}台のデバイスが接続中",
+    "devicesReceived_one": "{{count}}台が受信済み · 待機中",
+    "devicesReceived_other": "{{count}}台が受信済み · 待機中",
+    "sentTo": "{{device}}にファイルを送信しました",
+    "someDevice": "デバイス",
+    "received": "ファイルを受信しました"
+  },
+  "pushInvite": {
+    "channel": "受信ファイル",
+    "body": "{{items}}（{{size}}）を送ろうとしています。タップして受け取ります。",
+    "bodyNoSize": "{{items}}を送ろうとしています。タップして受け取ります。",
+    "bodyUnknown": "何かを送ろうとしています。タップして受け取ります。"
+  }
+}

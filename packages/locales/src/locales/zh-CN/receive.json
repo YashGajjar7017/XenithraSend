@@ -1,0 +1,203 @@
+{
+  "page": {
+    "tabTitle": "接收",
+    "join": {
+      "title": "接收文件",
+      "description": "输入发件人提供的 64 个字符的连接代码以传输其文件。",
+      "mobileDescription": "扫描或导入发送方的二维码，或粘贴 64 字符代码以开始接收。"
+    },
+    "connecting": {
+      "title": "正在连接"
+    },
+    "incomingTransfer": {
+      "title": "可用文件",
+      "description": "{{count}} {{fileLabel}} · {{size}}",
+      "description_one": "{{count}} 个文件 · {{size}}",
+      "description_other": "{{count}} 个文件 · {{size}}"
+    },
+    "completed": {
+      "title_one": "文件已收到",
+      "title_other": "收到文件",
+      "downloadsComplete": "下载完成"
+    },
+    "reconnecting": {
+      "title": "重新连接",
+      "description": "重新连接到会话。链接恢复后，文件将再次可用。"
+    },
+    "interrupted": {
+      "title": "传输不完整"
+    },
+    "senderEnded": {
+      "title": "会话已结束"
+    },
+    "handshake": {
+      "title": "连接正在进行中",
+      "description": "完成与发送方的安全握手。",
+      "label": "正在加密"
+    },
+    "searching": {
+      "title": "正在查找发送方",
+      "description": "请确保对方设备上已打开 XenithraSend。最多可能需要一分钟。",
+      "label": "正在查找"
+    },
+    "reaching": {
+      "title": "已找到发送方",
+      "description": "正在与对方设备建立安全连接…",
+      "label": "已找到"
+    },
+    "relaying": {
+      "title": "正在通过中继连接",
+      "description": "你的网络阻止了直连，因此 XenithraSend 正在使用中继。文件仍保持端到端加密。",
+      "label": "通过中继"
+    },
+    "relayOff": {
+      "title": "直连被阻止",
+      "description": "你的网络阻止了直连，且中继已关闭。请在 设置 → 中继 中开启。",
+      "label": "中继已关闭"
+    },
+    "relayBusy": {
+      "title": "仍在连接…",
+      "description": "中继当前繁忙，正在尝试直连。最多可能需要一分钟。",
+      "proOffer": "<pro>升级到 Pro</pro> 可优先使用中继。",
+      "label": "中继繁忙"
+    },
+    "sessionEnded": {
+      "title": "会议结束",
+      "description": "返回开始新的传输。"
+    }
+  },
+  "panel": {
+    "filesReadyTitle": "文件准备好",
+    "filesReadyDescription": "发件人已共享文件。查看它们并在准备好后开始每次下载。",
+    "receivedFiles": "收到的文件"
+  },
+  "form": {
+    "codeLabel": "连接代码",
+    "codePlaceholder": "粘贴代码...",
+    "orPasteCode": "或粘贴连接代码"
+  },
+  "actions": {
+    "scanQr": "扫描QR代码",
+    "allowCamera": "允许拍照",
+    "downloadAll": "下载全部",
+    "view": "查看",
+    "play": "播放",
+    "open": "打开",
+    "scanQrHint": "使用摄像头读取发送者的二维码",
+    "downloadingPercent": "正在下载 {{percent}}%",
+    "downloadAllWithSize": "全部下载（{{size}}）",
+    "showInFinder": "在 Finder 中显示",
+    "backToHome": "返回首页",
+    "viewPhotos": "查看照片",
+    "scanOrImportQr": "扫描或导入二维码",
+    "scanOrImportQrHintDesktop": "使用摄像头，或导入已保存的二维码图片",
+    "scanOrImportQrHintMobile": "使用相机，或导入已保存的图片",
+    "importImage": "导入图片",
+    "importFromImage": "从图片导入",
+    "resume": "继续",
+    "stop": "停止",
+    "resumeAll": "全部继续",
+    "openRelaySettings": "中继设置",
+    "useAnotherCode": "使用其他代码"
+  },
+  "errors": {
+    "invalidCode": "输入有效的 64 字符十六进制代码。",
+    "invalidKey": "输入有效的 64 字符十六进制密钥。",
+    "joinFailed": "无法加入会话。",
+    "unreachable": "无法联系发件人。检查代码并重试。",
+    "unsupportedQrTitle": "QR 代码不受支持",
+    "unsupportedQrHint": "扫描 XenithraSend 连接代码。",
+    "mobileJoinFailedTitle": "无法加入会话",
+    "mobileJoinFailedHint": "尝试再次扫描或手动粘贴代码。",
+    "cameraUnavailable": "相机不可用。",
+    "cameraCouldNotStart": "相机无法启动。请改为粘贴连接代码。",
+    "downloadFailed": "失败",
+    "didntArrive": "没有到达",
+    "transferIssue": "转账问题",
+    "imageNoQrTitle": "未找到二维码",
+    "imageNoQrHint": "请选择包含 XenithraSend 二维码的图片。",
+    "imageUnsupportedQrHint": "这张图片不是 XenithraSend 连接码。",
+    "imageReadFailedTitle": "无法读取该图片"
+  },
+  "camera": {
+    "preparingTitle": "准备相机",
+    "preparingDescription": "检查摄像头访问权限，以便您可以扫描发件人的 QR 代码。",
+    "accessNeededTitle": "需要相机访问权限",
+    "accessNeededDescription": "允许摄像头访问以扫描发送者的连接 QR 代码。",
+    "scanTitle": "扫描QR代码",
+    "scanDescription": "将发送方的 QR 码置于取景框中央。XenithraSend 会自动连接。",
+    "desktopHint": "将发送方的 QR 码对准网络摄像头，XenithraSend 会自动连接。",
+    "blockedTitle": "摄像头访问被阻止",
+    "blockedHint": "在系统设置中允许 XenithraSend 访问摄像头，然后重试。您也可以粘贴代码。",
+    "noneTitle": "没有找到相机",
+    "noneHint": "连接网络摄像头进行扫描，或粘贴连接代码。",
+    "unavailableTitle": "相机不可用",
+    "starting": "启动相机...",
+    "enableTitle": "启用摄像头访问",
+    "enableDescription": "仅用于扫描发送者的二维码。你也可以返回并手动粘贴代码。",
+    "usePastedCode": "改用粘贴的代码",
+    "joiningDescription": "正在加入发送者的会话。",
+    "scanImportTitle": "扫描或导入二维码",
+    "scanImportDescription": "将发送方二维码置于框内，或导入已保存的图片。XenithraSend 会自动连接。",
+    "desktopImportHint": "将发送方二维码置于框内，或导入已保存的图片。XenithraSend 会自动连接。",
+    "enableImportDescription": "相机仅用于扫描二维码。你也可以导入已保存的图片或手动粘贴代码。"
+  },
+  "status": {
+    "ready": "准备好了",
+    "saved": "已保存",
+    "failed": "失败",
+    "paused": "已暂停",
+    "resuming": "正在继续…",
+    "waiting": "等待中…",
+    "downloadingPercent": "正在下载 {{percent}}%",
+    "percent": "{{percent}}%",
+    "waitingForFiles": "正在等待发送者的文件…"
+  },
+  "summary": {
+    "receivedCount_one": "已收到 {{completed}} 个文件（共 {{count}} 个）",
+    "receivedCount_other": "已收到 {{completed}} 个文件（共 {{count}} 个）",
+    "savedToPhotos_one": "保存到照片",
+    "savedToPhotos_other": "{{count}} 已保存到照片",
+    "savedInFiles_one": "已保存到文件",
+    "savedInFiles_other": "{{count}} 个已保存到文件",
+    "tapToView": "点击查看",
+    "saved": "已保存",
+    "savedToLocation": "已保存到 {{location}}",
+    "receivedProgress": "已接收 {{count}} 个中的 {{completed}} 个",
+    "filesSaved_one": "已保存 {{count}} 个文件",
+    "filesSaved_other": "已保存 {{count}} 个文件"
+  },
+  "connectFailure": {
+    "peerUnreachable": {
+      "label": "未找到",
+      "title": "找不到发送方",
+      "description": "请检查代码，并确认对方设备上已打开 XenithraSend。"
+    },
+    "directBlocked": {
+      "label": "已阻止",
+      "title": "连接被阻止",
+      "description": "已找到发送方，但你的网络阻止了连接。关闭 VPN 或切换网络（例如改用移动数据）通常会有帮助。"
+    },
+    "relayOff": {
+      "label": "中继已关闭",
+      "title": "直连被阻止",
+      "description": "已找到发送方，但你的网络阻止了直连，且中继已关闭。请开启中继后重试。"
+    },
+    "relayBusy": {
+      "label": "中继繁忙",
+      "title": "无法连接",
+      "description": "直连未成功，且中继繁忙。请在任一设备上换一个网络。"
+    }
+  },
+  "relayLimit": {
+    "free": "中继免费额度为 {{limit}}",
+    "locked": "超出免费中继额度",
+    "unlocked": "已通过 Pro 解锁，现在可以下载全部文件。",
+    "downloadSome": "下载 {{files}}（{{size}}）",
+    "directTitle": "建立直接连接",
+    "directSameWifi": "让两台设备连接同一个 Wi-Fi",
+    "directVpn": "或在两台设备上关闭 VPN",
+    "directFree": "直接传输免费且不限大小。",
+    "directOwnRelay": "你也可以在中继设置中使用自己的中继，或关闭中继。"
+  }
+}

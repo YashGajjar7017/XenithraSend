@@ -1,0 +1,175 @@
+{
+  "app": {
+    "name": "XenithraSend",
+    "welcome": "Добро пожаловать в XenithraSend",
+    "loadingTagline": "Файлы передаются напрямую между вашими устройствами.\nБез серверов, без копий, без посредников."
+  },
+  "actions": {
+    "back": "Назад",
+    "continue": "Продолжить",
+    "getStarted": "Начать",
+    "cancel": "Отмена",
+    "clear": "Очистить",
+    "close": "Закрыть",
+    "copy": "Копировать",
+    "copied": "Скопировано",
+    "connect": "Подключиться",
+    "connecting": "Подключение…",
+    "done": "Готово",
+    "save": "Сохранить",
+    "endSession": "Завершить сеанс",
+    "restart": "Перезапустить",
+    "tryAgain": "Повторить",
+    "dismiss": "Закрыть",
+    "openSettings": "Открыть настройки",
+    "update": "Обновить",
+    "downloadAll": "Скачать всё",
+    "paste": "Вставить",
+    "openLink": "Открыть ссылку",
+    "copyText": "Скопировать текст",
+    "copyAllTexts": "Скопировать все тексты",
+    "add": "Добавить",
+    "showMore": "Показать ещё",
+    "showLess": "Свернуть",
+    "learnMore": "Подробнее"
+  },
+  "labels": {
+    "settings": "Настройки",
+    "collapseSidebar": "Свернуть боковую панель",
+    "expandSidebar": "Развернуть боковую панель",
+    "language": "Язык",
+    "systemDefault": "Системный язык",
+    "camera": "Камера",
+    "statusBar": "Строка состояния",
+    "transferMode": "Режим передачи",
+    "version": "Версия",
+    "platform": "Платформа",
+    "desktop": "Компьютер",
+    "mobile": "Телефон",
+    "send": "Отправить",
+    "receive": "Получить",
+    "connectionCode": "Код подключения"
+  },
+  "files": {
+    "folder": "Папка",
+    "count_one": "{{count}} файл",
+    "count_other": "{{count}} файла",
+    "photos": "Фото",
+    "files": "Файлы",
+    "downloads": "Файлы › Загрузки",
+    "photosAndXenithraSend": "Фото + папка XenithraSend",
+    "alterSendFolder": "Папка XenithraSend",
+    "text": "Текст",
+    "items_one": "{{count}} элемент",
+    "items_other": "{{count}} элемента",
+    "texts_one": "{{count}} текст",
+    "texts_other": "{{count}} текста",
+    "filesGeneric": "файлы"
+  },
+  "update": {
+    "ready": "Обновление готово",
+    "available": "Доступно обновление",
+    "restart": "Перезапустить",
+    "update": "Обновить",
+    "restartFailed": "Не удалось перезапустить — закройте и откройте приложение вручную",
+    "description": "Доступна новая версия с последними исправлениями и улучшениями.",
+    "updateNow": "Обновить сейчас",
+    "notNow": "Не сейчас"
+  },
+  "whatsNew": {
+    "heading": "Что нового в XenithraSend {{version}}",
+    "subtitle_one": "Одно, что стоит знать.",
+    "subtitle_other": "{{count}} вещи, о которых стоит знать.",
+    "rate": {
+      "title": "Помогите XenithraSend расти",
+      "body": "XenithraSend растёт благодаря рекомендациям. Оценка занимает несколько секунд и помогает другим найти приложение.",
+      "action": "Оценить XenithraSend",
+      "feedback": "Что-то не так? Напишите нам"
+    },
+    "releases": {
+      "v2_1_0": {
+        "support": {
+          "title": "Помогите XenithraSend жить дальше",
+          "description": "Релеи стоят денег. Pro оплачивает их, и XenithraSend остаётся бесплатным для всех остальных."
+        },
+        "relayLimit": {
+          "title": "Релей бесплатно до 1 ГБ",
+          "description": "Бесплатные передачи через релей теперь идут со скоростью до 1 МБ/с. Прямые передачи остаются бесплатными и безлимитными."
+        },
+        "autoAccept": {
+          "title": "Автоматически принимать от сопряжённых устройств",
+          "description": "Передачи с сопряжённых устройств начинаются без запроса. Включается в настройках."
+        },
+        "reliability": {
+          "title": "Стабильнее передачи",
+          "description": "После обрыва сети передача продолжается с того же места, а неудачное подключение можно повторить."
+        }
+      },
+      "v2_0_0": {
+        "pro": {
+          "title": "Подписка Pro",
+          "description": "Безлимит через релей, без аккаунта."
+        },
+        "relay": {
+          "title": "Свой релей",
+          "description": "Идёт через релей, который вы разместили сами."
+        },
+        "background": {
+          "title": "Передачи в фоне",
+          "description": "Продолжает отправку после выхода из приложения."
+        },
+        "share": {
+          "title": "Отправка из любого приложения",
+          "description": "Отправляйте прямо из системного меню «Поделиться»."
+        },
+        "lightMode": {
+          "title": "Светлая тема",
+          "description": "Следует системе или фиксируется в настройках."
+        }
+      }
+    }
+  },
+  "status": {
+    "connected": "Подключено",
+    "wantsToSend": "хочет отправить вам {{label}}{{size}}",
+    "connectedViaRelay": "Подключено через ретранслятор",
+    "connectedViaOwnRelay": "Подключено через ваш ретранслятор"
+  },
+  "confirm": {
+    "leaveShareSession": "Выход завершит активный сеанс отправки. Продолжить?",
+    "leaveReceiveSession": "Выход завершит активный сеанс получения. Продолжить?"
+  },
+  "units": {
+    "chars_one": "{{count}} символ",
+    "chars_other": "{{count}} символа"
+  },
+  "transfer": {
+    "timeLeft": "осталось {{duration}}",
+    "durationSeconds": "{{seconds}} с",
+    "durationMinutes": "{{minutes}} мин",
+    "durationMinutesSeconds": "{{minutes}} мин {{seconds}} с",
+    "durationHours": "{{hours}} ч",
+    "durationHoursMinutes": "{{hours}} ч {{minutes}} мин"
+  },
+  "backgroundTransfer": {
+    "channelName": "Передача файлов",
+    "sending": "Отправка файлов",
+    "receiving": "Получение файлов",
+    "preparing": "Подготовка файлов",
+    "progress": "{{percent}}% · {{transferred}} / {{total}}",
+    "waiting": "Ожидание получателя",
+    "devicesConnected_one": "{{count}} устройство подключено",
+    "devicesConnected_other": "{{count}} устройства подключено",
+    "devicesReceived_one": "{{count}} устройство получило · ожидание",
+    "devicesReceived_other": "{{count}} устройства получили · ожидание",
+    "sentTo": "Файлы отправлены на {{device}}",
+    "someDevice": "устройство",
+    "received": "Файлы получены"
+  },
+  "pushInvite": {
+    "channel": "Входящие файлы",
+    "body": "Хочет отправить вам {{items}} ({{size}}). Нажмите, чтобы получить.",
+    "bodyNoSize": "Хочет отправить вам {{items}}. Нажмите, чтобы получить.",
+    "bodyUnknown": "Хочет вам что-то отправить. Нажмите, чтобы получить."
+  }
+}

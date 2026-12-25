@@ -1,0 +1,530 @@
+name: Release Desktop
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build packages
+        run: npm run build:libs
+
+      - name: Build desktop app
+        run: npm run build -w apps/desktop
+        env:
+          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+          RELAY_CONF_PUBKEY_HEX: ${{ secrets.RELAY_CONF_PUBKEY_HEX }}
+          VITE_SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+          VITE_DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+
+      - name: Prune dev dependencies before packaging
+        run: |
+          npm prune --omit=dev
+          npm install electron@40.2.1 electron-builder@26.8.1 @electron/notarize@2.2.1 --no-save
+
+      - name: Install Apple signing certificate into a temp keychain
+        env:
+          MAC_CERTIFICATE_BASE64: ${{ secrets.MAC_CERTIFICATE_BASE64 }}
+          MAC_CERTIFICATE_PASSWORD: ${{ secrets.MAC_CERTIFICATE_PASSWORD }}
+        run: |
+          CERT_PATH="$RUNNER_TEMP/build_certificate.p12"
+          KEYCHAIN_PATH="$RUNNER_TEMP/app-signing.keychain-db"
+          KEYCHAIN_PASSWORD="$(openssl rand -base64 24)"
+
+          echo -n "$MAC_CERTIFICATE_BASE64" | base64 --decode -o "$CERT_PATH"
+
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+
+          security import "$CERT_PATH" -P "$MAC_CERTIFICATE_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+          security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security list-keychain -d user -s "$KEYCHAIN_PATH"
+
+          echo "CSC_KEYCHAIN=$KEYCHAIN_PATH" >> "$GITHUB_ENV"
+
+      - name: Write Apple API key
+        env:
+          APPLE_API_KEY_BASE64: ${{ secrets.APPLE_API_KEY_BASE64 }}
+        run: |
+          API_KEY_PATH="$RUNNER_TEMP/AuthKey_7NJMT6PXL6.p8"
+          echo -n "$APPLE_API_KEY_BASE64" | base64 --decode -o "$API_KEY_PATH"
+          echo "APPLE_API_KEY=$API_KEY_PATH" >> "$GITHUB_ENV"
+          echo "APPLE_API_KEY_PATH=$API_KEY_PATH" >> "$GITHUB_ENV"
+
+      - name: Make macOS (arm64)
+        run: npm run dist:mac:arm64 -w apps/desktop
+        env:
+          CSC_NAME: "Devaprime LLC"
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+
+      - name: Make macOS (x64)
+        run: npm run dist:mac:x64 -w apps/desktop
+        env:
+          CSC_NAME: "Devaprime LLC"
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+
+      - name: Upload macOS artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: apps/desktop/out/**/*.dmg
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        shell: bash
+        env:
+          npm_config_cache: ${{ runner.temp }}/npm-cache
+        run: |
+          npm ci --no-audit --no-fund || {
+            echo "npm ci failed; clearing cache and retrying"
+            npm cache clean --force
+            rm -rf node_modules
+            npm ci --no-audit --no-fund
+          }
+
+      - name: Build packages
+        run: npm run build:libs
+
+      - name: Build desktop app
+        shell: bash
+        run: npm run build -w apps/desktop
+        env:
+          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+          RELAY_CONF_PUBKEY_HEX: ${{ secrets.RELAY_CONF_PUBKEY_HEX }}
+          VITE_SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+          VITE_DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+
+      - name: Generate self-signed cert for MSIX
+        shell: pwsh
+        run: |
+          $cert = New-SelfSignedCertificate `
+            -Type CodeSigningCert `
+            -Subject "CN=FC1060C4-5ABD-47BF-A2C3-DBA96C1D853C" `
+            -KeyUsage DigitalSignature `
+            -CertStoreLocation "Cert:\CurrentUser\My" `
+            -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}")
+          $pfxPath = "$env:GITHUB_WORKSPACE\build-cert.pfx"
+          $password = ConvertTo-SecureString -String "buildcert" -Force -AsPlainText
+          Export-PfxCertificate -cert "Cert:\CurrentUser\My\$($cert.Thumbprint)" -FilePath $pfxPath -Password $password
+          "WINDOWS_CERTIFICATE_FILE=$pfxPath" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "WINDOWS_CERTIFICATE_PASSWORD=buildcert" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Make Windows installer + msix + portable zip (Forge)
+        run: npm run dist:win:x64 -w apps/desktop
+        env:
+          DEBUG: electron-windows-msix*
+
+      - name: List Windows make output (debug)
+        if: always()
+        shell: bash
+        run: |
+          echo "=== Windows deliverables under apps/desktop/out ==="
+          find apps/desktop/out -type f \( -name '*.exe' -o -name '*.msix' -o -name '*.zip' -o -name '*.nupkg' -o -name 'RELEASES' \) 2>/dev/null || echo "(no out dir)"
+
+      - name: Upload Windows MSIX (unsigned)
+        id: upload-windows-msix
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-msix
+          path: apps/desktop/out/AlterSend-win32-*/**/*.msix
+
+      - name: Upload Windows Squirrel installer (unsigned)
+        id: upload-windows-squirrel
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-squirrel
+          path: apps/desktop/out/make/squirrel.windows/**/*
+
+      - name: Upload Windows portable zip
+        id: upload-windows-portable
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-portable
+          path: apps/desktop/out/make/zip/win32/**/*.zip
+
+      # SignPath signing — only runs once `SIGNPATH_PROJECT_SLUG` repo variable is set.
+      # Signs the Squirrel installer artifact. Signing the portable .exe / .msix
+      # needs additional SignPath signing requests once those are configured.
+      - name: Sign with SignPath
+        if: vars.SIGNPATH_PROJECT_SLUG != ''
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG || 'release-signing' }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_ARTIFACT_CONFIGURATION_SLUG || 'windows-installer' }}
+          github-artifact-id: ${{ steps.upload-windows-squirrel.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signed-windows
+
+      - name: Upload signed Windows artifacts
+        if: vars.SIGNPATH_PROJECT_SLUG != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: signed-windows/**/*
+
+  build-linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build packages
+        run: npm run build:libs
+
+      - name: Build desktop app
+        run: npm run build -w apps/desktop
+        env:
+          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+          RELAY_CONF_PUBKEY_HEX: ${{ secrets.RELAY_CONF_PUBKEY_HEX }}
+          VITE_SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+          VITE_DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+
+      - name: Make Linux
+        run: npm run dist:linux:x64 -w apps/desktop
+
+      - name: Upload Linux artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: apps/desktop/out/**/*.AppImage
+
+  build-linux-arm64:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build packages
+        run: npm run build:libs
+
+      - name: Build desktop app
+        run: npm run build -w apps/desktop
+        env:
+          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+          RELAY_CONF_PUBKEY_HEX: ${{ secrets.RELAY_CONF_PUBKEY_HEX }}
+          VITE_SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+          VITE_DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+
+      - name: Make Linux (arm64)
+        run: npm run dist:linux:arm64 -w apps/desktop
+
+      - name: Upload Linux arm64 artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-arm64
+          path: apps/desktop/out/**/*.AppImage
+
+  release:
+    needs: [build-macos, build-windows, build-linux, build-linux-arm64]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read version
+        id: version
+        run: echo "value=$(node -p "require('./package.json').version")" >> $GITHUB_OUTPUT
+
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.value }}
+          name: v${{ steps.version.outputs.value }}
+          draft: true
+          files: |
+            artifacts/**/*.dmg
+            artifacts/**/*.exe
+            artifacts/**/*.msix
+            artifacts/**/*.zip
+            artifacts/**/*.AppImage
+            artifacts/**/*.apk
+
+  pear-release:
+    needs: [build-macos, build-windows, build-linux, build-linux-arm64]
+    runs-on: self-hosted
+    environment: release
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read version
+        id: version
+        run: echo "value=$(node -p "require('./package.json').version")" >> $GITHUB_OUTPUT
+
+      - name: Install pear-build
+        run: npm install -g pear-build@1.1.0
+
+      - name: Download macOS artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: macos
+          path: /tmp/pear-installers/macos
+
+      - name: Download Linux x64 artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: linux
+          path: /tmp/pear-installers/linux
+
+      - name: Download Linux arm64 artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-arm64
+          path: /tmp/pear-installers/linux-arm64
+
+      - name: Extract macOS apps from DMGs
+        run: |
+          mkdir -p /tmp/pear-apps
+          ARM64_DMG=$(find /tmp/pear-installers/macos -name "*arm64*.dmg" | head -1)
+          hdiutil attach "$ARM64_DMG" -mountpoint /tmp/dmg-arm64 -nobrowse -quiet
+          ditto "/tmp/dmg-arm64/AlterSend.app" /tmp/pear-apps/AlterSend-arm64.app
+          hdiutil detach /tmp/dmg-arm64 -quiet
+
+          X64_DMG=$(find /tmp/pear-installers/macos -name "*.dmg" | grep -v arm64 | head -1)
+          hdiutil attach "$X64_DMG" -mountpoint /tmp/dmg-x64 -nobrowse -quiet
+          ditto "/tmp/dmg-x64/AlterSend.app" /tmp/pear-apps/AlterSend-x64.app
+          hdiutil detach /tmp/dmg-x64 -quiet
+
+          for APP in /tmp/pear-apps/AlterSend-arm64.app /tmp/pear-apps/AlterSend-x64.app; do
+            echo "Verifying signature: $APP"
+            codesign --verify --strict --verbose=2 "$APP"
+          done
+
+      - name: Build Pear packages
+        run: |
+          VERSION="${{ steps.version.outputs.value }}"
+          TARGET="$HOME/altersend-desktop-$VERSION"
+          PKG="$GITHUB_WORKSPACE/apps/desktop/package.json"
+
+          ditto /tmp/pear-apps/AlterSend-arm64.app /tmp/pear-apps/AlterSend.app
+          pear-build --package "$PKG" --darwin-arm64-app /tmp/pear-apps/AlterSend.app --target "$TARGET"
+          rm -rf /tmp/pear-apps/AlterSend.app
+
+          ditto /tmp/pear-apps/AlterSend-x64.app /tmp/pear-apps/AlterSend.app
+          pear-build --package "$PKG" --darwin-x64-app /tmp/pear-apps/AlterSend.app --target "$TARGET"
+          rm -rf /tmp/pear-apps/AlterSend.app
+
+          APPIMAGE=$(find /tmp/pear-installers/linux -name "*.AppImage" | head -1)
+          cp "$APPIMAGE" /tmp/AlterSend.AppImage
+          pear-build --package "$PKG" --linux-x64-app /tmp/AlterSend.AppImage --target "$TARGET"
+          rm /tmp/AlterSend.AppImage
+          cp "$APPIMAGE" /tmp/AlterSend
+          pear-build --package "$PKG" --linux-x64-app /tmp/AlterSend --target "$TARGET"
+          rm /tmp/AlterSend
+
+          APPIMAGE_ARM=$(find /tmp/pear-installers/linux-arm64 -name "*.AppImage" | head -1)
+          cp "$APPIMAGE_ARM" /tmp/AlterSend.AppImage
+          pear-build --package "$PKG" --linux-arm64-app /tmp/AlterSend.AppImage --target "$TARGET"
+          rm /tmp/AlterSend.AppImage
+          cp "$APPIMAGE_ARM" /tmp/AlterSend
+          pear-build --package "$PKG" --linux-arm64-app /tmp/AlterSend --target "$TARGET"
+          rm /tmp/AlterSend
+
+      - name: Validate Pear packages
+        run: |
+          VERSION="${{ steps.version.outputs.value }}"
+          TARGET="$HOME/altersend-desktop-$VERSION"
+
+          for ARCH in darwin-arm64 darwin-x64; do
+            APP="$TARGET/by-arch/$ARCH/app/AlterSend.app"
+            PKG="$APP/Contents/Resources/app/package.json"
+
+            if [ ! -d "$APP" ]; then
+              echo "Missing macOS OTA app: $APP"
+              exit 1
+            fi
+
+            if [ ! -f "$PKG" ]; then
+              echo "Missing embedded package.json: $PKG"
+              exit 1
+            fi
+
+            ACTUAL_VERSION=$(node -p "require(process.argv[1]).version" "$PKG")
+            if [ "$ACTUAL_VERSION" != "$VERSION" ]; then
+              echo "Version mismatch in $PKG: expected $VERSION, got $ACTUAL_VERSION"
+              exit 1
+            fi
+
+            echo "Verifying OTA signature: $APP"
+            codesign --verify --strict --verbose=2 "$APP"
+
+            if [ -e "$TARGET/by-arch/$ARCH/app/AlterSend" ]; then
+              echo "Unexpected legacy macOS OTA alias found: $TARGET/by-arch/$ARCH/app/AlterSend"
+              exit 1
+            fi
+          done
+
+
+      - name: Snapshot OTA seeder baseline
+        run: |
+          HOSTS="${{ vars.OTA_SEEDER_HOSTS }}"
+          BASE="$RUNNER_TEMP/ota-seed-baseline.txt"
+          : > "$BASE"
+          if [ -z "$HOSTS" ]; then
+            echo "OTA_SEEDER_HOSTS not set — skipping seeder durability gate"
+            exit 0
+          fi
+          for H in $HOSTS; do
+            L=$(ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10 "$H" \
+              'journalctl -u altersend-seed -o cat --no-pager -g "drive length" 2>/dev/null | tail -1 | grep -oE "[0-9]+$"' 2>/dev/null || true)
+            echo "$H ${L:-0}" >> "$BASE"
+            echo "baseline $H drive length=${L:-0}"
+          done
+
+      - name: Stage and release to Pear DHT
+        run: |
+          export PATH="$HOME/Library/Application Support/pear/bin:$PATH"
+          VERSION="${{ steps.version.outputs.value }}"
+          TARGET="$HOME/altersend-desktop-$VERSION"
+          UPGRADE_LINK="${{ vars.PEAR_UPGRADE_LINK }}"
+          BAD_PATHS="$RUNNER_TEMP/pear-bad-framework-paths.txt"
+          CANDIDATE_PATHS="$RUNNER_TEMP/pear-framework-candidate-paths.txt"
+          BATCH_DIR="$RUNNER_TEMP/pear-bad-framework-paths"
+
+          pear stage --no-ask "$UPGRADE_LINK" "$TARGET"
+
+          # pear-runtime-updater mirrors into a Localdrive. If the release contains
+          # real blobs below macOS framework symlink aliases (for example
+          # Electron Framework.framework/Helpers/*), Localdrive can fail before the
+          # app bundle is complete. Keep the symlink entries and real Versions/A
+          # contents, but purge child blobs below the alias paths.
+          find -L \
+            "$TARGET/by-arch/darwin-arm64/app/AlterSend.app" \
+            "$TARGET/by-arch/darwin-x64/app/AlterSend.app" \
+            -type f > "$CANDIDATE_PATHS"
+
+          TARGET="$TARGET" CANDIDATE_PATHS="$CANDIDATE_PATHS" BAD_PATHS="$BAD_PATHS" python3 <<'PY'
+          import os
+          import pathlib
+          import re
+
+          target = pathlib.Path(os.environ["TARGET"]).resolve()
+          candidates = pathlib.Path(os.environ["CANDIDATE_PATHS"])
+          output = pathlib.Path(os.environ["BAD_PATHS"])
+          bad = set()
+
+          for raw_path in candidates.read_text().splitlines():
+              raw_path = raw_path.strip()
+              if not raw_path:
+                  continue
+              rel = pathlib.Path(raw_path).resolve().relative_to(target).as_posix()
+              if (
+                  re.search(r"\.framework/(Helpers|Resources|Libraries)/", rel)
+                  or re.search(r"\.framework/Versions/Current/", rel)
+              ):
+                  bad.add(rel)
+
+          output.write_text("\n".join(sorted(bad)) + ("\n" if bad else ""))
+          print(f"Found {len(bad)} macOS framework alias blob paths to purge")
+          PY
+
+          if [ -s "$BAD_PATHS" ]; then
+            rm -rf "$BATCH_DIR"
+            mkdir -p "$BATCH_DIR"
+            split -l 75 "$BAD_PATHS" "$BATCH_DIR/batch-"
+
+            for BATCH in "$BATCH_DIR"/batch-*; do
+              PATHS=$(paste -sd, "$BATCH")
+              pear stage --no-ask --json --only "$PATHS" --ignore "$PATHS" --purge "$UPGRADE_LINK" "$TARGET"
+            done
+
+            for BATCH in "$BATCH_DIR"/batch-*; do
+              PATHS=$(paste -sd, "$BATCH")
+              VERIFY_LOG="$BATCH.verify.jsonl"
+              pear stage --dry-run --no-ask --json --only "$PATHS" --ignore "$PATHS" --purge "$UPGRADE_LINK" "$TARGET" | tee "$VERIFY_LOG"
+              if grep -q '"tag":"byte-diff"' "$VERIFY_LOG"; then
+                echo "macOS framework alias blobs remain after purge; refusing to release"
+                exit 1
+              fi
+            done
+          fi
+
+          pear release "$UPGRADE_LINK"
+
+      - name: Wait for OTA seeders to replicate release
+        run: |
+          BASE="$RUNNER_TEMP/ota-seed-baseline.txt"
+          if [ ! -s "$BASE" ]; then
+            echo "No seeder baseline recorded — gate skipped"
+            exit 0
+          fi
+          while read -r H L0; do
+            echo "Waiting for $H to replicate (baseline length $L0)..."
+            ok=0
+            settled=0
+            for i in $(seq 1 40); do
+              OUT=$(ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10 "$H" '
+                len=$(journalctl -u altersend-seed -o cat --no-pager -g "drive length" 2>/dev/null | tail -1 | grep -oE "[0-9]+$")
+                rate=$(journalctl -u altersend-seed -o cat --no-pager -n 5 2>/dev/null | grep -oE "download [0-9.]+[kMG]?B - [0-9.]+[kMG]?B/s" | tail -1 | grep -oE "[0-9.]+[kMG]?B/s$")
+                echo "${len:-0}|${rate:-0B/s}"' 2>/dev/null || echo "0|0B/s")
+              LEN="${OUT%%|*}"
+              RATE="${OUT##*|}"
+              echo "  $H len=$LEN rate=$RATE"
+              if [ "${LEN:-0}" -gt "$L0" ]; then
+                case "$RATE" in
+                  *MB/s|*GB/s) settled=0 ;;
+                  *) settled=$((settled+1)) ;;
+                esac
+                if [ "$settled" -ge 3 ]; then
+                  echo "  $H replicated the new release and settled"
+                  ok=1
+                  break
+                fi
+              fi
+              sleep 15
+            done
+            if [ "$ok" != 1 ]; then
+              echo "::warning::$H did not confirm replication within timeout; the release is live but $H may still be catching up"
+            fi
+          done < "$BASE"
+
+      - name: Cleanup
+        if: always()
+        run: |
+          rm -rf "$HOME/altersend-desktop-${{ steps.version.outputs.value }}"
+          rm -rf /tmp/pear-installers /tmp/pear-apps

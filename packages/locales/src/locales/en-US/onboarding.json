@@ -1,0 +1,29 @@
+{
+  "steps": {
+    "welcome": {
+      "title": "Send any file to anyone",
+      "description": "Any size, anywhere. No account, no cloud storage."
+    },
+    "receive": {
+      "title": "They don’t need an account",
+      "description": "Share a code, QR or link. They open it in XenithraSend or right in their browser."
+    },
+    "private": {
+      "title": "Straight from you to them",
+      "description": "Nothing is stored in between, so keep XenithraSend open until it’s done."
+    },
+    "network": {
+      "title": "Works on any network",
+      "description": "If Wi-Fi or a VPN blocks the direct path, our relay carries it, still encrypted."
+    }
+  },
+  "proIntro": {
+    "title": "Free and open source",
+    "openTitle": "Open source",
+    "openBody": "Anyone can read the code on GitHub.",
+    "relayTitle": "Relays cost money",
+    "relayBody": "Direct transfers stay free. We pay for the relay servers.",
+    "supportTitle": "Support the developer",
+    "supportBody": "Pro keeps XenithraSend independent. No ads, no data selling."
+  }
+}
