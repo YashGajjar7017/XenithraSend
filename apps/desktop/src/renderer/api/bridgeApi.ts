@@ -52,6 +52,12 @@ export const bridgeApi = {
   pickDirectory() {
     return requireBridge().pickDirectory()
   },
+  startMediaStream(dirPath: string) {
+    return requireBridge().startMediaStream(dirPath)
+  },
+  stopMediaStream() {
+    return requireBridge().stopMediaStream()
+  },
   pickSaveFile(defaultName: string) {
     return requireBridge().pickSaveFile(defaultName)
   },

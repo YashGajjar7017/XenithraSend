@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import {
   DownloadIcon,
+  PlayIcon,
   SendIcon,
   SlidersHorizontalIcon,
   UploadIcon,
@@ -22,6 +23,7 @@ import {
 } from '../../lifecycle/relayStorage'
 import { openSettingsPanel } from '../Settings'
 import { useToast } from '../Toast'
+import { XenithraLogo } from '../XenithraLogo'
 import type { TransferTab } from '../Sidebar'
 import { zLayer } from '../../zLayer'
 
@@ -35,8 +37,9 @@ interface DockItem {
 }
 
 /**
- * Liquid Glass Prism floating dock supporting Bottom (default), Left, and Right placement.
- * Expands each button smoothly on hover to reveal its function name.
+ * Renders either:
+ * - A permanently open normal Left Sidenav when position === 'left'
+ * - An Apple Liquid Glass Prism floating dock when position === 'bottom' (default) or 'right'
  */
 export function FloatingDock({
   activeTab,
@@ -159,6 +162,13 @@ export function FloatingDock({
       }
     },
     {
+      id: 'media',
+      label: 'Media Stream',
+      icon: <PlayIcon size={18} />,
+      active: activeTab === 'media',
+      onClick: () => onSelect('media')
+    },
+    {
       id: 'bluetooth',
       label: 'Bluetooth',
       icon: <WaypointsIcon size={18} />,
@@ -172,28 +182,69 @@ export function FloatingDock({
     }
   ]
 
-  const isVertical = position === 'left' || position === 'right'
-  const positionClass =
-    position === 'left'
-      ? 'left-4 top-1/2 -translate-y-1/2 flex-col'
-      : position === 'right'
-        ? 'right-4 top-1/2 -translate-y-1/2 flex-col'
-        : 'bottom-4 left-1/2 -translate-x-1/2 flex-row'
+  // When placed on the left, render a normal, permanently open Sidenav
+  if (position === 'left') {
+    return (
+      <aside
+        aria-label='Primary sidenav'
+        className='flex h-screen w-[224px] shrink-0 flex-col border-r border-border-primary bg-background-deep px-3 pb-6 pt-11'
+      >
+        <div className='mb-6 px-2'>
+          <XenithraLogo size={24} showWordmark />
+        </div>
+        <nav className='flex flex-1 flex-col gap-1'>
+          {items.slice(0, -1).map((item) => (
+            <button
+              key={item.id}
+              type='button'
+              onClick={item.onClick}
+              className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[13px] font-medium transition-all ${
+                item.active
+                  ? 'bg-surface-primary text-text-primary'
+                  : 'text-text-secondary hover:bg-surface-primary/60 hover:text-text-primary'
+              }`}
+            >
+              <span className='relative shrink-0'>
+                {item.icon}
+                {item.dot ? (
+                  <span className='absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-emerald-400' />
+                ) : null}
+              </span>
+              <span className='truncate'>{item.label}</span>
+            </button>
+          ))}
+        </nav>
+        <button
+          type='button'
+          onClick={items[items.length - 1].onClick}
+          className='flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[13px] font-medium text-text-secondary transition-all hover:bg-surface-primary/60 hover:text-text-primary'
+        >
+          {items[items.length - 1].icon}
+          <span>{items[items.length - 1].label}</span>
+        </button>
+      </aside>
+    )
+  }
+
+  const isVertical = position === 'right'
+  const positionClass = isVertical
+    ? 'right-4 top-1/2 -translate-y-1/2 flex-col rounded-3xl'
+    : 'bottom-4 left-1/2 -translate-x-1/2 flex-row rounded-full'
 
   return (
     <nav
       aria-label='Primary dock'
       style={{ zIndex: zLayer.modal - 10 }}
-      className={`fixed flex items-center gap-1.5 rounded-2xl border border-white/25 bg-white/[0.08] p-2 shadow-[0_14px_42px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-2xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${positionClass}`}
+      className={`fixed flex items-center gap-1.5 border border-white/30 bg-white/[0.12] p-2 shadow-[0_16px_44px_rgba(0,0,0,0.45),inset_0_1px_1px_rgba(255,255,255,0.4)] backdrop-blur-2xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${positionClass}`}
     >
       {items.map((item) => (
         <button
           key={item.id}
           type='button'
           onClick={item.onClick}
-          className={`group relative flex items-center rounded-xl px-2.5 py-2 text-[12.5px] font-medium transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 hover:bg-white/20 ${
+          className={`group relative flex items-center rounded-full px-3 py-2 text-[12.5px] font-medium transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 hover:bg-white/25 ${
             item.active
-              ? 'bg-white/20 text-text-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]'
+              ? 'bg-white/25 text-text-primary shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)]'
               : 'text-text-secondary hover:text-text-primary'
           } ${isVertical ? 'w-full justify-start' : 'justify-center'}`}
         >
@@ -203,9 +254,7 @@ export function FloatingDock({
               <span className='absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-emerald-400' />
             ) : null}
           </span>
-          <span
-            className='max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:ml-2 group-hover:max-w-[130px] group-hover:opacity-100'
-          >
+          <span className='max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:ml-2 group-hover:max-w-[130px] group-hover:opacity-100'>
             {item.label}
           </span>
         </button>

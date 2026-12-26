@@ -1,16 +1,17 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Button, LinkCard, LinkRow, ToggleSwitch } from '@altersend/components'
 import {
   getAccentTheme,
   getDockPosition,
   isPowAnimationEnabled,
   isSoundEnabled,
+  isTransitionsEnabled,
   resetCountdownTarget,
   setAccentTheme,
   setDockPosition,
   setPowAnimationEnabled,
   setSoundEnabled,
-  subscribeExperience,
+  setTransitionsEnabled,
   triggerReplayIntro,
   type DockPosition,
   type XenithraAccentTheme
@@ -25,12 +26,13 @@ import { useToast } from '../../Toast'
 import { SectionShell } from './SectionShell'
 
 const THEMES: Array<{ id: XenithraAccentTheme; label: string; swatch: string }> = [
-  { id: 'noir', label: 'Monochrome Noir', swatch: '#ffffff' },
   {
     id: 'liquid-glass',
     label: 'Apple Liquid Glass Prism',
     swatch: 'linear-gradient(135deg, #a5f3fc, #c4b5fd, #fbcfe8)'
   },
+  { id: 'minecraft', label: 'Minecraft Cinematic', swatch: '#5d8c3e' },
+  { id: 'noir', label: 'Monochrome Noir', swatch: '#ffffff' },
   { id: 'crimson', label: 'Cyber Crimson', swatch: '#ef4444' },
   { id: 'emerald', label: 'Matrix Emerald', swatch: '#10b981' },
   { id: 'classic', label: 'Classic', swatch: '#3b82f6' }
@@ -38,45 +40,80 @@ const THEMES: Array<{ id: XenithraAccentTheme; label: string; swatch: string }> 
 
 const DOCK_POSITIONS: Array<{ id: DockPosition; label: string }> = [
   { id: 'bottom', label: 'Bottom (Default)' },
-  { id: 'left', label: 'Left' },
-  { id: 'right', label: 'Right' }
+  { id: 'left', label: 'Left Sidenav' },
+  { id: 'right', label: 'Right Dock' }
 ]
 
 export function ExperienceSection() {
   const toast = useToast()
-  const [sound, setSound] = useState(isSoundEnabled)
-  const [pow, setPow] = useState(isPowAnimationEnabled)
-  const [accent, setAccent] = useState<XenithraAccentTheme>(getAccentTheme)
-  const [dockPos, setDockPos] = useState<DockPosition>(getDockPosition)
-  const [autoUpdate, setAutoUpdate] = useState(isThreeDayAutoUpdateEnabled)
+  const [savedAccent, setSavedAccent] = useState<XenithraAccentTheme>(getAccentTheme)
+  const [savedDock, setSavedDock] = useState<DockPosition>(getDockPosition)
+  const [savedSound, setSavedSound] = useState(isSoundEnabled)
+  const [savedPow, setSavedPow] = useState(isPowAnimationEnabled)
+  const [savedTransitions, setSavedTransitions] = useState(isTransitionsEnabled)
+  const [savedAutoUpdate, setSavedAutoUpdate] = useState(isThreeDayAutoUpdateEnabled)
+
+  const [draftAccent, setDraftAccent] = useState<XenithraAccentTheme>(savedAccent)
+  const [draftDock, setDraftDock] = useState<DockPosition>(savedDock)
+  const [draftSound, setDraftSound] = useState(savedSound)
+  const [draftPow, setDraftPow] = useState(savedPow)
+  const [draftTransitions, setDraftTransitions] = useState(savedTransitions)
+  const [draftAutoUpdate, setDraftAutoUpdate] = useState(savedAutoUpdate)
   const [checkingUpdate, setCheckingUpdate] = useState(false)
 
-  useEffect(() => {
-    return subscribeExperience(() => {
-      setSound(isSoundEnabled())
-      setPow(isPowAnimationEnabled())
-      setAccent(getAccentTheme())
-      setDockPos(getDockPosition())
-    })
-  }, [])
+  const hasChanges =
+    draftAccent !== savedAccent ||
+    draftDock !== savedDock ||
+    draftSound !== savedSound ||
+    draftPow !== savedPow ||
+    draftTransitions !== savedTransitions ||
+    draftAutoUpdate !== savedAutoUpdate
+
+  const saveAll = () => {
+    setAccentTheme(draftAccent)
+    setDockPosition(draftDock)
+    setSoundEnabled(draftSound)
+    setPowAnimationEnabled(draftPow)
+    setTransitionsEnabled(draftTransitions)
+    setThreeDayAutoUpdateEnabled(draftAutoUpdate)
+
+    setSavedAccent(draftAccent)
+    setSavedDock(draftDock)
+    setSavedSound(draftSound)
+    setSavedPow(draftPow)
+    setSavedTransitions(draftTransitions)
+    setSavedAutoUpdate(draftAutoUpdate)
+
+    if (draftSound) playTransferComplete()
+    toast.show({ title: 'Settings saved', durationMs: 2200 })
+  }
 
   return (
-    <SectionShell title='Experience & Themes'>
+    <SectionShell
+      title='Experience & Themes'
+      footer={
+        <div className='flex items-center justify-between gap-3'>
+          <span className='text-[12px] text-text-muted'>
+            {hasChanges ? 'You have unsaved changes' : 'All changes saved'}
+          </span>
+          <Button size='sm' variant='primary' disabled={!hasChanges} onClick={saveAll}>
+            Save Settings
+          </Button>
+        </div>
+      }
+    >
       <div className='flex flex-col gap-5'>
         <div>
           <p className='m-0 mb-2 text-[13px] font-semibold text-text-primary'>Visual Theme</p>
           <div className='grid grid-cols-2 gap-2'>
             {THEMES.map((item) => {
-              const selected = accent === item.id
+              const selected = draftAccent === item.id
               return (
                 <button
                   key={item.id}
                   type='button'
-                  onClick={() => {
-                    setAccentTheme(item.id)
-                    playTransferComplete()
-                  }}
-                  className={`flex items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left text-[13px] font-medium transition-colors ${
+                  onClick={() => setDraftAccent(item.id)}
+                  className={`flex items-center gap-2.5 rounded-2xl border px-3 py-2.5 text-left text-[13px] font-medium transition-all ${
                     selected
                       ? 'border-text-primary bg-surface-primary text-text-primary'
                       : 'border-border-primary bg-background-subtle text-text-secondary hover:border-text-muted'
@@ -94,16 +131,16 @@ export function ExperienceSection() {
         </div>
 
         <div>
-          <p className='m-0 mb-2 text-[13px] font-semibold text-text-primary'>Dock Position</p>
+          <p className='m-0 mb-2 text-[13px] font-semibold text-text-primary'>Navigation Placement</p>
           <div className='grid grid-cols-3 gap-2'>
             {DOCK_POSITIONS.map((pos) => {
-              const selected = dockPos === pos.id
+              const selected = draftDock === pos.id
               return (
                 <button
                   key={pos.id}
                   type='button'
-                  onClick={() => setDockPosition(pos.id)}
-                  className={`rounded-xl border px-3 py-2 text-[12.5px] font-medium transition-all duration-200 ${
+                  onClick={() => setDraftDock(pos.id)}
+                  className={`rounded-2xl border px-3 py-2 text-[12.5px] font-medium transition-all ${
                     selected
                       ? 'border-text-primary bg-surface-primary text-text-primary'
                       : 'border-border-primary bg-background-subtle text-text-secondary hover:border-text-muted'
@@ -119,55 +156,30 @@ export function ExperienceSection() {
         <LinkCard>
           <LinkRow
             compact
+            label='UI Transitions & Animations'
+            subtitle='Smooth open/close transitions on buttons, panels, and docks'
+            trailing={<ToggleSwitch checked={draftTransitions} onChange={setDraftTransitions} />}
+          />
+          <LinkRow
+            compact
             label='Sound Effects (Web Audio Synth)'
-            subtitle='Cinematic intro drone, minimize sweep, and Proof-of-Work mining ticks'
-            trailing={
-              <ToggleSwitch
-                checked={sound}
-                onChange={(next) => {
-                  setSoundEnabled(next)
-                  if (next) playTransferComplete()
-                }}
-              />
-            }
+            subtitle='Classic ambient intro chord and Proof-of-Work mining ticks'
+            trailing={<ToggleSwitch checked={draftSound} onChange={setDraftSound} />}
           />
           <LinkRow
             compact
             isLast
             label='Proof-of-Work Mining Visualizer'
             subtitle='Show live cryptographic hash & nonce verification while sending/receiving'
-            trailing={<ToggleSwitch checked={pow} onChange={(next) => setPowAnimationEnabled(next)} />}
+            trailing={<ToggleSwitch checked={draftPow} onChange={setDraftPow} />}
           />
         </LinkCard>
-
-        <div>
-          <p className='m-0 mb-2 text-[13px] font-semibold text-text-primary'>Dock Position</p>
-          <div className='grid grid-cols-3 gap-2'>
-            {DOCK_POSITIONS.map((pos) => {
-              const selected = dockPos === pos.id
-              return (
-                <button
-                  key={pos.id}
-                  type='button'
-                  onClick={() => setDockPosition(pos.id)}
-                  className={`rounded-xl border px-3 py-2 text-[12.5px] font-medium transition-all duration-200 ${
-                    selected
-                      ? 'border-text-primary bg-surface-primary text-text-primary'
-                      : 'border-border-primary bg-background-subtle text-text-secondary hover:border-text-muted'
-                  }`}
-                >
-                  {pos.label}
-                </button>
-              )
-            })}
-          </div>
-        </div>
 
         <LinkCard>
           <LinkRow
             compact
-            label='The Coders Will Return Intro'
-            subtitle='Replay the full-screen Black & White startup animation'
+            label='Cinematic Intro (Humans vs AI)'
+            subtitle='Replay the first-time cinematic sequence & countdown'
             trailing={
               <Button
                 size='sm'
@@ -201,43 +213,12 @@ export function ExperienceSection() {
           />
         </LinkCard>
 
-        <div>
-          <p className='m-0 mb-2 text-[13px] font-semibold text-text-primary'>Dock Position</p>
-          <div className='grid grid-cols-3 gap-2'>
-            {DOCK_POSITIONS.map((pos) => {
-              const selected = dockPos === pos.id
-              return (
-                <button
-                  key={pos.id}
-                  type='button'
-                  onClick={() => setDockPosition(pos.id)}
-                  className={`rounded-xl border px-3 py-2 text-[12.5px] font-medium transition-all duration-200 ${
-                    selected
-                      ? 'border-text-primary bg-surface-primary text-text-primary'
-                      : 'border-border-primary bg-background-subtle text-text-secondary hover:border-text-muted'
-                  }`}
-                >
-                  {pos.label}
-                </button>
-              )
-            })}
-          </div>
-        </div>
-
         <LinkCard>
           <LinkRow
             compact
             label='Auto-Check GitHub Every 3 Days'
             subtitle='Checks upstream commits for incremental code updates'
-            trailing={
-              <ToggleSwitch
-                checked={autoUpdate}
-                onChange={(next) => {
-                  setThreeDayAutoUpdateEnabled(next)
-                  setAutoUpdate(next)
-                }}
-              />
-            }
+            trailing={<ToggleSwitch checked={draftAutoUpdate} onChange={setDraftAutoUpdate} />}
           />
           <LinkRow
             compact

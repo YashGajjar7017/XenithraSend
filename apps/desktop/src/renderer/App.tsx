@@ -26,7 +26,7 @@ import { useUpdateReady } from './lifecycle/useUpdateReady'
 import { whatsNewStorage } from './lifecycle/whatsNewStorage'
 import { BridgeUnavailablePage, LoadingPage, TransferPage } from './pages'
 
-type TransferTab = 'send' | 'receive'
+type TransferTab = 'send' | 'receive' | 'media'
 
 interface PendingTabSwitch {
   tab: TransferTab
@@ -59,7 +59,7 @@ export default function App() {
       onSwitched?.()
       return
     }
-    if (role !== null) {
+    if (role !== null && next !== 'media') {
       setPendingSwitch({ tab: next, message: getLeaveSessionMessage(t, role), onSwitched })
       return
     }

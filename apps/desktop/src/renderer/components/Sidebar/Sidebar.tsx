@@ -23,7 +23,7 @@ import { openSettingsPanel } from '../Settings'
 import { useToast } from '../Toast'
 import { XenithraLogo } from '../XenithraLogo'
 
-export type TransferTab = 'send' | 'receive'
+export type TransferTab = 'send' | 'receive' | 'media'
 
 export function Sidebar({
   collapsed,

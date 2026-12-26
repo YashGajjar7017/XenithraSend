@@ -105,6 +105,13 @@ declare global {
     setThemePreference: (preference: string) => Promise<void>
     requestCameraAccess: () => Promise<boolean>
     clipboardReadText: () => Promise<string>
+    startMediaStream: (dirPath: string) => Promise<{
+      url: string
+      port: number
+      directory: string
+      files: Array<{ index: number; name: string; ext: '.mp3' | '.mp4'; size: number }>
+    }>
+    stopMediaStream: () => Promise<void>
   }
 
   interface Window {

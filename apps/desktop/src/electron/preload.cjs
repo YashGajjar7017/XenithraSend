@@ -71,5 +71,7 @@ contextBridge.exposeInMainWorld('bridge', {
   setSentryEnabled: (enabled) => ipcRenderer.invoke('sentry:setEnabled', enabled),
   setThemePreference: (preference) => ipcRenderer.invoke('theme:setPreference', preference),
   requestCameraAccess: () => ipcRenderer.invoke('app:requestCameraAccess'),
-  clipboardReadText: () => ipcRenderer.invoke('app:clipboardReadText')
+  clipboardReadText: () => ipcRenderer.invoke('app:clipboardReadText'),
+  startMediaStream: (dirPath) => ipcRenderer.invoke('media:startServer', dirPath),
+  stopMediaStream: () => ipcRenderer.invoke('media:stopServer')
 })

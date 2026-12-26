@@ -9,6 +9,7 @@ import {
 } from 'electron'
 import { isMac } from 'which-runtime'
 import path from 'path'
+import { startMediaStreamServer, stopMediaStreamServer } from './mediaServer.js'
 import { isPathSafe, type TransferMethod } from '@altersend/core'
 import { takeQueuedExternalFiles } from './externalFiles.js'
 import { expandPaths } from './fileScan.js'
@@ -234,5 +235,16 @@ export function registerIpcHandlers(runtime: DesktopRuntime, systemTray: SystemT
     if (!isMac) return true
     if (systemPreferences.getMediaAccessStatus('camera') === 'granted') return true
     return systemPreferences.askForMediaAccess('camera')
+  })
+
+  ipcMain.handle('media:startServer', async (_evt, dirPath: string) => {
+    if (typeof dirPath !== 'string' || dirPath.trim().length === 0) {
+      throw new Error('media:startServer requires a valid directory path')
+    }
+    return startMediaStreamServer(dirPath)
+  })
+
+  ipcMain.handle('media:stopServer', async () => {
+    await stopMediaStreamServer()
   })
 }
