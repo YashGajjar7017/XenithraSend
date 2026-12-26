@@ -23,6 +23,11 @@ import { SectionShell } from './SectionShell'
 
 const THEMES: Array<{ id: XenithraAccentTheme; label: string; swatch: string }> = [
   { id: 'noir', label: 'Monochrome Noir', swatch: '#ffffff' },
+  {
+    id: 'liquid-glass',
+    label: 'Apple Liquid Glass Prism',
+    swatch: 'linear-gradient(135deg, #a5f3fc, #c4b5fd, #fbcfe8)'
+  },
   { id: 'crimson', label: 'Cyber Crimson', swatch: '#ef4444' },
   { id: 'emerald', label: 'Matrix Emerald', swatch: '#10b981' },
   { id: 'classic', label: 'Classic', swatch: '#3b82f6' }
@@ -68,7 +73,7 @@ export function ExperienceSection() {
                 >
                   <span
                     className='h-3.5 w-3.5 shrink-0 rounded-full border border-white/25'
-                    style={{ backgroundColor: item.swatch }}
+                    style={{ background: item.swatch }}
                   />
                   <span className='truncate'>{item.label}</span>
                 </button>

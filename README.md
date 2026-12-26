@@ -57,7 +57,8 @@ XenithraSend is a free, open-source app for sending files directly between your 
 5. **XenithraSend Pro UI** — Updated the subscription & onboarding paywall UI for XenithraSend.
 6. **"The Coders Will Return" B&W Intro + Web Audio SFX** — Added a full-screen Black & White startup animation with synthesized Web Audio sound effects and a 1-year countdown that smoothly minimizes into the header.
 7. **Proof-of-Work Transfer Visualizer** — Added a live cryptographic hash & nonce mining visualizer during active file sending and receiving.
-8. **Experience & Themes Settings** — Added **Settings → Experience & Themes** with selectable themes (*Monochrome Noir*, *Cyber Crimson*, *Matrix Emerald*, *Classic*), sound toggle, Proof-of-Work toggle, intro replay, and countdown reset.
+8. **Experience & Themes Settings** — Added **Settings → Experience & Themes** with selectable themes (*Monochrome Noir*, *Apple Liquid Glass Prism*, *Cyber Crimson*, *Matrix Emerald*, *Classic*), sound toggle, Proof-of-Work toggle, intro replay, and countdown reset.
+9. **Local Request/Receive Sidebar, Black Radar & Encrypted Chunk Transfer** — Moved **Local Request** and **Local Receive** into dedicated sidebar buttons with a pure black green-blip LAN Radar, **Bluetooth Quick Share** QR/OTP flow, **Send Chunk Transfer** (4 MB SHA-256 + AES-256-GCM chunk pipeline GUI), 3-day GitHub incremental update checker, and visibility-aware CPU/RAM optimizations.
 
 Why use WeTransfer, Dropbox, or Google Drive when you can send files straight to the recipient, instantly and privately, with no upload step?
 

@@ -8,7 +8,7 @@ import {
   UploadIcon,
   WaypointsIcon
 } from '@altersend/components/icons'
-import { useTransferStore } from '@altersend/domain'
+import { continueShare, useTransferStore } from '@altersend/domain'
 import { useTranslation } from '@altersend/locales'
 import { Button, ListItem } from '@altersend/components'
 import { bridgeApi } from '../../api/bridgeApi'
@@ -62,31 +62,36 @@ export function Sidebar({
   }
 
   const handleBluetoothShare = async () => {
+    setNetworkRelay(false)
     const nav = navigator as Navigator & {
-      bluetooth?: { requestDevice: (opts: { acceptAllDevices: boolean }) => Promise<{ name?: string }> }
+      bluetooth?: {
+        requestDevice: (opts: { acceptAllDevices: boolean }) => Promise<{ name?: string }>
+      }
     }
-    if (!nav.bluetooth) {
-      toast.show({
-        title: 'Bluetooth Hardware Unavailable',
-        hint: 'Use LocalSend Request / Receive over Wi-Fi for 50x faster large file transfers.',
-        durationMs: 3500
-      })
-      return
+    let deviceLabel = 'Nearby Device'
+    if (nav.bluetooth) {
+      try {
+        const device = await nav.bluetooth.requestDevice({ acceptAllDevices: true })
+        if (device.name) deviceLabel = device.name
+      } catch {
+        // Fallback smoothly to QR Code / OTP pairing
+      }
     }
-    try {
-      const device = await nav.bluetooth.requestDevice({ acceptAllDevices: true })
+
+    const files = useTransferStore.getState().selectedFiles
+    onSelect('send')
+    if (files.length > 0) {
       toast.show({
-        title: `Bluetooth paired: ${device.name || 'Nearby Device'}`,
-        hint: 'Switching to LocalSend Wi-Fi for high-speed large file transfer.',
-        durationMs: 3500
+        title: `Bluetooth / Nearby Share (${deviceLabel})`,
+        hint: 'Generating QR Code & OTP join code for transfer…',
+        durationMs: 3200
       })
-      setNetworkRelay(false)
-      onSelect('send')
-    } catch {
+      void continueShare(files)
+    } else {
       toast.show({
-        title: 'Bluetooth scan cancelled',
-        hint: 'Tip: Use LocalSend Request / Receive for fast Wi-Fi large files.',
-        durationMs: 2800
+        title: `Bluetooth / Nearby Share (${deviceLabel})`,
+        hint: 'Select files to immediately generate your QR Code & OTP.',
+        durationMs: 3200
       })
     }
   }
@@ -162,8 +167,8 @@ export function Sidebar({
 
         <ListItem
           icon={<UploadIcon size={18} />}
-          label='LocalSend Request'
-          tooltip='LocalSend Request (Wi-Fi LAN)'
+          label='Local Request'
+          tooltip='Local Request (Wi-Fi LAN)'
           collapsed={collapsed}
           active={activeTab === 'send' && !relayEnabled}
           showDot={role === 'sender' && !relayEnabled}
@@ -174,8 +179,8 @@ export function Sidebar({
         />
         <ListItem
           icon={<WaypointsIcon size={18} />}
-          label='LocalSend Receive'
-          tooltip='LocalSend Receive (Wi-Fi LAN)'
+          label='Local Receive'
+          tooltip='Local Receive (Wi-Fi LAN)'
           collapsed={collapsed}
           active={activeTab === 'receive' && !relayEnabled}
           showDot={role === 'receiver' && !relayEnabled}

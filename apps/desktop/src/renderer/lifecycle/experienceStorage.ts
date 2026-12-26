@@ -1,4 +1,4 @@
-export type XenithraAccentTheme = 'noir' | 'crimson' | 'emerald' | 'classic'
+export type XenithraAccentTheme = 'noir' | 'liquid-glass' | 'crimson' | 'emerald' | 'classic'
 
 const SOUND_KEY = 'xenithrasend.experience.sound'
 const POW_KEY = 'xenithrasend.experience.pow'
@@ -62,7 +62,13 @@ export function setPowAnimationEnabled(enabled: boolean): void {
 export function getAccentTheme(): XenithraAccentTheme {
   try {
     const val = window.localStorage.getItem(THEME_KEY)
-    if (val === 'noir' || val === 'crimson' || val === 'emerald' || val === 'classic') {
+    if (
+      val === 'noir' ||
+      val === 'liquid-glass' ||
+      val === 'crimson' ||
+      val === 'emerald' ||
+      val === 'classic'
+    ) {
       return val
     }
   } catch {}

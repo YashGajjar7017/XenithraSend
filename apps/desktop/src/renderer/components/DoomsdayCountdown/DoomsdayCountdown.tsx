@@ -78,7 +78,7 @@ export function DoomsdayCountdown() {
   useEffect(() => {
     if (phase === 'logo') {
       playHeroicFanfare()
-      const t = window.setTimeout(() => setPhase('countdown'), 1800)
+      const t = window.setTimeout(() => setPhase('countdown'), 2000)
       return () => window.clearTimeout(t)
     }
     if (phase === 'countdown') {
@@ -89,7 +89,7 @@ export function DoomsdayCountdown() {
       return () => window.clearTimeout(t)
     }
     if (phase === 'minimizing') {
-      const t = window.setTimeout(() => setPhase('header'), 750)
+      const t = window.setTimeout(() => setPhase('header'), 850)
       return () => window.clearTimeout(t)
     }
   }, [phase])
@@ -117,7 +117,7 @@ export function DoomsdayCountdown() {
             zIndex: zLayer.interrupt,
             pointerEvents: phase === 'minimizing' ? 'none' : 'auto'
           }}
-          className={`fixed inset-0 flex items-center justify-center overflow-hidden bg-black transition-opacity duration-700 ease-out ${
+          className={`fixed inset-0 flex items-center justify-center overflow-hidden bg-black transition-all duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
             phase === 'minimizing' ? 'opacity-0' : 'opacity-100'
           }`}
         >
@@ -142,10 +142,10 @@ export function DoomsdayCountdown() {
             </div>
           ) : (
             <div
-              className={`relative flex flex-col items-center rounded-2xl border border-white/25 bg-black/95 px-12 py-10 text-center shadow-[0_0_100px_rgba(255,255,255,0.14)] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`relative flex flex-col items-center rounded-2xl border border-white/25 bg-black/95 px-12 py-10 text-center shadow-[0_0_100px_rgba(255,255,255,0.14)] transition-all duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 phase === 'minimizing'
-                  ? 'translate-x-[38vw] -translate-y-[45vh] scale-[0.18] opacity-0'
-                  : 'translate-x-0 translate-y-0 scale-100 opacity-100'
+                  ? 'translate-x-[38vw] -translate-y-[45vh] scale-[0.16] opacity-0'
+                  : 'translate-x-0 translate-y-0 scale-100 opacity-100 animate-[as-scale-in_0.55s_ease-out]'
               }`}
             >
               <div className='mb-4 flex items-center gap-2.5'>
