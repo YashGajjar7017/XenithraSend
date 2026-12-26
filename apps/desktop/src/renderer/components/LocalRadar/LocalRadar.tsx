@@ -10,84 +10,53 @@ interface RadarBlip {
   y: number
 }
 
-function generateLocalBlips(peerKeys: string[]): RadarBlip[] {
-  const basePorts = [49737, 53317, 49738, 51420]
-  const items: RadarBlip[] = peerKeys.map((key, idx) => {
-    const angle = ((idx * 137.5) % 360) * (Math.PI / 180)
-    const radius = 22 + ((idx * 19) % 20)
-    return {
-      id: key,
-      label: `Peer ${key.slice(0, 6)}`,
-      port: basePorts[idx % basePorts.length],
-      x: 50 + Math.cos(angle) * radius,
-      y: 50 + Math.sin(angle) * radius
-    }
-  })
-
-  if (items.length === 0) {
-    // Active LAN scan blips when probing local ports
-    const seeds = [
-      { id: 'lan-1', label: '192.168.1.14', port: 49737, x: 31, y: 34 },
-      { id: 'lan-2', label: '192.168.1.42', port: 53317, x: 68, y: 62 }
-    ]
-    return seeds
+function hashToCoord(key: string): { x: number; y: number } {
+  let h = 2166136261
+  for (let i = 0; i < key.length; i++) {
+    h ^= key.charCodeAt(i)
+    h = Math.imul(h, 16777619)
   }
-  return items
+  const angle = ((h >>> 0) % 360) * (Math.PI / 180)
+  const radius = 18 + ((h >>> 8) % 24)
+  return {
+    x: 50 + Math.cos(angle) * radius,
+    y: 50 + Math.sin(angle) * radius
+  }
 }
 
 /**
- * Pure black radar scanner displayed in Local Request (Wi-Fi LAN) mode
- * showing active peers & local ports as glowing green points.
+ * Pure black radar scanner displayed in Local Request (Wi-Fi LAN) mode.
+ * Plots static green dots ONLY when real peers are active/connected on the local port.
  */
 export function LocalRadar() {
   const [localMode, setLocalMode] = useState(() => !isRelayEnabled())
   const connectedPeers = useTransferStore((s) => s.connectedPeers)
-  const [blips, setBlips] = useState<RadarBlip[]>(() => generateLocalBlips([]))
 
   useEffect(() => {
     return subscribeRelayEnabled(() => setLocalMode(!isRelayEnabled()))
   }, [])
 
-  useEffect(() => {
-    if (!localMode) return
-    const keys = Object.keys(connectedPeers)
-    setBlips(generateLocalBlips(keys))
-
-    const jitter = window.setInterval(() => {
-      if (document.hidden || keys.length > 0) return
-      setBlips([
-        {
-          id: 'lan-1',
-          label: `192.168.1.${Math.floor(10 + Math.random() * 230)}`,
-          port: 49737,
-          x: 24 + Math.random() * 52,
-          y: 22 + Math.random() * 54
-        },
-        {
-          id: 'lan-2',
-          label: `192.168.1.${Math.floor(10 + Math.random() * 230)}`,
-          port: 53317,
-          x: 24 + Math.random() * 52,
-          y: 22 + Math.random() * 54
-        }
-      ])
-    }, 3200)
-
-    return () => window.clearInterval(jitter)
-  }, [localMode, connectedPeers])
-
   if (!localMode) return null
+
+  const blips: RadarBlip[] = Object.keys(connectedPeers).map((key) => {
+    const pos = hashToCoord(key)
+    return {
+      id: key,
+      label: `Peer-${key.slice(0, 8)}`,
+      port: 49737,
+      x: pos.x,
+      y: pos.y
+    }
+  })
 
   return (
     <div className='mb-3 flex items-center gap-4 rounded-xl border border-emerald-500/30 bg-black p-3 text-white shadow-[0_0_24px_rgba(34,197,94,0.12)]'>
       <div className='relative h-24 w-24 shrink-0 overflow-hidden rounded-full border border-emerald-500/45 bg-black'>
-        {/* Concentric radar rings */}
         <div className='absolute inset-3 rounded-full border border-emerald-500/25' />
         <div className='absolute inset-7 rounded-full border border-emerald-500/20' />
         <div className='absolute inset-x-0 top-1/2 h-px bg-emerald-500/20' />
         <div className='absolute inset-y-0 left-1/2 w-px bg-emerald-500/20' />
 
-        {/* Rotating green sweep */}
         <div
           className='absolute inset-0 rounded-full animate-[spin_3.2s_linear_infinite]'
           style={{
@@ -96,7 +65,6 @@ export function LocalRadar() {
           }}
         />
 
-        {/* Active green port blips */}
         {blips.map((blip) => (
           <span
             key={blip.id}
@@ -113,23 +81,27 @@ export function LocalRadar() {
         <div className='flex items-center gap-2'>
           <span className='h-2 w-2 animate-pulse rounded-full bg-emerald-400' />
           <p className='m-0 font-mono text-[12px] font-semibold uppercase tracking-wider text-emerald-300'>
-            Local Radar Active • Wi-Fi LAN
+            Local Radar Active • Static Port 49737
           </p>
         </div>
         <p className='m-0 mt-1 text-[11.5px] text-white/65'>
-          Scanning active nodes &amp; ports on local subnet:
+          {blips.length > 0
+            ? `${blips.length} connected peer(s) locked on static LAN endpoint:`
+            : 'Listening on LAN port 49737 • Waiting for active device on same IP/port…'}
         </p>
-        <div className='mt-2 flex flex-wrap gap-1.5'>
-          {blips.map((blip) => (
-            <span
-              key={blip.id}
-              className='inline-flex items-center gap-1.5 rounded-md border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10.5px] text-emerald-300'
-            >
-              <span className='h-1.5 w-1.5 rounded-full bg-emerald-400' />
-              {blip.label}:{blip.port}
-            </span>
-          ))}
-        </div>
+        {blips.length > 0 ? (
+          <div className='mt-2 flex flex-wrap gap-1.5'>
+            {blips.map((blip) => (
+              <span
+                key={blip.id}
+                className='inline-flex items-center gap-1.5 rounded-md border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10.5px] text-emerald-300'
+              >
+                <span className='h-1.5 w-1.5 rounded-full bg-emerald-400' />
+                {blip.label}:{blip.port}
+              </span>
+            ))}
+          </div>
+        ) : null}
       </div>
     </div>
   )

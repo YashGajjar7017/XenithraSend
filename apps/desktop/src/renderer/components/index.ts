@@ -1,6 +1,7 @@
 export * from './AddFilesModal'
 export * from './ConfirmDialog'
 export * from './DoomsdayCountdown'
+export * from './FloatingDock'
 export * from './InviteBanner'
 export * from './LocalRadar'
 export * from './NetworkModeBar'

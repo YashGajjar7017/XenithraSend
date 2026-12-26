@@ -1,6 +1,12 @@
-import { useState } from 'react'
-import { DoomsdayCountdown, Settings, Sidebar, type TransferTab } from '../../components'
-import { isSidebarCollapsed, setSidebarCollapsed } from '../../lifecycle/sidebarStorage'
+import { useEffect, useState } from 'react'
+import {
+  DoomsdayCountdown,
+  FloatingDock,
+  Settings,
+  XenithraLogo,
+  type TransferTab
+} from '../../components'
+import { getDockPosition, subscribeExperience, type DockPosition } from '../../lifecycle/experienceStorage'
 import { ReceivePage, SendPage } from '..'
 
 export default function TransferPage({
@@ -12,34 +18,33 @@ export default function TransferPage({
   activeTab: TransferTab
   onTabChange: (tab: TransferTab) => void
 }) {
-  const [collapsed, setCollapsed] = useState(() => isSidebarCollapsed())
+  const [dockPos, setDockPos] = useState<DockPosition>(getDockPosition)
 
-  const toggleCollapsed = () => {
-    setCollapsed((prev) => {
-      const next = !prev
-      setSidebarCollapsed(next)
-      return next
-    })
-  }
+  useEffect(() => {
+    return subscribeExperience(() => setDockPosition(getDockPosition()))
+  }, [])
+
+  const sectionPadding =
+    dockPos === 'left'
+      ? 'pl-24 pr-10 pb-[30px] pt-2 max-[820px]:pr-6'
+      : dockPos === 'right'
+        ? 'pl-10 pr-24 pb-[30px] pt-2 max-[820px]:pl-6'
+        : 'px-10 pb-24 pt-2 max-[820px]:px-6'
 
   return (
     <div className='flex h-screen w-full bg-background text-text-primary'>
-      <Sidebar
-        collapsed={collapsed}
-        activeTab={activeTab}
-        onSelect={onTabChange}
-        onToggleCollapsed={toggleCollapsed}
-      />
-
       <main className='flex min-h-0 min-w-0 flex-1 flex-col'>
         <div
-          className='flex h-11 w-full shrink-0 items-center justify-end'
+          className='flex h-11 w-full shrink-0 items-center justify-between px-5'
           style={{ WebkitAppRegion: 'drag' }}
         >
+          <div style={{ WebkitAppRegion: 'no-drag' } as React.CSSProperties}>
+            <XenithraLogo size={22} showWordmark />
+          </div>
           <DoomsdayCountdown />
         </div>
 
-        <section className='flex min-h-0 flex-1 flex-col px-10 pb-[30px] pt-2 max-[820px]:px-6'>
+        <section className={`flex min-h-0 flex-1 flex-col ${sectionPadding}`}>
           <div
             key={activeTab}
             className='mx-auto flex min-h-0 w-full max-w-[920px] flex-1 flex-col animate-[as-tab-enter_0.28s_cubic-bezier(0.22,1,0.36,1)]'
@@ -49,6 +54,7 @@ export default function TransferPage({
         </section>
       </main>
 
+      <FloatingDock activeTab={activeTab} onSelect={onTabChange} />
       <Settings version={version} />
     </div>
   )

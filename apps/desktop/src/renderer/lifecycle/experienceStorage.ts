@@ -1,8 +1,10 @@
 export type XenithraAccentTheme = 'noir' | 'liquid-glass' | 'crimson' | 'emerald' | 'classic'
+export type DockPosition = 'bottom' | 'left' | 'right'
 
 const SOUND_KEY = 'xenithrasend.experience.sound'
 const POW_KEY = 'xenithrasend.experience.pow'
 const THEME_KEY = 'xenithrasend.experience.theme'
+const DOCK_POS_KEY = 'xenithrasend.experience.dockPosition'
 const COUNTDOWN_KEY = 'xenithrasend.doomsday.target'
 const ONE_YEAR_MS = 365 * 24 * 60 * 60 * 1000
 
@@ -86,6 +88,21 @@ export function setAccentTheme(theme: XenithraAccentTheme): void {
     window.localStorage.setItem(THEME_KEY, theme)
   } catch {}
   applyAccentThemeToDom(theme)
+  emitChange()
+}
+
+export function getDockPosition(): DockPosition {
+  try {
+    const val = window.localStorage.getItem(DOCK_POS_KEY)
+    if (val === 'bottom' || val === 'left' || val === 'right') return val
+  } catch {}
+  return 'bottom'
+}
+
+export function setDockPosition(pos: DockPosition): void {
+  try {
+    window.localStorage.setItem(DOCK_POS_KEY, pos)
+  } catch {}
   emitChange()
 }
 
