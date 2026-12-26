@@ -1,0 +1,17 @@
+{
+  "name": "xenithrasend-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "XenithraSend Vercel API & Self-Hosted Hyperswarm Relay Server",
+  "scripts": {
+    "start:relay": "node src/relay-node.mjs",
+    "dev:vercel": "vercel dev"
+  },
+  "dependencies": {
+    "@hyperswarm/dht-relay": "^1.8.0",
+    "b4a": "^1.8.0",
+    "hyperdht": "^6.18.0",
+    "ws": "^8.18.0"
+  }
+}
