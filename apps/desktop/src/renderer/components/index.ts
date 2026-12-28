@@ -1,4 +1,5 @@
 export * from './AddFilesModal'
+export * from './AuthModal'
 export * from './ConfirmDialog'
 export * from './DoomsdayCountdown'
 export * from './FloatingDock'

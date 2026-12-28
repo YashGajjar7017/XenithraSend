@@ -182,6 +182,38 @@ export function FloatingDock({
     }
   ]
 
+  // When placed on the top, navigation is rendered inside the Header bar
+  if (position === 'top') {
+    return (
+      <nav
+        aria-label='Header navigation'
+        className='flex items-center gap-1 rounded-full border border-white/25 bg-white/[0.08] px-1.5 py-1 shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)] backdrop-blur-2xl'
+      >
+        {items.map((item) => (
+          <button
+            key={item.id}
+            type='button'
+            onClick={item.onClick}
+            title={item.label}
+            className={`group relative flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[12px] font-medium transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03] hover:bg-white/20 ${
+              item.active
+                ? 'bg-white/25 text-text-primary shadow-[inset_0_1px_1px_rgba(255,255,255,0.35)]'
+                : 'text-text-secondary hover:text-text-primary'
+            }`}
+          >
+            <span className='relative shrink-0'>
+              {item.icon}
+              {item.dot ? (
+                <span className='absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-emerald-400' />
+              ) : null}
+            </span>
+            <span className='hidden lg:inline whitespace-nowrap'>{item.label}</span>
+          </button>
+        ))}
+      </nav>
+    )
+  }
+
   // When placed on the left, render a normal, permanently open Sidenav
   if (position === 'left') {
     return (

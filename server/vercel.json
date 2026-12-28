@@ -3,7 +3,8 @@
   "version": 2,
   "rewrites": [
     { "source": "/health", "destination": "/api/health" },
-    { "source": "/relay-config", "destination": "/api/relay-config" }
+    { "source": "/relay-config", "destination": "/api/relay-config" },
+    { "source": "/verify", "destination": "/api/verify" }
   ],
   "headers": [
     {

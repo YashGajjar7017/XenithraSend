@@ -5,7 +5,7 @@ export type XenithraAccentTheme =
   | 'crimson'
   | 'emerald'
   | 'classic'
-export type DockPosition = 'bottom' | 'left' | 'right'
+export type DockPosition = 'top' | 'bottom' | 'left' | 'right'
 
 const SOUND_KEY = 'xenithrasend.experience.sound'
 const POW_KEY = 'xenithrasend.experience.pow'
@@ -204,9 +204,9 @@ export function setAccentTheme(theme: XenithraAccentTheme): void {
 export function getDockPosition(): DockPosition {
   try {
     const val = window.localStorage.getItem(DOCK_POS_KEY)
-    if (val === 'bottom' || val === 'left' || val === 'right') return val
+    if (val === 'top' || val === 'bottom' || val === 'left' || val === 'right') return val
   } catch {}
-  return 'bottom'
+  return 'top'
 }
 
 export function setDockPosition(pos: DockPosition): void {

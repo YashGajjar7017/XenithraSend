@@ -39,7 +39,8 @@ const THEMES: Array<{ id: XenithraAccentTheme; label: string; swatch: string }> 
 ]
 
 const DOCK_POSITIONS: Array<{ id: DockPosition; label: string }> = [
-  { id: 'bottom', label: 'Bottom (Default)' },
+  { id: 'top', label: 'Header (Default)' },
+  { id: 'bottom', label: 'Bottom Dock' },
   { id: 'left', label: 'Left Sidenav' },
   { id: 'right', label: 'Right Dock' }
 ]
@@ -132,7 +133,7 @@ export function ExperienceSection() {
 
         <div>
           <p className='m-0 mb-2 text-[13px] font-semibold text-text-primary'>Navigation Placement</p>
-          <div className='grid grid-cols-3 gap-2'>
+          <div className='grid grid-cols-2 gap-2 sm:grid-cols-4'>
             {DOCK_POSITIONS.map((pos) => {
               const selected = draftDock === pos.id
               return (

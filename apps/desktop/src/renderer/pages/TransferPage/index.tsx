@@ -1,16 +1,26 @@
 import { useEffect, useState } from 'react'
+import { UserIcon } from '@altersend/components/icons'
 import {
+  AuthModal,
   DoomsdayCountdown,
   FloatingDock,
   Settings,
   XenithraLogo,
+  getStoredAuthUser,
+  type AuthUser,
   type TransferTab
 } from '../../components'
+import { openSettingsPanel } from '../../components/Settings'
 import {
   getDockPosition,
   subscribeExperience,
   type DockPosition
 } from '../../lifecycle/experienceStorage'
+import {
+  getCustomRelay,
+  isRelayEnabled,
+  subscribeRelayEnabled
+} from '../../lifecycle/relayStorage'
 import { MediaStreamPage, ReceivePage, SendPage } from '..'
 
 export default function TransferPage({
@@ -23,14 +33,31 @@ export default function TransferPage({
   onTabChange: (tab: TransferTab) => void
 }) {
   const [dockPos, setDockPos] = useState<DockPosition>(getDockPosition)
+  const [authOpen, setAuthOpen] = useState(false)
+  const [authUser, setAuthUser] = useState<AuthUser | null>(getStoredAuthUser)
+  const [relayOn, setRelayOn] = useState(isRelayEnabled)
 
   useEffect(() => {
-    return subscribeExperience(() => setDockPos(getDockPosition()))
+    const unsubExp = subscribeExperience(() => setDockPos(getDockPosition()))
+    const unsubRelay = subscribeRelayEnabled(() => setRelayOn(isRelayEnabled()))
+    return () => {
+      unsubExp()
+      unsubRelay()
+    }
   }, [])
 
+  const customRelay = getCustomRelay()
+  const activeRelayLabel = !relayOn
+    ? 'Relay: Direct LAN'
+    : customRelay
+      ? customRelay.kind === 'relay'
+        ? `Relay: ${customRelay.host}`
+        : `Relay: ${customRelay.keyHex.slice(0, 8)}…`
+      : 'Relay: Public Cloud'
+
   const sectionPadding =
-    dockPos === 'left'
-      ? 'px-10 pb-[30px] pt-2 max-[820px]:px-6'
+    dockPos === 'left' || dockPos === 'top'
+      ? 'px-10 pb-[30px] pt-3 max-[820px]:px-6'
       : dockPos === 'right'
         ? 'pl-10 pr-24 pb-[30px] pt-2 max-[820px]:pl-6'
         : 'px-10 pb-24 pt-2 max-[820px]:px-6'
@@ -46,15 +73,51 @@ export default function TransferPage({
       {dockPos === 'left' ? <FloatingDock activeTab={activeTab} onSelect={onTabChange} /> : null}
 
       <main className='flex min-h-0 min-w-0 flex-1 flex-col'>
-        <div
-          className='flex h-11 w-full shrink-0 items-center justify-between px-5'
+        <header
+          className='flex min-h-14 w-full shrink-0 flex-wrap items-center justify-between gap-2 border-b border-border-primary/60 bg-background-deep/70 px-5 py-2 backdrop-blur-2xl'
           style={{ WebkitAppRegion: 'drag' }}
         >
-          <div style={{ WebkitAppRegion: 'no-drag' } as React.CSSProperties}>
+          <div
+            className='flex items-center gap-3'
+            style={{ WebkitAppRegion: 'no-drag' } as React.CSSProperties}
+          >
             {dockPos !== 'left' ? <XenithraLogo size={22} showWordmark /> : null}
           </div>
-          <DoomsdayCountdown />
-        </div>
+
+          {dockPos === 'top' ? (
+            <div style={{ WebkitAppRegion: 'no-drag' } as React.CSSProperties}>
+              <FloatingDock activeTab={activeTab} onSelect={onTabChange} />
+            </div>
+          ) : null}
+
+          <div
+            className='flex items-center gap-2'
+            style={{ WebkitAppRegion: 'no-drag' } as React.CSSProperties}
+          >
+            <button
+              type='button'
+              onClick={() => openSettingsPanel('connection')}
+              title='Click to change subscribed/active relay server'
+              className='hidden md:inline-flex items-center gap-1.5 rounded-full border border-border-primary bg-background-subtle px-2.5 py-1 text-[11px] font-medium text-text-secondary transition-all hover:border-text-primary hover:text-text-primary'
+            >
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${relayOn ? 'bg-sky-400' : 'bg-emerald-400'}`}
+              />
+              <span className='max-w-[140px] truncate'>{activeRelayLabel}</span>
+            </button>
+
+            <DoomsdayCountdown />
+
+            <button
+              type='button'
+              onClick={() => setAuthOpen(true)}
+              className='inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[12px] font-semibold text-text-primary transition-all hover:scale-[1.03] hover:bg-white/20'
+            >
+              <UserIcon size={14} />
+              <span>{authUser ? authUser.name : 'Sign In'}</span>
+            </button>
+          </div>
+        </header>
 
         <section className={`flex min-h-0 flex-1 flex-col ${sectionPadding}`}>
           <div
@@ -66,7 +129,16 @@ export default function TransferPage({
         </section>
       </main>
 
-      {dockPos !== 'left' ? <FloatingDock activeTab={activeTab} onSelect={onTabChange} /> : null}
+      {dockPos === 'bottom' || dockPos === 'right' ? (
+        <FloatingDock activeTab={activeTab} onSelect={onTabChange} />
+      ) : null}
+
+      <AuthModal
+        open={authOpen}
+        user={authUser}
+        onClose={() => setAuthOpen(false)}
+        onAuthChange={setAuthUser}
+      />
       <Settings version={version} />
     </div>
   )
