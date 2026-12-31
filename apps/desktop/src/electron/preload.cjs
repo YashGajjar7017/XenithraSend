@@ -73,5 +73,7 @@ contextBridge.exposeInMainWorld('bridge', {
   requestCameraAccess: () => ipcRenderer.invoke('app:requestCameraAccess'),
   clipboardReadText: () => ipcRenderer.invoke('app:clipboardReadText'),
   startMediaStream: (dirPath) => ipcRenderer.invoke('media:startServer', dirPath),
-  stopMediaStream: () => ipcRenderer.invoke('media:stopServer')
+  stopMediaStream: () => ipcRenderer.invoke('media:stopServer'),
+  startOutboundTunnel: (opts) => ipcRenderer.invoke('tunnel:start', opts),
+  stopOutboundTunnel: () => ipcRenderer.invoke('tunnel:stop')
 })

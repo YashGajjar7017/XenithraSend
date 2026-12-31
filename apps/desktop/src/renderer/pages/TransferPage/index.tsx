@@ -11,6 +11,8 @@ import {
   type AuthUser,
   type TransferTab
 } from '../../components'
+import { bridgeApi } from '../../api/bridgeApi'
+import { useToast } from '../../components/Toast'
 import { openSettingsPanel } from '../../components/Settings'
 import {
   getDockPosition,
@@ -33,10 +35,48 @@ export default function TransferPage({
   activeTab: TransferTab
   onTabChange: (tab: TransferTab) => void
 }) {
+  const toast = useToast()
   const [dockPos, setDockPos] = useState<DockPosition>(getDockPosition)
   const [authOpen, setAuthOpen] = useState(false)
   const [authUser, setAuthUser] = useState<AuthUser | null>(getStoredAuthUser)
   const [relayOn, setRelayOn] = useState(isRelayEnabled)
+  const [tunnelUrl, setTunnelUrl] = useState<string | null>(null)
+  const [tunnelBusy, setTunnelBusy] = useState(false)
+
+  const toggleOutboundTunnel = async () => {
+    if (tunnelBusy) return
+    if (tunnelUrl) {
+      await bridgeApi.stopOutboundTunnel()
+      setTunnelUrl(null)
+      toast.show({ title: 'Outbound tunnel stopped', durationMs: 2200 })
+      return
+    }
+    if (!authUser || authUser.provider !== 'github') {
+      toast.show({
+        title: 'GitHub Authorization Required',
+        hint: 'Sign in with GitHub first to launch your outbound file/media tunnel.',
+        durationMs: 3200
+      })
+      setAuthOpen(true)
+      return
+    }
+    setTunnelBusy(true)
+    try {
+      const info = await bridgeApi.startOutboundTunnel({ githubUser: authUser.name })
+      setTunnelUrl(info.publicUrl)
+      void navigator.clipboard.writeText(info.publicUrl)
+      toast.show({
+        title: `Outbound Tunnel Live (${info.mode})`,
+        hint: `${info.publicUrl} (copied)`,
+        durationMs: 4000
+      })
+    } catch (error) {
+      console.error('TransferPage: outbound tunnel failed', error)
+      toast.show({ title: 'Could not start outbound tunnel', variant: 'error' })
+    } finally {
+      setTunnelBusy(false)
+    }
+  }
 
   useEffect(() => {
     const unsubExp = subscribeExperience(() => setDockPos(getDockPosition()))
@@ -95,6 +135,29 @@ export default function TransferPage({
             className='flex items-center gap-2'
             style={{ WebkitAppRegion: 'no-drag' } as React.CSSProperties}
           >
+            <button
+              type='button'
+              disabled={tunnelBusy}
+              onClick={() => void toggleOutboundTunnel()}
+              title={
+                tunnelUrl
+                  ? `Tunnel active: ${tunnelUrl} (click to stop)`
+                  : 'Start ngrok-style outbound server (requires GitHub auth)'
+              }
+              className={`hidden sm:inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-all ${
+                tunnelUrl
+                  ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-300'
+                  : 'border-border-primary bg-background-subtle text-text-secondary hover:border-text-primary hover:text-text-primary'
+              }`}
+            >
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${
+                  tunnelUrl ? 'animate-pulse bg-emerald-400' : 'bg-white/40'
+                }`}
+              />
+              <span>{tunnelUrl ? 'Tunnel Live' : 'Outbound Tunnel'}</span>
+            </button>
+
             <button
               type='button'
               onClick={() => openSettingsPanel('connection')}

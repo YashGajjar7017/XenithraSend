@@ -112,6 +112,15 @@ declare global {
       files: Array<{ index: number; name: string; ext: '.mp3' | '.mp4'; size: number }>
     }>
     stopMediaStream: () => Promise<void>
+    startOutboundTunnel: (opts: { githubUser: string; vercelUrl?: string }) => Promise<{
+      active: boolean
+      localUrl: string
+      publicUrl: string
+      githubUser: string
+      vercelRegistered: boolean
+      mode: 'cloudflared' | 'vercel-bridge' | 'lan-outbound'
+    }>
+    stopOutboundTunnel: () => Promise<void>
   }
 
   interface Window {

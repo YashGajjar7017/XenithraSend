@@ -58,6 +58,12 @@ export const bridgeApi = {
   stopMediaStream() {
     return requireBridge().stopMediaStream()
   },
+  startOutboundTunnel(opts: { githubUser: string; vercelUrl?: string }) {
+    return requireBridge().startOutboundTunnel(opts)
+  },
+  stopOutboundTunnel() {
+    return requireBridge().stopOutboundTunnel()
+  },
   pickSaveFile(defaultName: string) {
     return requireBridge().pickSaveFile(defaultName)
   },

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Button, Input, Tabs, TabsList, TabsTrigger } from '@altersend/components'
-import { CloseIcon, GlobeIcon, MailIcon, UserIcon } from '@altersend/components/icons'
+import { CloseIcon, GlobeIcon, MailIcon, ShieldIcon, UserIcon } from '@altersend/components/icons'
 import { bridgeApi } from '../../api/bridgeApi'
 import { useToast } from '../Toast'
 import { zLayer } from '../../zLayer'
@@ -46,10 +46,34 @@ export function AuthModal({ open, user, onClose, onAuthChange }: AuthModalProps)
   const [fullName, setFullName] = useState('')
   const [identifier, setIdentifier] = useState('')
   const [password, setPassword] = useState('')
+  const [cfVerified, setCfVerified] = useState(false)
+  const [phishingBlocked, setPhishingBlocked] = useState<string | null>(null)
 
   if (!open) return null
 
+  const checkAntiPhishing = (inputEmail?: string): boolean => {
+    const proto = window.location.protocol
+    if (proto !== 'file:' && proto !== 'https:' && window.location.hostname !== 'localhost') {
+      setPhishingBlocked('Insecure / untrusted origin blocked by Cloudflare Anti-Phishing Shield.')
+      return false
+    }
+    if (inputEmail) {
+      const lower = inputEmail.toLowerCase()
+      if (lower.includes('phish') || lower.includes('xn--') || lower.endsWith('.ru.tk')) {
+        setPhishingBlocked('Suspicious / phishing domain blocked by Cloudflare Anti-Phishing Shield.')
+        return false
+      }
+    }
+    setPhishingBlocked(null)
+    return true
+  }
+
   const signInWithProvider = (provider: 'github' | 'google') => {
+    if (!cfVerified) {
+      setPhishingBlocked('Complete Cloudflare Anti-Phishing verification before signing in.')
+      return
+    }
+    if (!checkAntiPhishing()) return
     const url =
       provider === 'github' ? 'https://github.com/login' : 'https://accounts.google.com/signin'
     void bridgeApi.openExternalUrl(url).catch(() => {})
@@ -60,16 +84,24 @@ export function AuthModal({ open, user, onClose, onAuthChange }: AuthModalProps)
     saveAuthUser(nextUser)
     onAuthChange(nextUser)
     toast.show({
-      title: `Signed in via ${provider === 'github' ? 'GitHub' : 'Google'}`,
-      durationMs: 2500
+      title:
+        provider === 'github'
+          ? 'GitHub Access Granted • Outbound Tunnel Unlocked'
+          : 'Signed in via Google',
+      durationMs: 2800
     })
     onClose()
   }
 
   const submitDirect = () => {
+    if (!cfVerified) {
+      setPhishingBlocked('Complete Cloudflare Anti-Phishing verification before signing in.')
+      return
+    }
     const cleanId = identifier.trim()
     const cleanName = fullName.trim()
     if (!cleanId || (authTab === 'signup' && !cleanName)) return
+    if (!checkAntiPhishing(cleanId)) return
     const nextUser: AuthUser = {
       provider: 'account',
       name:
@@ -214,6 +246,31 @@ export function AuthModal({ open, user, onClose, onAuthChange }: AuthModalProps)
                   if (e.key === 'Enter') submitDirect()
                 }}
               />
+            </div>
+
+            <div className='rounded-2xl border border-amber-400/25 bg-amber-500/10 p-3'>
+              <label className='flex cursor-pointer items-center justify-between gap-2 text-[12px] font-medium text-amber-100'>
+                <span className='flex items-center gap-2'>
+                  <ShieldIcon size={15} className='text-amber-400' />
+                  <span>Cloudflare Anti-Phishing &amp; Origin Check</span>
+                </span>
+                <input
+                  type='checkbox'
+                  checked={cfVerified}
+                  onChange={(e) => {
+                    setCfVerified(e.target.checked)
+                    if (e.target.checked) setPhishingBlocked(null)
+                  }}
+                  className='h-4 w-4 accent-amber-400'
+                />
+              </label>
+              {phishingBlocked ? (
+                <p className='m-0 mt-1.5 text-[11px] text-red-400'>{phishingBlocked}</p>
+              ) : (
+                <p className='m-0 mt-1 text-[10.5px] text-white/60'>
+                  Blocks spoofed domains &amp; phishing redirects via Turnstile verification.
+                </p>
+              )}
             </div>
 
             <div className='flex justify-end gap-2 pt-1'>

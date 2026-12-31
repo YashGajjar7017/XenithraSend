@@ -85,8 +85,12 @@
   }
 
   body {
-    background: var(--as-color-background);
-    color: var(--as-color-text-primary);
+    background-color: #050816;
+    background-image:
+      radial-gradient(ellipse 65% 48% at 18% 22%, rgba(56, 189, 248, 0.35), transparent 58%),
+      radial-gradient(ellipse 58% 48% at 84% 18%, rgba(168, 85, 247, 0.35), transparent 56%),
+      radial-gradient(ellipse 62% 48% at 52% 86%, rgba(236, 72, 153, 0.28), transparent 60%);
+    color: #f4f4f5;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;

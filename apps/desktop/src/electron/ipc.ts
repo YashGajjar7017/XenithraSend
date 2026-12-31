@@ -10,6 +10,7 @@ import {
 import { isMac } from 'which-runtime'
 import path from 'path'
 import { startMediaStreamServer, stopMediaStreamServer } from './mediaServer.js'
+import { startOutboundTunnel, stopOutboundTunnel } from './tunnelServer.js'
 import { isPathSafe, type TransferMethod } from '@altersend/core'
 import { takeQueuedExternalFiles } from './externalFiles.js'
 import { expandPaths } from './fileScan.js'
@@ -246,5 +247,16 @@ export function registerIpcHandlers(runtime: DesktopRuntime, systemTray: SystemT
 
   ipcMain.handle('media:stopServer', async () => {
     await stopMediaStreamServer()
+  })
+
+  ipcMain.handle(
+    'tunnel:start',
+    async (_evt, opts: { githubUser: string; vercelUrl?: string }) => {
+      return startOutboundTunnel(opts)
+    }
+  )
+
+  ipcMain.handle('tunnel:stop', async () => {
+    await stopOutboundTunnel()
   })
 }
