@@ -29,7 +29,17 @@ const THEMES: Array<{ id: XenithraAccentTheme; label: string; swatch: string }> 
   {
     id: 'liquid-glass',
     label: 'Apple Liquid Glass Prism',
-    swatch: 'linear-gradient(135deg, #a5f3fc, #c4b5fd, #fbcfe8)'
+    swatch: 'linear-gradient(135deg, #38bdf8, #a855f7, #ec4899)'
+  },
+  {
+    id: 'botanical',
+    label: 'Botanical Glass',
+    swatch: 'linear-gradient(135deg, #059669, #fb923c)'
+  },
+  {
+    id: 'aurora',
+    label: 'Aurora Prism',
+    swatch: 'linear-gradient(135deg, #34d399, #38bdf8, #a855f7)'
   },
   { id: 'minecraft', label: 'Minecraft Cinematic', swatch: '#5d8c3e' },
   { id: 'noir', label: 'Monochrome Noir', swatch: '#ffffff' },

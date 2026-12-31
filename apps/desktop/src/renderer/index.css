@@ -249,15 +249,12 @@ button,
 
 :root[data-xenithra-theme='liquid-glass'] section,
 :root[data-xenithra-theme='liquid-glass'] header,
-:root[data-xenithra-theme='liquid-glass'] nav,
 :root[data-xenithra-theme='liquid-glass'] [role='dialog'],
 :root[data-xenithra-theme='botanical'] section,
 :root[data-xenithra-theme='botanical'] header,
-:root[data-xenithra-theme='botanical'] nav,
 :root[data-xenithra-theme='botanical'] [role='dialog'],
 :root[data-xenithra-theme='aurora'] section,
 :root[data-xenithra-theme='aurora'] header,
-:root[data-xenithra-theme='aurora'] nav,
 :root[data-xenithra-theme='aurora'] [role='dialog'] {
   backdrop-filter: blur(28px) saturate(190%) !important;
   -webkit-backdrop-filter: blur(28px) saturate(190%) !important;

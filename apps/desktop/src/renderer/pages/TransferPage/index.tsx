@@ -4,6 +4,7 @@ import {
   AuthModal,
   DoomsdayCountdown,
   FloatingDock,
+  IdleClockOverlay,
   Settings,
   XenithraLogo,
   getStoredAuthUser,
@@ -139,6 +140,7 @@ export default function TransferPage({
         onClose={() => setAuthOpen(false)}
         onAuthChange={setAuthUser}
       />
+      <IdleClockOverlay />
       <Settings version={version} />
     </div>
   )

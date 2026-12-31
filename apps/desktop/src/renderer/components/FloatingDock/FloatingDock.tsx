@@ -214,26 +214,31 @@ export function FloatingDock({
     )
   }
 
-  // When placed on the left, render a normal, permanently open Sidenav
+  // When placed on the left, render a normal, permanently open Sidenav (Blur backdrop + Frosted active pills)
   if (position === 'left') {
     return (
       <aside
         aria-label='Primary sidenav'
-        className='flex h-screen w-[224px] shrink-0 flex-col border-r border-white/15 bg-white/[0.05] px-3 pb-6 pt-5 backdrop-blur-2xl'
+        className='flex h-screen w-[216px] shrink-0 flex-col border-r border-white/15 bg-white/[0.03] px-3 pb-5 pt-5 backdrop-blur-[42px]'
       >
-        <div className='mb-6 px-2'>
-          <XenithraLogo size={24} showWordmark />
+        <div className='mb-5 px-2'>
+          <XenithraLogo size={22} showWordmark />
         </div>
-        <nav className='flex flex-1 flex-col gap-1.5'>
+        <nav className='flex flex-1 flex-col gap-1 border-0 bg-transparent shadow-none'>
           {items.slice(0, -1).map((item) => (
             <button
               key={item.id}
               type='button'
               onClick={item.onClick}
-              className={`flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left text-[13px] font-medium transition-all ${
+              style={
                 item.active
-                  ? 'border-white/25 bg-white/15 text-text-primary shadow-[inset_0_1px_1px_rgba(255,255,255,0.28)]'
-                  : 'border-transparent bg-transparent text-text-secondary hover:bg-white/10 hover:text-text-primary'
+                  ? undefined
+                  : { background: 'transparent', boxShadow: 'none' }
+              }
+              className={`flex w-full items-center gap-2.5 rounded-xl border px-3 py-2 text-left text-[12.5px] font-medium transition-all duration-200 ${
+                item.active
+                  ? 'border-white/30 bg-white/[0.14] text-text-primary shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.42),0_8px_24px_rgba(0,0,0,0.28)] backdrop-blur-2xl'
+                  : 'border-transparent text-text-secondary hover:bg-white/[0.07] hover:text-text-primary'
               }`}
             >
               <span className='relative shrink-0'>
@@ -249,7 +254,8 @@ export function FloatingDock({
         <button
           type='button'
           onClick={items[items.length - 1].onClick}
-          className='flex w-full items-center gap-3 rounded-xl border border-transparent bg-transparent px-3 py-2.5 text-left text-[13px] font-medium text-text-secondary transition-all hover:bg-white/10 hover:text-text-primary'
+          style={{ background: 'transparent', boxShadow: 'none' }}
+          className='flex w-full items-center gap-2.5 rounded-xl border border-transparent px-3 py-2 text-left text-[12.5px] font-medium text-text-secondary transition-all duration-200 hover:bg-white/[0.07] hover:text-text-primary'
         >
           {items[items.length - 1].icon}
           <span>{items[items.length - 1].label}</span>

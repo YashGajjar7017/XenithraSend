@@ -59,6 +59,18 @@ XenithraSend is a free, open-source app for sending files directly between your 
 7. **Proof-of-Work Transfer Visualizer** — Added a live cryptographic hash & nonce mining visualizer during active file sending and receiving.
 8. **Experience & Themes Settings** — Added **Settings → Experience & Themes** with selectable themes (*Monochrome Noir*, *Apple Liquid Glass Prism*, *Cyber Crimson*, *Matrix Emerald*, *Classic*), sound toggle, Proof-of-Work toggle, intro replay, and countdown reset.
 9. **Local Request/Receive Sidebar, Black Radar & Encrypted Chunk Transfer** — Moved **Local Request** and **Local Receive** into dedicated sidebar buttons with a pure black green-blip LAN Radar, **Bluetooth Quick Share** QR/OTP flow, **Send Chunk Transfer** (4 MB SHA-256 + AES-256-GCM chunk pipeline GUI), 3-day GitHub incremental update checker, and visibility-aware CPU/RAM optimizations.
+10. **Frosted & Blur Liquid Glass GUI, Media Streaming Server & `server/`** — Added Frosted Concept + One UI Blur layering across **Apple Liquid Glass Prism**, **Botanical Glass**, **Aurora Prism**, and **Minecraft** themes; Header/Dock/Left Sidenav switcher; Straight-rectangle GitHub/Google/Account Sign-In modal; HTTP `206` Media Streaming Server (`.mp3`/`.mp4`); and `server/` (Vercel API + HMAC-SHA256 self-hosted relay node).
+
+## GUI & Architecture Highlights
+
+| Module | Description |
+| :--- | :--- |
+| **Header / Dock / Left Sidenav** | Switchable in **Settings → Experience & Themes** (`Header (Default)`, `Bottom Dock`, `Left Sidenav`, `Right Dock`) |
+| **Themes** | `Apple Liquid Glass Prism`, `Botanical Glass`, `Aurora Prism`, `Minecraft Cinematic`, `Monochrome Noir`, `Cyber Crimson`, `Matrix Emerald`, `Classic` |
+| **Media Streaming Server** | Allow one folder → scan `.mp3` & `.mp4` → stream via HTTP `206 Partial Content` + remote web player & QR code |
+| **Local Radar** | Pure black LAN radar showing active peers on static port `49737` |
+| **Encrypted Chunk Transfer** | 4 MB `SHA-256` + `AES-256-GCM` chunk pipeline before P2P Noise-encrypted transfer |
+| **Self-Hosted Server (`server/`)** | Vercel serverless endpoints (`/api/health`, `/api/relay-config`, `/api/verify`) + persistent Hyperswarm relay node |
 
 Why use WeTransfer, Dropbox, or Google Drive when you can send files straight to the recipient, instantly and privately, with no upload step?
 
