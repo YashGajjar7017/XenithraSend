@@ -219,21 +219,21 @@ export function FloatingDock({
     return (
       <aside
         aria-label='Primary sidenav'
-        className='flex h-screen w-[224px] shrink-0 flex-col border-r border-border-primary bg-background-deep px-3 pb-6 pt-11'
+        className='flex h-screen w-[224px] shrink-0 flex-col border-r border-white/15 bg-white/[0.05] px-3 pb-6 pt-5 backdrop-blur-2xl'
       >
         <div className='mb-6 px-2'>
           <XenithraLogo size={24} showWordmark />
         </div>
-        <nav className='flex flex-1 flex-col gap-1'>
+        <nav className='flex flex-1 flex-col gap-1.5'>
           {items.slice(0, -1).map((item) => (
             <button
               key={item.id}
               type='button'
               onClick={item.onClick}
-              className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[13px] font-medium transition-all ${
+              className={`flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left text-[13px] font-medium transition-all ${
                 item.active
-                  ? 'bg-surface-primary text-text-primary'
-                  : 'text-text-secondary hover:bg-surface-primary/60 hover:text-text-primary'
+                  ? 'border-white/25 bg-white/15 text-text-primary shadow-[inset_0_1px_1px_rgba(255,255,255,0.28)]'
+                  : 'border-transparent bg-transparent text-text-secondary hover:bg-white/10 hover:text-text-primary'
               }`}
             >
               <span className='relative shrink-0'>
@@ -249,7 +249,7 @@ export function FloatingDock({
         <button
           type='button'
           onClick={items[items.length - 1].onClick}
-          className='flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[13px] font-medium text-text-secondary transition-all hover:bg-surface-primary/60 hover:text-text-primary'
+          className='flex w-full items-center gap-3 rounded-xl border border-transparent bg-transparent px-3 py-2.5 text-left text-[13px] font-medium text-text-secondary transition-all hover:bg-white/10 hover:text-text-primary'
         >
           {items[items.length - 1].icon}
           <span>{items[items.length - 1].label}</span>

@@ -230,26 +230,87 @@ button,
 :root[data-xenithra-theme='liquid-glass'] body {
   background-color: #050816 !important;
   background-image:
-    radial-gradient(ellipse 65% 45% at 18% 22%, rgba(56, 189, 248, 0.44), transparent 60%),
-    radial-gradient(ellipse 55% 45% at 84% 18%, rgba(139, 92, 246, 0.46), transparent 58%),
-    radial-gradient(ellipse 60% 45% at 55% 86%, rgba(236, 72, 153, 0.34), transparent 62%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px) !important;
-  background-size: 160% 160%, 160% 160%, 160% 160%, 48px 48px, 48px 48px !important;
-  animation: xenithra-liquid-flow 16s ease-in-out infinite;
+    radial-gradient(ellipse 65% 48% at 18% 22%, rgba(56, 189, 248, 0.52), transparent 58%),
+    radial-gradient(ellipse 58% 48% at 84% 18%, rgba(168, 85, 247, 0.52), transparent 56%),
+    radial-gradient(ellipse 62% 48% at 52% 86%, rgba(236, 72, 153, 0.44), transparent 60%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px) !important;
+  background-size: 165% 165%, 165% 165%, 165% 165%, 48px 48px, 48px 48px !important;
+  animation: xenithra-liquid-flow 14s ease-in-out infinite;
 }
 
+/* Blur layer (behind) + Frosted Concept layer (frontside) */
 :root[data-xenithra-theme='liquid-glass'] aside,
+:root[data-xenithra-theme='botanical'] aside,
+:root[data-xenithra-theme='aurora'] aside {
+  backdrop-filter: blur(44px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(44px) saturate(150%) !important;
+}
+
 :root[data-xenithra-theme='liquid-glass'] section,
 :root[data-xenithra-theme='liquid-glass'] header,
 :root[data-xenithra-theme='liquid-glass'] nav,
-:root[data-xenithra-theme='liquid-glass'] [role='dialog'] {
-  backdrop-filter: blur(34px) saturate(215%) !important;
-  -webkit-backdrop-filter: blur(34px) saturate(215%) !important;
+:root[data-xenithra-theme='liquid-glass'] [role='dialog'],
+:root[data-xenithra-theme='botanical'] section,
+:root[data-xenithra-theme='botanical'] header,
+:root[data-xenithra-theme='botanical'] nav,
+:root[data-xenithra-theme='botanical'] [role='dialog'],
+:root[data-xenithra-theme='aurora'] section,
+:root[data-xenithra-theme='aurora'] header,
+:root[data-xenithra-theme='aurora'] nav,
+:root[data-xenithra-theme='aurora'] [role='dialog'] {
+  backdrop-filter: blur(28px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
   box-shadow:
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.42),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.44),
     inset 0 -1px 2px rgba(255, 255, 255, 0.12),
     0 18px 44px rgba(0, 0, 0, 0.42);
+}
+
+:root[data-xenithra-theme='botanical'] {
+  --as-color-accent: #fb923c !important;
+  --as-color-accent-hover: #fdba74 !important;
+  --as-color-accent-active: #f97316 !important;
+  --as-color-on-accent: #09090b !important;
+  --as-color-background: rgba(6, 20, 14, 0.30) !important;
+  --as-color-background-deep: rgba(4, 14, 10, 0.26) !important;
+  --as-color-background-subtle: rgba(255, 255, 255, 0.09) !important;
+  --as-color-surface-primary: rgba(255, 255, 255, 0.14) !important;
+  --as-color-surface-secondary: rgba(255, 255, 255, 0.20) !important;
+  --as-color-border-primary: rgba(255, 255, 255, 0.26) !important;
+}
+
+:root[data-xenithra-theme='botanical'] body {
+  background-color: #030d08 !important;
+  background-image:
+    radial-gradient(ellipse 60% 50% at 48% 36%, rgba(251, 146, 60, 0.42), transparent 56%),
+    radial-gradient(ellipse 70% 55% at 15% 80%, rgba(16, 185, 129, 0.38), transparent 60%),
+    radial-gradient(ellipse 65% 50% at 85% 75%, rgba(5, 150, 105, 0.34), transparent 58%) !important;
+  background-size: 160% 160%, 160% 160%, 160% 160% !important;
+  animation: xenithra-liquid-flow 16s ease-in-out infinite;
+}
+
+:root[data-xenithra-theme='aurora'] {
+  --as-color-accent: #34d399 !important;
+  --as-color-accent-hover: #6ee7b7 !important;
+  --as-color-accent-active: #10b981 !important;
+  --as-color-on-accent: #04120c !important;
+  --as-color-background: rgba(10, 14, 30, 0.30) !important;
+  --as-color-background-deep: rgba(6, 9, 20, 0.26) !important;
+  --as-color-background-subtle: rgba(255, 255, 255, 0.09) !important;
+  --as-color-surface-primary: rgba(255, 255, 255, 0.14) !important;
+  --as-color-surface-secondary: rgba(255, 255, 255, 0.20) !important;
+  --as-color-border-primary: rgba(255, 255, 255, 0.26) !important;
+}
+
+:root[data-xenithra-theme='aurora'] body {
+  background-color: #040714 !important;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 22% 20%, rgba(52, 211, 153, 0.44), transparent 58%),
+    radial-gradient(ellipse 60% 50% at 80% 25%, rgba(56, 189, 248, 0.44), transparent 58%),
+    radial-gradient(ellipse 65% 48% at 50% 85%, rgba(168, 85, 247, 0.40), transparent 60%) !important;
+  background-size: 165% 165%, 165% 165%, 165% 165% !important;
+  animation: xenithra-liquid-flow 15s ease-in-out infinite;
 }
 
 :root[data-xenithra-theme='minecraft'] {

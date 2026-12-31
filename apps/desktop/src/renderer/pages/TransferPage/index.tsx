@@ -69,12 +69,12 @@ export default function TransferPage({
   }
 
   return (
-    <div className='flex h-screen w-full bg-background text-text-primary'>
+    <div className='flex h-screen w-full bg-transparent text-text-primary'>
       {dockPos === 'left' ? <FloatingDock activeTab={activeTab} onSelect={onTabChange} /> : null}
 
-      <main className='flex min-h-0 min-w-0 flex-1 flex-col'>
+      <main className='flex min-h-0 min-w-0 flex-1 flex-col bg-transparent'>
         <header
-          className='flex min-h-14 w-full shrink-0 flex-wrap items-center justify-between gap-2 border-b border-border-primary/60 bg-background-deep/70 px-5 py-2 backdrop-blur-2xl'
+          className='flex min-h-14 w-full shrink-0 flex-wrap items-center justify-between gap-2 border-b border-white/15 bg-white/[0.04] px-5 py-2 backdrop-blur-2xl'
           style={{ WebkitAppRegion: 'drag' }}
         >
           <div

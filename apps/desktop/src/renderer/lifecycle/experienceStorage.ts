@@ -1,6 +1,8 @@
 export type XenithraAccentTheme =
   | 'noir'
   | 'liquid-glass'
+  | 'botanical'
+  | 'aurora'
   | 'minecraft'
   | 'crimson'
   | 'emerald'
@@ -97,6 +99,8 @@ export function getAccentTheme(): XenithraAccentTheme {
     if (
       val === 'noir' ||
       val === 'liquid-glass' ||
+      val === 'botanical' ||
+      val === 'aurora' ||
       val === 'minecraft' ||
       val === 'crimson' ||
       val === 'emerald' ||
@@ -122,16 +126,40 @@ const THEME_VARS: Record<XenithraAccentTheme, Record<string, string>> = {
     '--as-color-on-accent': '#09090b'
   },
   'liquid-glass': {
-    '--as-color-background': 'rgba(18, 22, 36, 0.36)',
-    '--as-color-background-deep': 'rgba(12, 15, 26, 0.32)',
+    '--as-color-background': 'rgba(18, 22, 36, 0.28)',
+    '--as-color-background-deep': 'rgba(12, 15, 26, 0.24)',
     '--as-color-background-subtle': 'rgba(255, 255, 255, 0.10)',
     '--as-color-surface-primary': 'rgba(255, 255, 255, 0.14)',
     '--as-color-surface-secondary': 'rgba(255, 255, 255, 0.20)',
-    '--as-color-border-primary': 'rgba(255, 255, 255, 0.26)',
+    '--as-color-border-primary': 'rgba(255, 255, 255, 0.28)',
     '--as-color-accent': '#7dd3fc',
     '--as-color-accent-hover': '#bae6fd',
     '--as-color-accent-active': '#38bdf8',
     '--as-color-on-accent': '#09090b'
+  },
+  botanical: {
+    '--as-color-background': 'rgba(6, 20, 14, 0.30)',
+    '--as-color-background-deep': 'rgba(4, 14, 10, 0.26)',
+    '--as-color-background-subtle': 'rgba(255, 255, 255, 0.09)',
+    '--as-color-surface-primary': 'rgba(255, 255, 255, 0.14)',
+    '--as-color-surface-secondary': 'rgba(255, 255, 255, 0.20)',
+    '--as-color-border-primary': 'rgba(255, 255, 255, 0.26)',
+    '--as-color-accent': '#fb923c',
+    '--as-color-accent-hover': '#fdba74',
+    '--as-color-accent-active': '#f97316',
+    '--as-color-on-accent': '#09090b'
+  },
+  aurora: {
+    '--as-color-background': 'rgba(10, 14, 30, 0.30)',
+    '--as-color-background-deep': 'rgba(6, 9, 20, 0.26)',
+    '--as-color-background-subtle': 'rgba(255, 255, 255, 0.09)',
+    '--as-color-surface-primary': 'rgba(255, 255, 255, 0.14)',
+    '--as-color-surface-secondary': 'rgba(255, 255, 255, 0.20)',
+    '--as-color-border-primary': 'rgba(255, 255, 255, 0.26)',
+    '--as-color-accent': '#34d399',
+    '--as-color-accent-hover': '#6ee7b7',
+    '--as-color-accent-active': '#10b981',
+    '--as-color-on-accent': '#04120c'
   },
   minecraft: {
     '--as-color-background': '#181411',

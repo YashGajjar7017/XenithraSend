@@ -34,6 +34,7 @@ export async function createMainWindow(
     minWidth: Math.min(minWidth, width),
     minHeight: Math.min(minHeight, height),
     show: false,
+    autoHideMenuBar: true,
     backgroundColor: windowBackgroundColor(),
     titleBarStyle: 'hiddenInset',
     webPreferences: {
@@ -43,6 +44,9 @@ export async function createMainWindow(
       contextIsolation: true
     }
   })
+
+  win.setMenuBarVisibility?.(false)
+  win.removeMenu?.()
 
   let sessionEnding = false
   win.on('query-session-end', () => {
