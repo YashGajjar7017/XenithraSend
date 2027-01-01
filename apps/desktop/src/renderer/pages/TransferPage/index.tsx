@@ -115,7 +115,7 @@ export default function TransferPage({
 
       <main className='flex min-h-0 min-w-0 flex-1 flex-col bg-transparent'>
         <header
-          className='flex min-h-14 w-full shrink-0 flex-wrap items-center justify-between gap-2 border-b border-white/15 bg-white/[0.04] px-5 py-2 backdrop-blur-2xl'
+          className='flex min-h-14 w-full shrink-0 flex-wrap items-center justify-between gap-2 bg-transparent px-5 py-2'
           style={{ WebkitAppRegion: 'drag' }}
         >
           <div

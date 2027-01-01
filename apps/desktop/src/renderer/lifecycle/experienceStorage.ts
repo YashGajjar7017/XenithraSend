@@ -126,15 +126,15 @@ const THEME_VARS: Record<XenithraAccentTheme, Record<string, string>> = {
     '--as-color-on-accent': '#09090b'
   },
   'liquid-glass': {
-    '--as-color-background': 'rgba(18, 22, 36, 0.28)',
-    '--as-color-background-deep': 'rgba(12, 15, 26, 0.24)',
-    '--as-color-background-subtle': 'rgba(255, 255, 255, 0.10)',
-    '--as-color-surface-primary': 'rgba(255, 255, 255, 0.14)',
-    '--as-color-surface-secondary': 'rgba(255, 255, 255, 0.20)',
-    '--as-color-border-primary': 'rgba(255, 255, 255, 0.28)',
-    '--as-color-accent': '#7dd3fc',
-    '--as-color-accent-hover': '#bae6fd',
-    '--as-color-accent-active': '#38bdf8',
+    '--as-color-background': 'rgba(18, 22, 36, 0.22)',
+    '--as-color-background-deep': 'rgba(12, 15, 26, 0.20)',
+    '--as-color-background-subtle': 'rgba(255, 255, 255, 0.08)',
+    '--as-color-surface-primary': 'rgba(255, 255, 255, 0.12)',
+    '--as-color-surface-secondary': 'rgba(255, 255, 255, 0.18)',
+    '--as-color-border-primary': 'transparent',
+    '--as-color-accent': '#facc15',
+    '--as-color-accent-hover': '#fde047',
+    '--as-color-accent-active': '#eab308',
     '--as-color-on-accent': '#09090b'
   },
   botanical: {
